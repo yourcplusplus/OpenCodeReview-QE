@@ -204,10 +204,12 @@ type ContextProvider interface {
 
 ### W3 — memory
 
-- [ ] `internal/memory/{fingerprint,store,filter}.go` + tests：两级指纹、JSON 存储、TTL、过期。
-- [ ] `cmd/opencodereview/memory_cmd.go`：add/list/remove（或 `suppress` 子命令）。
-- [ ] 注册为 PostProcessor；`--memory off|on` 默认 off。
-- [ ] eval 子进程传 `--memory`；对比 off/on。
+- [x] `internal/memory/{fingerprint,store,filter}.go` + tests：两级指纹、JSON 存储、TTL、过期。
+- [x] `cmd/opencodereview/memory_cmd.go`：add/list/remove（或 `suppress` 子命令）。
+- [x] 注册为 PostProcessor；`--memory off|on` 默认 off。
+- [x] eval 子进程传 `--memory`；对比 off/on。
+
+实现记录：PostProcessor 契约下沉到 `internal/postprocess`（internal 包不能 import main）；eval 的 `--memory on --memory-store <file>` 把 curated store 安装进每个临时检出（检出是 scratch 树，不装就无法跨 run 生效）；off/on 的真实模型消融待真实 50 PR 基线一起跑。
 
 **方向校准（来自上游官方路线）**：上游已有“反思模型作为过滤器”的单次误报过滤，以及“三层递进定位”；W3 不重复这两件事，定位为**特定领域（repo/language/rule/category）的跨 PR 长期误报记忆**：
 - L1 `location_fingerprint`：path + line + category，仅用于本次 run 内去重；
