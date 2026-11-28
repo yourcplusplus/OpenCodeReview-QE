@@ -209,7 +209,9 @@ type ContextProvider interface {
 - [x] 注册为 PostProcessor；`--memory off|on` 默认 off。
 - [x] eval 子进程传 `--memory`；对比 off/on。
 
-实现记录：PostProcessor 契约下沉到 `internal/postprocess`（internal 包不能 import main）；eval 的 `--memory on --memory-store <file>` 把 curated store 安装进每个临时检出（检出是 scratch 树，不装就无法跨 run 生效）；off/on 的真实模型消融待真实 50 PR 基线一起跑。
+实现记录：PostProcessor 契约下沉到 `internal/postprocess`（internal 包不能 import main）；eval 的 `--memory on --memory-store <file>` 把 curated store 安装进每个临时检出（检出是 scratch 树，不装就无法跨 run 生效）。
+
+**真实 A/B 结果（2026-11-28，DeepSeek Flash，20 条，AACR v2）**：配对口径（16 条共同 ok 实例）P 0.298→0.372、R 0.315→0.393、F1 0.306→0.383，**误伤 = 0**（逐实例 matched 无一下降）；抑制机制端到端生效（stderr 记录 3 条被压）。**关键发现**：78 条种子指纹跨 run 复现仅 3 条（~4%）——Flash 非确定性生成导致同一问题每次措辞不同，content-only 指纹抓不住"换了说法的同一误报"；指标改善的大头是生成方差而非 memory（matched +7 > 抑制 3）。可测试的改进：`extra_body {"temperature":0}` 固定生成，或归一化/模板化指纹键。数据：`eval-results/w3-ablation-paired.json`（含 attribution 警告）。
 
 **方向校准（来自上游官方路线）**：上游已有“反思模型作为过滤器”的单次误报过滤，以及“三层递进定位”；W3 不重复这两件事，定位为**特定领域（repo/language/rule/category）的跨 PR 长期误报记忆**：
 - L1 `location_fingerprint`：path + line + category，仅用于本次 run 内去重；

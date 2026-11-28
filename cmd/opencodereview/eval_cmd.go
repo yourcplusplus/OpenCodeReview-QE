@@ -49,6 +49,7 @@ type evalRescoreOptions struct {
 	dataset    string
 	outputPath string
 	memorySeed string
+	instances  []string
 }
 
 var evalRescoreOpts evalRescoreOptions
@@ -86,6 +87,14 @@ func executeEvalRescore(reportPath string) error {
 	if err != nil {
 		return err
 	}
+	if len(evalRescoreOpts.instances) > 0 {
+		if unknown := dataset.Select(evalRescoreOpts.instances); len(unknown) > 0 {
+			fmt.Fprintf(os.Stderr, "[eval] warning: %d --instance id(s) matched nothing: %s\n", len(unknown), strings.Join(unknown, ", "))
+		}
+		if len(dataset.Instances) == 0 {
+			return fmt.Errorf("dataset selection is empty")
+		}
+	}
 	data, err := os.ReadFile(reportPath)
 	if err != nil {
 		return fmt.Errorf("read report: %w", err)
@@ -93,6 +102,21 @@ func executeEvalRescore(reportPath string) error {
 	var report eval.Report
 	if err := json.Unmarshal(data, &report); err != nil {
 		return fmt.Errorf("parse report %s: %w", reportPath, err)
+	}
+	if len(evalRescoreOpts.instances) > 0 {
+		// A subset rescore scores only the selected runs; dropping the others
+		// keeps Rescore's dataset-mismatch guard meaningful.
+		kept := make(map[string]struct{}, len(dataset.Instances))
+		for _, inst := range dataset.Instances {
+			kept[inst.ID] = struct{}{}
+		}
+		filtered := make([]eval.ReviewRun, 0, len(report.Runs))
+		for _, run := range report.Runs {
+			if _, ok := kept[run.InstanceID]; ok {
+				filtered = append(filtered, run)
+			}
+		}
+		report.Runs = filtered
 	}
 
 	rescored, err := eval.Rescore(dataset, report)
@@ -156,6 +180,7 @@ func init() {
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.dataset, "dataset", "", "frozen AACR dataset the report was scored against (required)")
 	evalRescoreCmd.Flags().StringVarP(&evalRescoreOpts.outputPath, "output", "o", "-", "rescored report output path ('-' = stdout)")
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.memorySeed, "memory-seed", "", "write a memory.json seeded with unmatched predictions (for --memory on ablations)")
+	evalRescoreCmd.Flags().StringSliceVar(&evalRescoreOpts.instances, "instance", nil, "rescore only these instance IDs (exact match; repeatable or comma-separated)")
 	rootCmd.AddCommand(evalCmd)
 }
 
