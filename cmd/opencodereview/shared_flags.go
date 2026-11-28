@@ -171,6 +171,14 @@ func validateReviewOptions(opts *reviewOptions) error {
 	if _, _, err := gate.ParseThreshold(opts.failOn); err != nil {
 		return fmt.Errorf("--fail-on: %w", err)
 	}
+	switch strings.ToLower(strings.TrimSpace(opts.memory)) {
+	case "", "off":
+		opts.memory = "off"
+	case "on":
+		opts.memory = "on"
+	default:
+		return fmt.Errorf("--memory: must be off or on")
+	}
 	return nil
 }
 
@@ -230,6 +238,8 @@ func registerReviewFlags(cmd *cobra.Command, opts *reviewOptions) {
 	cmd.RegisterFlagCompletionFunc("effort", completeEnum(template.EffortNames()...))
 	cmd.Flags().StringVar(&opts.failOn, "fail-on", "", "exit 3 when any post-filter finding is at or above this severity: critical | high | medium | low (\"\" = off)")
 	cmd.RegisterFlagCompletionFunc("fail-on", completeEnum("critical", "high", "medium", "low"))
+	cmd.Flags().StringVar(&opts.memory, "memory", "off", "suppress known false positives from the cross-PR memory store: off | on (store: <repo>/.opencodereview/memory.json)")
+	cmd.RegisterFlagCompletionFunc("memory", completeEnum("off", "on"))
 	cmd.Flags().BoolVar(&opts.noFilter, "no-filter", false, "keep all review comments without LLM post-filtering")
 	cmd.Flags().IntVar(&opts.analysisMaxTokensBudget, "analysis-max-tokens-budget", 0, "cap total input and output tokens for Analysis only (0 = unlimited)")
 	cmd.Flags().BoolVar(&opts.analysis, "analysis", false, "include Behavior, Impact, and maintainer decisions (commit or range only; text/json); incomplete Analysis warns without changing the Review exit status")

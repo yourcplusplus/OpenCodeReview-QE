@@ -37,6 +37,8 @@ type evalOptions struct {
 	maxTools        int
 	maxTokensBudget int
 	noFilter        bool
+	memory          string
+	memoryStore     string
 	instanceTimeout time.Duration
 }
 
@@ -99,6 +101,8 @@ func registerEvalFlags(cmd *cobra.Command, opts *evalOptions) {
 	cmd.Flags().IntVar(&opts.maxTools, "max-tools", 0, "child review max tool rounds per subtask (0 = template default)")
 	cmd.Flags().IntVar(&opts.maxTokensBudget, "max-tokens-budget", 0, "cap total tokens per child review (0 = unlimited)")
 	cmd.Flags().BoolVar(&opts.noFilter, "no-filter", false, "pass --no-filter to the child review")
+	cmd.Flags().StringVar(&opts.memory, "memory", "off", "pass --memory to the child review: off | on")
+	cmd.Flags().StringVar(&opts.memoryStore, "memory-store", "", "memory.json to install into each prepared checkout (enables cross-PR suppression during eval; required with --memory on)")
 	cmd.Flags().DurationVar(&opts.instanceTimeout, "instance-timeout", 0, "outer wall-clock limit per child review (0 = disabled)")
 }
 
@@ -123,6 +127,17 @@ func validateEvalOptions(opts *evalOptions) error {
 	}
 	if opts.instanceTimeout < 0 {
 		return fmt.Errorf("--instance-timeout must be non-negative")
+	}
+	switch strings.ToLower(strings.TrimSpace(opts.memory)) {
+	case "", "off":
+		opts.memory = "off"
+	case "on":
+		opts.memory = "on"
+		if strings.TrimSpace(opts.memoryStore) == "" {
+			return fmt.Errorf("--memory on requires --memory-store (path to a memory.json to install into checkouts)")
+		}
+	default:
+		return fmt.Errorf("--memory: must be off or on")
 	}
 	if strings.TrimSpace(opts.outputPath) == "" {
 		opts.outputPath = "-"
@@ -184,6 +199,7 @@ func executeEvalContext(ctx context.Context, opts evalOptions) (retErr error) {
 		MaxTools:        opts.maxTools,
 		MaxTokensBudget: opts.maxTokensBudget,
 		NoFilter:        opts.noFilter,
+		Memory:          opts.memory,
 		InstanceTimeout: opts.instanceTimeout,
 		ExtraArgs:       opts.reviewArgs,
 	}}
@@ -201,6 +217,14 @@ func executeEvalContext(ctx context.Context, opts evalOptions) (retErr error) {
 			fmt.Fprintf(os.Stderr, "[eval]   prepare failed: %v\n", prepErr)
 			runs = append(runs, failedEvalRun(instance, eval.StatusPrepareFail, prepErr))
 			continue
+		}
+		if opts.memory == "on" {
+			if installErr := installMemoryStore(prepared.Dir, opts.memoryStore); installErr != nil {
+				fmt.Fprintf(os.Stderr, "[eval]   memory store install failed: %v\n", installErr)
+				runs = append(runs, failedEvalRun(instance, eval.StatusPrepareFail, installErr))
+				_ = prepared.Close()
+				continue
+			}
 		}
 		run, runErr := runner.Run(ctx, prepared.Dir, instance)
 		closeErr := prepared.Close()
@@ -227,7 +251,7 @@ func executeEvalContext(ctx context.Context, opts evalOptions) (retErr error) {
 		Model:           opts.model,
 		Provider:        opts.provider,
 		Effort:          effortLabel(opts.effort),
-		Memory:          "off",
+		Memory:          opts.memory,
 		Filter:          !opts.noFilter,
 		Concurrency:     opts.concurrency,
 		TimeoutMinutes:  opts.timeoutMinutes,
@@ -325,4 +349,25 @@ func envOr(key, fallback string) string {
 		return value
 	}
 	return fallback
+}
+
+// installMemoryStore copies a curated memory.json into the prepared checkout
+// so the child review's --memory on finds it at
+// <checkout>/.opencodereview/memory.json. Eval checkouts are scratch trees:
+// without this install, cross-PR suppressions could never take effect during
+// an evaluation run.
+func installMemoryStore(checkoutDir, storePath string) error {
+	data, err := os.ReadFile(storePath)
+	if err != nil {
+		return fmt.Errorf("read memory store %s: %w", storePath, err)
+	}
+	destDir := filepath.Join(checkoutDir, ".opencodereview")
+	if err := os.MkdirAll(destDir, 0o755); err != nil {
+		return fmt.Errorf("create checkout memory dir: %w", err)
+	}
+	dest := filepath.Join(destDir, "memory.json")
+	if err := os.WriteFile(dest, data, 0o600); err != nil {
+		return fmt.Errorf("write checkout memory store: %w", err)
+	}
+	return nil
 }

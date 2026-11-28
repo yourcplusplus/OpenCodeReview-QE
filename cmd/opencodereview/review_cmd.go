@@ -20,6 +20,7 @@ import (
 	"github.com/alibaba/open-code-review/internal/llm"
 	"github.com/alibaba/open-code-review/internal/mcp"
 	"github.com/alibaba/open-code-review/internal/model"
+	"github.com/alibaba/open-code-review/internal/postprocess"
 	"github.com/alibaba/open-code-review/internal/session"
 	"github.com/alibaba/open-code-review/internal/telemetry"
 	"github.com/alibaba/open-code-review/internal/tool"
@@ -52,6 +53,7 @@ type reviewOptions struct {
 	maxTokensBudget         int
 	effort                  string
 	failOn                  string
+	memory                  string
 	noFilter                bool
 	preview                 bool
 	analysis                bool
@@ -321,8 +323,17 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 	} else {
 		comments, runErr = ag.Run(runCtx)
 	}
-	comments, postStats := applyPostProcessors(cc.RepoDir, comments, defaultPostProcessors())
-	writePostProcessStats(os.Stderr, postStats)
+	processors := defaultPostProcessors()
+	if opts.memory == "on" {
+		memoryFilter, memErr := memoryPostProcessor(cc.RepoDir)
+		if memErr != nil {
+			fmt.Fprintf(os.Stderr, "[ocr] warning: --memory disabled for this run: %v\n", memErr)
+		} else {
+			processors = append(processors, memoryFilter)
+		}
+	}
+	comments, postStats := postprocess.Apply(cc.RepoDir, comments, processors)
+	postprocess.WriteStats(os.Stderr, postStats)
 	manifest := ag.RunManifest()
 
 	// The agent already froze an equal snapshot before session_end was written.

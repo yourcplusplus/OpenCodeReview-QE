@@ -180,6 +180,29 @@ func TestRunnerRecordsInvalidJSON(t *testing.T) {
 	}
 }
 
+func TestReviewArgsForwardMemory(t *testing.T) {
+	_, repoDir, inst := runFixture()
+	runner := Runner{Config: ReviewConfig{Bin: "/fake/ocr", Memory: "on"}}
+
+	got := runner.reviewArgs(repoDir, inst)
+	found := false
+	for i, arg := range got {
+		if arg == "--memory" && i+1 < len(got) && got[i+1] == "on" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("--memory on missing from args: %#v", got)
+	}
+
+	offRunner := Runner{Config: ReviewConfig{Bin: "/fake/ocr", Memory: "off"}}
+	for _, arg := range offRunner.reviewArgs(repoDir, inst) {
+		if arg == "--memory" {
+			t.Fatal("--memory must not be passed when off")
+		}
+	}
+}
+
 func TestRunnerTimesOut(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("shell-script fixture is POSIX-only")

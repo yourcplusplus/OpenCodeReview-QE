@@ -14,6 +14,7 @@ import (
 
 	"github.com/alibaba/open-code-review/internal/config/template"
 	"github.com/alibaba/open-code-review/internal/llm"
+	"github.com/alibaba/open-code-review/internal/postprocess"
 	"github.com/alibaba/open-code-review/internal/reviewtask"
 	"github.com/alibaba/open-code-review/internal/scan"
 	"github.com/alibaba/open-code-review/internal/session"
@@ -256,8 +257,8 @@ func executeScanContext(ctx context.Context, opts scanOptions) (retErr error) {
 		return fmt.Errorf("scan failed: %w", err)
 	}
 
-	comments, postStats := applyPostProcessors(cc.RepoDir, comments, defaultPostProcessors())
-	writePostProcessStats(os.Stderr, postStats)
+	comments, postStats := postprocess.Apply(cc.RepoDir, comments, defaultPostProcessors())
+	postprocess.WriteStats(os.Stderr, postStats)
 
 	return emitRunResult(ctx, ag, comments, startTime, opts.outputFormat, opts.audience, q, llmIdentity, out, nil)
 }

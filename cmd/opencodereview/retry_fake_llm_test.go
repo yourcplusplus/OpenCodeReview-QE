@@ -54,7 +54,10 @@ type fakeLLM struct {
 	// commentOnFirst makes the first main-task call for each file submit a
 	// high-severity code_comment before task_done. Gate tests use it; retry
 	// tests leave it false and see the original task_done-only behavior.
-	commentOnFirst  bool
+	commentOnFirst bool
+	// commentText overrides the content of the comment emitted when
+	// commentOnFirst is set; empty defaults to the gate fixture text.
+	commentText     string
 	mainCallsByFile map[string]int
 }
 
@@ -222,9 +225,13 @@ func (f *fakeLLM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		comment := f.commentOnFirst
 		f.mu.Unlock()
 		if comment && mainCall == 1 {
+			text := f.commentText
+			if text == "" {
+				text = "gate fixture finding"
+			}
 			_, _ = fmt.Fprintf(w, `{"id":"msg_comment","type":"message","role":"assistant","model":"claude-test",
-				"content":[{"type":"tool_use","id":"tu_comment","name":"code_comment","input":{"comments":[{"path":%q,"content":"gate fixture finding","category":"bug","severity":"high"}]}}],
-				"stop_reason":"tool_use","usage":{"input_tokens":%d,"output_tokens":5}}`, file, f.mainInputTokens)
+				"content":[{"type":"tool_use","id":"tu_comment","name":"code_comment","input":{"comments":[{"path":%q,"content":%q,"category":"bug","severity":"high"}]}}],
+				"stop_reason":"tool_use","usage":{"input_tokens":%d,"output_tokens":5}}`, file, text, f.mainInputTokens)
 			return
 		}
 		_, _ = fmt.Fprintf(w, `{"id":"msg_1","type":"message","role":"assistant","model":"claude-test",

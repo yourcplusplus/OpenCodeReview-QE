@@ -31,6 +31,10 @@ type ReviewConfig struct {
 	MaxTools        int
 	MaxTokensBudget int
 	NoFilter        bool
+	// Memory is forwarded to the child as --memory (off|on). With on, the
+	// child suppresses key issues recorded in the checkout's
+	// .opencodereview/memory.json (see EvalOptions for how eval installs one).
+	Memory          string
 	InstanceTimeout time.Duration
 	Env             []string
 	ExtraArgs       []string
@@ -218,6 +222,9 @@ func (r *Runner) reviewArgs(repoDir string, inst Instance) []string {
 	}
 	if r.Config.NoFilter {
 		args = append(args, "--no-filter")
+	}
+	if r.Config.Memory == "on" {
+		args = append(args, "--memory", "on")
 	}
 	args = append(args, r.Config.ExtraArgs...)
 	return args
