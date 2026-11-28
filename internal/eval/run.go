@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/alibaba/open-code-review/internal/model"
+	"github.com/alibaba/open-code-review/internal/session"
 )
 
 // ReviewConfig is the subset of review flags the eval harness forwards to the
@@ -62,6 +63,18 @@ type ReviewRun struct {
 	Model             string  `json:"model,omitempty"`
 	Error             string  `json:"error,omitempty"`
 	Stderr            string  `json:"stderr,omitempty"`
+
+	// Coverage counts come from the child's run manifest; zero when the
+	// child did not publish one.
+	CoverageSelected  int `json:"coverage_selected,omitempty"`
+	CoverageCompleted int `json:"coverage_completed,omitempty"`
+	CoverageFailed    int `json:"coverage_failed,omitempty"`
+	CoverageExcluded  int `json:"coverage_excluded,omitempty"`
+	// UnreviewableReferences counts ground-truth comments that point at files
+	// the review pipeline excluded (lockfiles, unsupported extensions, secret
+	// paths, ...). They can never be matched and must not silently depress
+	// recall, so the report separates them out.
+	UnreviewableReferences int `json:"unreviewable_references,omitempty"`
 
 	// Predictions are kept in memory for W2 matching; the metrics JSON stays
 	// small and does not embed every comment.
@@ -170,6 +183,14 @@ func (r *Runner) Run(ctx context.Context, repoDir string, inst Instance) (Review
 	run.Predictions = payload.Comments
 	run.Comments = len(payload.Comments)
 	run.ReviewStatus = payload.Status
+	if payload.Manifest != nil {
+		coverage := payload.Manifest.Coverage
+		run.CoverageSelected = len(coverage.Selected)
+		run.CoverageCompleted = len(coverage.Completed)
+		run.CoverageFailed = len(coverage.Failed)
+		run.CoverageExcluded = len(coverage.Excluded)
+		run.UnreviewableReferences = countUnreviewable(inst, excludedPaths(coverage))
+	}
 
 	switch {
 	case run.ExitCode != 0:
@@ -231,11 +252,12 @@ func (r *Runner) reviewArgs(repoDir string, inst Instance) []string {
 }
 
 type reviewPayload struct {
-	SchemaVersion string             `json:"schema_version"`
-	Status        string             `json:"status"`
-	LLM           reviewLLM          `json:"llm"`
-	Summary       *reviewSummary     `json:"summary"`
-	Comments      []model.LlmComment `json:"comments"`
+	SchemaVersion string               `json:"schema_version"`
+	Status        string               `json:"status"`
+	LLM           reviewLLM            `json:"llm"`
+	Summary       *reviewSummary       `json:"summary"`
+	Comments      []model.LlmComment   `json:"comments"`
+	Manifest      *session.RunManifest `json:"manifest,omitempty"`
 }
 
 type reviewLLM struct {
@@ -250,6 +272,34 @@ type reviewSummary struct {
 	InputTokens   int64  `json:"input_tokens"`
 	OutputTokens  int64  `json:"output_tokens"`
 	Elapsed       string `json:"elapsed"`
+}
+
+// excludedPaths flattens the manifest's excluded set into a lookup of the
+// paths the review pipeline refused to dispatch.
+func excludedPaths(coverage session.Coverage) map[string]struct{} {
+	paths := make(map[string]struct{}, len(coverage.Excluded))
+	for _, item := range coverage.Excluded {
+		if item.Path != "" {
+			paths[item.Path] = struct{}{}
+		}
+	}
+	return paths
+}
+
+// countUnreviewable counts reference comments aimed at excluded files. Old
+// and new paths both matter: a reference pointing at a deleted side of an
+// excluded file is equally unmatchable.
+func countUnreviewable(inst Instance, excluded map[string]struct{}) int {
+	if len(excluded) == 0 {
+		return 0
+	}
+	count := 0
+	for _, ref := range inst.Comments {
+		if _, ok := excluded[ref.Path]; ok {
+			count++
+		}
+	}
+	return count
 }
 
 func parseReviewOutput(data []byte) (reviewPayload, error) {
@@ -341,7 +391,25 @@ type Metrics struct {
 	P50Seconds   float64          `json:"p50_seconds"`
 	P95Seconds   float64          `json:"p95_seconds"`
 	CostPerPRUSD float64          `json:"cost_per_pr_usd"`
-	Scored       bool             `json:"scored"`
+	// Coverage aggregates the child manifests: completed / selected over runs
+	// that published one. Separate from recall: a file never dispatched is an
+	// operational gap, not a model miss.
+	Coverage float64 `json:"coverage"`
+	// UnreviewableReferences sums per-run ground-truth comments that pointed
+	// at excluded files; they are reported so recall can be read both ways.
+	UnreviewableReferences int `json:"unreviewable_references"`
+	// LineDistance splits matched pairs by how far the prediction's start
+	// line sat from the reference interval: exact (0) vs within the ±3
+	// tolerance, a direct read on the "location drift" the upstream team
+	// calls out for generic agents.
+	LineDistance LineDistance `json:"line_distance"`
+	Scored       bool         `json:"scored"`
+}
+
+// LineDistance is the location-drift breakdown of accepted matches.
+type LineDistance struct {
+	Exact   int `json:"exact"`
+	Within3 int `json:"within_3"`
 }
 
 // Failures is the failure taxonomy emitted alongside the scores.
@@ -350,6 +418,10 @@ type Failures struct {
 	WrongCategory int `json:"wrong_category"`
 	Missed        int `json:"missed"`
 	FalsePositive int `json:"false_positive"`
+	// Unreviewable is the count of references that could never match because
+	// their file was excluded by the pipeline (lockfiles, unsupported ext,
+	// secret paths). It is a coverage fact, not a model failure.
+	Unreviewable int `json:"unreviewable"`
 }
 
 type datasetReport struct {
@@ -407,19 +479,32 @@ func BuildReport(dataset *Dataset, cfg ReportConfig, runs []ReviewRun) Report {
 	}
 
 	var (
-		tokens  int64
-		elapsed []float64
+		tokens         int64
+		elapsed        []float64
+		selectedTotal  int
+		completedTotal int
+		unreviewable   int
 	)
 	for _, run := range runs {
 		tokens += run.TotalTokens
 		elapsed = append(elapsed, run.ElapsedSeconds)
+		selectedTotal += run.CoverageSelected
+		completedTotal += run.CoverageCompleted
+		unreviewable += run.UnreviewableReferences
 	}
+	if selectedTotal > 0 {
+		report.Metrics.Coverage = roundFloat(float64(completedTotal)/float64(selectedTotal), 4)
+	}
+	report.Metrics.UnreviewableReferences = unreviewable
 	if len(runs) > 0 {
 		report.Metrics.TokensPerPR = roundFloat(float64(tokens)/float64(len(runs)), 2)
 	}
 	report.Metrics.P50Seconds = percentile(elapsed, 0.50)
 	report.Metrics.P95Seconds = percentile(elapsed, 0.95)
 	report.Failures = applyScores(&report.Metrics, dataset, runs)
+	// applyScores rebuilds the taxonomy from matching; the coverage fact is
+	// run-derived, so it is layered on top afterwards rather than inside it.
+	report.Failures.Unreviewable = unreviewable
 	return report
 }
 

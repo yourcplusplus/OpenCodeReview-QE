@@ -254,12 +254,16 @@ func TestBuildReportShape(t *testing.T) {
 	}
 	runs := []ReviewRun{
 		{
-			InstanceID:     "a",
-			Status:         StatusOK,
-			TotalTokens:    100,
-			ElapsedSeconds: 1,
-			Model:          "m1",
-			Predictions:    []model.LlmComment{prediction("a.go", 11, "bug")},
+			InstanceID:             "a",
+			Status:                 StatusOK,
+			TotalTokens:            100,
+			ElapsedSeconds:         1,
+			Model:                  "m1",
+			Predictions:            []model.LlmComment{prediction("a.go", 11, "bug")},
+			CoverageSelected:       2,
+			CoverageCompleted:      1,
+			CoverageExcluded:       1,
+			UnreviewableReferences: 1,
 		},
 		{
 			InstanceID:     "b",
@@ -306,6 +310,16 @@ func TestBuildReportShape(t *testing.T) {
 	}
 	if report.Failures.Missed != 1 || report.Failures.Mislocated != 1 || report.Failures.FalsePositive != 0 {
 		t.Fatalf("failures = %#v", report.Failures)
+	}
+	if report.Metrics.Coverage != 0.5 {
+		t.Fatalf("coverage = %v, want 0.5 (1 completed / 2 selected)", report.Metrics.Coverage)
+	}
+	if report.Metrics.UnreviewableReferences != 1 || report.Failures.Unreviewable != 1 {
+		t.Fatalf("unreviewable = %d / %d, want 1 / 1", report.Metrics.UnreviewableReferences, report.Failures.Unreviewable)
+	}
+	// prediction at line 11 vs reference [10,10] -> distance 1, within tolerance
+	if report.Metrics.LineDistance.Exact != 0 || report.Metrics.LineDistance.Within3 != 1 {
+		t.Fatalf("line distance = %#v", report.Metrics.LineDistance)
 	}
 
 	data, err := json.Marshal(report)

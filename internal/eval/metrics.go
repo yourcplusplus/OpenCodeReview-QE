@@ -62,6 +62,13 @@ func applyScores(metrics *Metrics, dataset *Dataset, runs []ReviewRun) Failures 
 		}
 		scored = true
 		result := Match(run.Predictions, instance.Comments)
+		for _, pair := range result.Matches {
+			if pair.Distance == 0 {
+				metrics.LineDistance.Exact++
+			} else {
+				metrics.LineDistance.Within3++
+			}
+		}
 		counts := scoreCounts{
 			predictions: len(run.Predictions),
 			references:  len(instance.Comments),

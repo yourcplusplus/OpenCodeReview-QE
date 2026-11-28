@@ -29,10 +29,12 @@
     "precision": 0.0, "recall": 0.0, "f1": 0.0,
     "predictions": 0, "references": 0, "matched": 0,
     "by_language": {}, "by_category": {},
+    "coverage": 0.0, "unreviewable_references": 0,
+    "line_distance": {"exact": 0, "within_3": 0},
     "tokens_per_pr": 0, "p50_seconds": 0, "p95_seconds": 0,
     "cost_per_pr_usd": 0.0, "scored": false
   },
-  "failures": {"mislocated": 0, "wrong_category": 0, "missed": 0, "false_positive": 0}
+  "failures": {"mislocated": 0, "wrong_category": 0, "missed": 0, "false_positive": 0, "unreviewable": 0}
 }
 ```
 
@@ -65,7 +67,10 @@ W2 在 W1 之上计算分数：
 - 一条预测最多匹配一条参考，一条参考最多匹配一条预测；候选按行距、预测序号、参考序号稳定排序后贪心；
 - category 归一：`Code Defect → bug`，`Security Vulnerability → security`，`Performance → performance`，`Maintainability and Readability / style / test / documentation / other → maintainability`；
 - `by_language` / `by_category` 的 value 是 `{precision, recall, f1, predictions, references, matched}`；
-- 失败分类：`missed` 是未匹配参考数；未匹配预测在同 path、行号命中但 category 不同时记 `wrong_category`，同 path/category 但行号超出时记 `mislocated`，其余记 `false_positive`。
+- 失败分类：`missed` 是未匹配参考数；未匹配预测在同 path、行号命中但 category 不同时记 `wrong_category`，同 path/category 但行号超出时记 `mislocated`，其余记 `false_positive`；
+- `coverage`：子进程 manifest 的 completed/selected 聚合，"文件没被审到"是运营缺口，不算模型漏报；
+- `unreviewable_references` / `failures.unreviewable`：落在被排除文件（lockfile、不支持后缀、secret 路径）上的参考数，永远不可能匹配，单列出来避免 recall 被系统性压低；
+- `line_distance`：命中对里预测起点到参考区间的距离分布，exact（0）vs within ±3，直接回答上游指出的"位置漂移"问题。
 
 ### AACR 映射
 
