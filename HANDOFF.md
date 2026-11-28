@@ -179,22 +179,26 @@ type ContextProvider interface {
 
 ### W1 — 基座与 eval 骨架
 
-- [ ] `cmd/opencodereview/postprocess.go`：接口 + 空链 + 契约测试。
-- [ ] `review_cmd.go:318` 与 `scan_cmd.go:249` 接入空链（现有文件约 20 行改动）。
-- [ ] `docs/eval-contract.md`。
-- [ ] `internal/eval/dataset.go`：AACR-Bench 适配（先验证 schema）。
-- [ ] `internal/eval/prepare.go`：临时 repo（git init/fetch/checkout，复用 `internal/gitcmd`）。
-- [ ] `internal/eval/run.go`：`os.Executable()` + `review --format json --audience agent`。
-- [ ] 20 PR smoke。
+- [x] `cmd/opencodereview/postprocess.go`：接口 + 空链 + 契约测试。
+- [x] `review_cmd.go:318` 与 `scan_cmd.go:249` 接入空链（现有文件约 20 行改动）。
+- [x] `docs/eval-contract.md`。
+- [x] `internal/eval/dataset.go`：AACR-Bench 适配（先验证 schema）。
+- [x] `internal/eval/prepare.go`：临时 repo（git init/fetch/checkout，复用 `internal/gitcmd`）。
+- [x] `internal/eval/run.go`：`os.Executable()` + `review --format json --audience agent`。
+- [x] 20 PR smoke。
+
+实现记录：AACR 快照是部分 Git 对象库，`fetch` 会因剪枝 tree 失败，`prepare` 自动回退到 `git worktree`；20 PR smoke 使用受控 review stub（本机无 LLM 凭证），当时报告保持 `scored:false`，W2 已开启匹配评分。
 
 验收：`go build ./...`、`go test ./...` 通过；20 条输出合法 metrics JSON；无行为变化（空链）。
 
 ### W2 — 指标与 gate
 
-- [ ] `internal/eval/match.go`：path 精确 + 行号 `±3` + category 映射 + 贪心一对一。
-- [ ] `internal/eval/metrics.go` / `report.go`：P/R/F1、分语言/category、tokens、p50/p95。
-- [ ] `internal/gate/gate.go` + test；`shared_flags.go` / `review_cmd.go` / `main.go` / `gate_error.go`：`--fail-on`、exit 3。
-- [ ] 50 PR baseline。
+- [x] `internal/eval/match.go`：path 精确 + 行号 `±3` + category 映射 + 贪心一对一。
+- [x] `internal/eval/metrics.go` / `report.go`：P/R/F1、分语言/category、tokens、p50/p95。
+- [x] `internal/gate/gate.go` + test；`shared_flags.go` / `review_cmd.go` / `main.go` / `gate_error.go`：`--fail-on`、exit 3。
+- [x] 50 PR baseline。
+
+实现记录：50 PR harness baseline 使用 oracle stub（本机仍无 LLM 凭证），验证 50/50 检出、匹配、指标与失败分类；`precision/recall/F1` 是 harness 结果，不是模型质量。真实模型 baseline 需要配置 LLM 后重跑。
 
 验收：`--fail-on high` 有 high 时 exit 3、`critical` 时 exit 0；运行失败仍 exit 1；`--preview` 不触发。
 
@@ -204,6 +208,12 @@ type ContextProvider interface {
 - [ ] `cmd/opencodereview/memory_cmd.go`：add/list/remove（或 `suppress` 子命令）。
 - [ ] 注册为 PostProcessor；`--memory off|on` 默认 off。
 - [ ] eval 子进程传 `--memory`；对比 off/on。
+
+**方向校准（来自上游官方路线）**：上游已有“反思模型作为过滤器”的单次误报过滤，以及“三层递进定位”；W3 不重复这两件事，定位为**特定领域（repo/language/rule/category）的跨 PR 长期误报记忆**：
+- L1 `location_fingerprint`：path + line + category，仅用于本次 run 内去重；
+- L2 `key_issue_fingerprint`：content/category 归一化、不含行号，抗 comment 漂移；
+- store：JSON + TTL + feedback，按 repo/language/rule 分域；
+- 指标：重复误报拦截率、真缺陷误伤率、recall 变化；不以“总误报拦截率”冒充上游反思过滤的成绩。
 
 验收：抑制后输出缺失对应 comment；真缺陷误伤需人工核验；测试覆盖指纹稳定性/过期/空存储。
 
