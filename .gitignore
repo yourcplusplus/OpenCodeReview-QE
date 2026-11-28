@@ -22,6 +22,9 @@ vendor/
 temp/
 .codegraph/
 
+# Generated eval smoke artifacts (datasets live in the HF cache, not the repo)
+/eval-results/
+
 # Ignore downloaded Go binary, but keep JS entry point
 !bin/ocr.js
 bin/ocr

@@ -256,6 +256,9 @@ func executeScanContext(ctx context.Context, opts scanOptions) (retErr error) {
 		return fmt.Errorf("scan failed: %w", err)
 	}
 
+	comments, postStats := applyPostProcessors(cc.RepoDir, comments, defaultPostProcessors())
+	writePostProcessStats(os.Stderr, postStats)
+
 	return emitRunResult(ctx, ag, comments, startTime, opts.outputFormat, opts.audience, q, llmIdentity, out, nil)
 }
 

@@ -1,0 +1,328 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 alibaba/open-code-review Contributors
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/alibaba/open-code-review/internal/eval"
+	"github.com/spf13/cobra"
+)
+
+type evalOptions struct {
+	dataset         string
+	limit           int
+	repos           []string
+	allLabels       bool
+	snapshotDir     string
+	repoCacheDir    string
+	workDir         string
+	keepWork        bool
+	outputPath      string
+	reviewBin       string
+	reviewArgs      []string
+	provider        string
+	model           string
+	effort          string
+	concurrency     int
+	timeoutMinutes  int
+	maxTools        int
+	maxTokensBudget int
+	noFilter        bool
+	instanceTimeout time.Duration
+}
+
+var evalOpts evalOptions
+
+var evalCmd = &cobra.Command{
+	Use:   "eval [flags]",
+	Short: "Run the AACR-Bench evaluation harness",
+	Long: `OpenCodeReview - AACR-Bench Evaluation
+
+Evaluate the installed review pipeline against a frozen AACR-Bench dataset.
+Each reference PR is materialized from a repository snapshot, reviewed through
+a child 'ocr review --format json --audience agent' process, and reported as an
+ocr.eval/v1 metrics document.
+
+The dataset may be the HuggingFace JSON array or a JSONL file derived from it.
+Repository snapshots are read from --snapshot-dir and cached under --repo-cache;
+extracted caches are reused across runs.`,
+	Example: `  # Smoke 20 PRs from the small-repository subset
+  ocr eval --dataset ~/aacr/v2.json --limit 20 \
+    --repo browser-use/browser-use --repo sveltejs/svelte \
+    --snapshot-dir ~/aacr/snapshots --output metrics.json
+
+  # Use the currently configured model and disable the LLM filter
+  ocr eval --dataset ~/aacr/v2.json --limit 50 --no-filter
+
+  # Reuse an already-built binary instead of the running executable
+  ocr eval --dataset ~/aacr/v2.json --limit 1 --review-bin ./opencodereview`,
+	Args: cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, args []string) error {
+		if err := validateEvalOptions(&evalOpts); err != nil {
+			return err
+		}
+		return executeEvalContext(cmd.Context(), evalOpts)
+	},
+}
+
+func init() {
+	registerEvalFlags(evalCmd, &evalOpts)
+	rootCmd.AddCommand(evalCmd)
+}
+
+func registerEvalFlags(cmd *cobra.Command, opts *evalOptions) {
+	cmd.Flags().StringVar(&opts.dataset, "dataset", "", "path to AACR-Bench JSON array or JSONL (required)")
+	cmd.Flags().IntVar(&opts.limit, "limit", 20, "maximum number of PR instances to evaluate (0 = all)")
+	cmd.Flags().StringSliceVar(&opts.repos, "repo", nil, "only evaluate these repositories (owner/name; repeatable or comma-separated)")
+	cmd.Flags().BoolVar(&opts.allLabels, "all-labels", false, "include label=0 (incorrect) AACR records; default keeps expert-verified positives")
+	cmd.Flags().StringVar(&opts.snapshotDir, "snapshot-dir", envOr("OCR_EVAL_SNAPSHOT_DIR", ""), "directory containing <owner>__<repo>.tar.gz AACR snapshots")
+	cmd.Flags().StringVar(&opts.repoCacheDir, "repo-cache", envOr("OCR_EVAL_REPO_CACHE", ""), "extracted repository cache (default: user cache dir)")
+	cmd.Flags().StringVar(&opts.workDir, "work-dir", "", "scratch directory for per-instance checkouts (default: temp dir)")
+	cmd.Flags().BoolVar(&opts.keepWork, "keep-work", false, "keep scratch checkouts after the run")
+	cmd.Flags().StringVarP(&opts.outputPath, "output", "o", "-", "metrics JSON output path ('-' = stdout)")
+	cmd.Flags().StringVar(&opts.reviewBin, "review-bin", "", "ocr binary to run (default: current executable)")
+	cmd.Flags().StringArrayVar(&opts.reviewArgs, "review-arg", nil, "extra argument passed to the child review command (repeatable)")
+	cmd.Flags().StringVar(&opts.provider, "provider", "", "override the child review provider")
+	cmd.Flags().StringVar(&opts.model, "model", "", "override the child review model")
+	cmd.Flags().StringVar(&opts.effort, "effort", "", "child review effort preset: low | medium | high")
+	cmd.Flags().IntVar(&opts.concurrency, "concurrency", 8, "max concurrent subtasks inside each child review")
+	cmd.Flags().IntVar(&opts.timeoutMinutes, "timeout", 15, "child review task budget in minutes (0 = unlimited)")
+	cmd.Flags().IntVar(&opts.maxTools, "max-tools", 0, "child review max tool rounds per subtask (0 = template default)")
+	cmd.Flags().IntVar(&opts.maxTokensBudget, "max-tokens-budget", 0, "cap total tokens per child review (0 = unlimited)")
+	cmd.Flags().BoolVar(&opts.noFilter, "no-filter", false, "pass --no-filter to the child review")
+	cmd.Flags().DurationVar(&opts.instanceTimeout, "instance-timeout", 0, "outer wall-clock limit per child review (0 = disabled)")
+}
+
+func validateEvalOptions(opts *evalOptions) error {
+	if strings.TrimSpace(opts.dataset) == "" {
+		return fmt.Errorf("--dataset is required")
+	}
+	if opts.limit < 0 {
+		return fmt.Errorf("--limit must be non-negative")
+	}
+	if opts.concurrency <= 0 {
+		return fmt.Errorf("--concurrency must be positive")
+	}
+	if opts.timeoutMinutes < 0 {
+		return fmt.Errorf("--timeout must be non-negative")
+	}
+	if opts.maxTools < 0 {
+		return fmt.Errorf("--max-tools must be non-negative")
+	}
+	if opts.maxTokensBudget < 0 {
+		return fmt.Errorf("--max-tokens-budget must be non-negative")
+	}
+	if opts.instanceTimeout < 0 {
+		return fmt.Errorf("--instance-timeout must be non-negative")
+	}
+	if strings.TrimSpace(opts.outputPath) == "" {
+		opts.outputPath = "-"
+	}
+	return nil
+}
+
+func executeEvalContext(ctx context.Context, opts evalOptions) (retErr error) {
+	dataset, err := eval.Load(opts.dataset, eval.LoadOptions{
+		PositiveOnly: !opts.allLabels,
+		Repos:        opts.repos,
+		Limit:        opts.limit,
+	})
+	if err != nil {
+		return err
+	}
+	if opts.limit > 0 && len(dataset.Instances) < opts.limit {
+		fmt.Fprintf(os.Stderr, "[eval] warning: requested %d instances, dataset selection has %d\n", opts.limit, len(dataset.Instances))
+	}
+	if len(dataset.Instances) == 0 {
+		return fmt.Errorf("dataset selection is empty")
+	}
+
+	reviewBin, err := resolveEvalReviewBin(opts.reviewBin)
+	if err != nil {
+		return err
+	}
+	repoCache := strings.TrimSpace(opts.repoCacheDir)
+	if repoCache == "" {
+		if cacheDir, cacheErr := os.UserCacheDir(); cacheErr == nil {
+			repoCache = filepath.Join(cacheDir, "opencodereview", "eval", "repos")
+		}
+	}
+	preparer, err := eval.NewPreparer(eval.PreparerConfig{
+		SnapshotDir:  opts.snapshotDir,
+		RepoCacheDir: repoCache,
+		WorkDir:      opts.workDir,
+		KeepWork:     opts.keepWork,
+	})
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if closeErr := preparer.Close(); closeErr != nil {
+			retErr = errors.Join(retErr, fmt.Errorf("close eval preparer: %w", closeErr))
+		}
+	}()
+	if opts.keepWork {
+		fmt.Fprintf(os.Stderr, "[eval] keeping scratch work dir: %s\n", preparer.WorkDir())
+	}
+
+	runner := &eval.Runner{Config: eval.ReviewConfig{
+		Bin:             reviewBin,
+		Provider:        opts.provider,
+		Model:           opts.model,
+		Effort:          opts.effort,
+		Concurrency:     opts.concurrency,
+		TimeoutMinutes:  opts.timeoutMinutes,
+		MaxTools:        opts.maxTools,
+		MaxTokensBudget: opts.maxTokensBudget,
+		NoFilter:        opts.noFilter,
+		InstanceTimeout: opts.instanceTimeout,
+		ExtraArgs:       opts.reviewArgs,
+	}}
+
+	runs := make([]eval.ReviewRun, 0, len(dataset.Instances))
+	for i, instance := range dataset.Instances {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		fmt.Fprintf(os.Stderr, "[eval] %d/%d %s (%s#%d, %d reference comments)\n",
+			i+1, len(dataset.Instances), instance.ID, instance.Repo, instance.PRNumber, len(instance.Comments))
+
+		prepared, prepErr := preparer.Prepare(ctx, instance)
+		if prepErr != nil {
+			fmt.Fprintf(os.Stderr, "[eval]   prepare failed: %v\n", prepErr)
+			runs = append(runs, failedEvalRun(instance, eval.StatusPrepareFail, prepErr))
+			continue
+		}
+		run, runErr := runner.Run(ctx, prepared.Dir, instance)
+		closeErr := prepared.Close()
+		if runErr != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			fmt.Fprintf(os.Stderr, "[eval]   review failed: %v\n", runErr)
+			run.Status = eval.StatusFailed
+			run.Error = runErr.Error()
+		}
+		if closeErr != nil {
+			fmt.Fprintf(os.Stderr, "[eval]   warning: close checkout: %v\n", closeErr)
+		}
+		if run.Status == eval.StatusOK {
+			fmt.Fprintf(os.Stderr, "[eval]   ok: %d comments, %d tokens\n", run.Comments, run.TotalTokens)
+		} else {
+			fmt.Fprintf(os.Stderr, "[eval]   %s: %s\n", run.Status, run.Error)
+		}
+		runs = append(runs, run)
+	}
+
+	report := eval.BuildReport(dataset, eval.ReportConfig{
+		Model:           opts.model,
+		Provider:        opts.provider,
+		Effort:          effortLabel(opts.effort),
+		Memory:          "off",
+		Filter:          !opts.noFilter,
+		Concurrency:     opts.concurrency,
+		TimeoutMinutes:  opts.timeoutMinutes,
+		MaxTools:        opts.maxTools,
+		MaxTokensBudget: opts.maxTokensBudget,
+	}, runs)
+
+	if err := writeEvalReport(opts.outputPath, report); err != nil {
+		return err
+	}
+	okCount := 0
+	for _, run := range runs {
+		if run.Status == eval.StatusOK {
+			okCount++
+		}
+	}
+	destination := opts.outputPath
+	if destination == "-" {
+		destination = "stdout"
+	}
+	fmt.Fprintf(os.Stderr, "[eval] wrote %s: %d runs, %d ok, %d failed\n",
+		destination, len(runs), okCount, len(runs)-okCount)
+	if okCount != len(runs) {
+		return fmt.Errorf("%d of %d review(s) failed", len(runs)-okCount, len(runs))
+	}
+	return nil
+}
+
+func failedEvalRun(instance eval.Instance, status string, err error) eval.ReviewRun {
+	return eval.ReviewRun{
+		InstanceID:        instance.ID,
+		Repo:              instance.Repo,
+		PRNumber:          instance.PRNumber,
+		Language:          instance.Language,
+		BaseCommit:        instance.BaseCommit,
+		HeadCommit:        instance.HeadCommit,
+		Status:            status,
+		ExitCode:          -1,
+		ReferenceComments: len(instance.Comments),
+		Error:             err.Error(),
+	}
+}
+
+func resolveEvalReviewBin(configured string) (string, error) {
+	bin := strings.TrimSpace(configured)
+	if bin == "" {
+		executable, err := os.Executable()
+		if err != nil {
+			return "", fmt.Errorf("resolve current executable: %w", err)
+		}
+		bin = executable
+	}
+	info, err := os.Stat(bin)
+	if err != nil {
+		return "", fmt.Errorf("review binary %s: %w", bin, err)
+	}
+	if info.IsDir() {
+		return "", fmt.Errorf("review binary %s is a directory", bin)
+	}
+	return bin, nil
+}
+
+func writeEvalReport(path string, report eval.Report) error {
+	data, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		return fmt.Errorf("encode eval report: %w", err)
+	}
+	data = append(data, '\n')
+	if path == "" || path == "-" {
+		if _, err := os.Stdout.Write(data); err != nil {
+			return fmt.Errorf("write eval report: %w", err)
+		}
+		return nil
+	}
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+		return fmt.Errorf("write eval report: %w", err)
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return fmt.Errorf("install eval report %s: %w", path, err)
+	}
+	return nil
+}
+
+func effortLabel(effort string) string {
+	if strings.TrimSpace(effort) == "" {
+		return "default"
+	}
+	return effort
+}
+
+func envOr(key, fallback string) string {
+	if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+		return value
+	}
+	return fallback
+}

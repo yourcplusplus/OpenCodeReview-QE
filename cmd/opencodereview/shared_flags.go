@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/alibaba/open-code-review/internal/config/template"
+	"github.com/alibaba/open-code-review/internal/gate"
 	"github.com/spf13/cobra"
 )
 
@@ -167,6 +168,9 @@ func validateReviewOptions(opts *reviewOptions) error {
 			return fmt.Errorf("--effort: %w", err)
 		}
 	}
+	if _, _, err := gate.ParseThreshold(opts.failOn); err != nil {
+		return fmt.Errorf("--fail-on: %w", err)
+	}
 	return nil
 }
 
@@ -224,6 +228,8 @@ func registerReviewFlags(cmd *cobra.Command, opts *reviewOptions) {
 	addModelFlag(cmd, &opts.model)
 	cmd.Flags().StringVar(&opts.effort, "effort", "", "review effort preset: low | medium | high (\"\" = configured or default medium)")
 	cmd.RegisterFlagCompletionFunc("effort", completeEnum(template.EffortNames()...))
+	cmd.Flags().StringVar(&opts.failOn, "fail-on", "", "exit 3 when any post-filter finding is at or above this severity: critical | high | medium | low (\"\" = off)")
+	cmd.RegisterFlagCompletionFunc("fail-on", completeEnum("critical", "high", "medium", "low"))
 	cmd.Flags().BoolVar(&opts.noFilter, "no-filter", false, "keep all review comments without LLM post-filtering")
 	cmd.Flags().IntVar(&opts.analysisMaxTokensBudget, "analysis-max-tokens-budget", 0, "cap total input and output tokens for Analysis only (0 = unlimited)")
 	cmd.Flags().BoolVar(&opts.analysis, "analysis", false, "include Behavior, Impact, and maintainer decisions (commit or range only; text/json); incomplete Analysis warns without changing the Review exit status")

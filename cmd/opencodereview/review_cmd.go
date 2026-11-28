@@ -51,6 +51,7 @@ type reviewOptions struct {
 	maxTokens               int
 	maxTokensBudget         int
 	effort                  string
+	failOn                  string
 	noFilter                bool
 	preview                 bool
 	analysis                bool
@@ -94,6 +95,9 @@ var reviewCmd = &cobra.Command{
 
   # Agent mode (summary only, no progress lines)
   ocr review --audience agent
+
+  # Block CI (exit 3) when a high or critical finding remains after filtering
+  ocr review --from main --fail-on high --format json
 
   # Preview which files will be reviewed
   ocr review --preview
@@ -317,6 +321,8 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 	} else {
 		comments, runErr = ag.Run(runCtx)
 	}
+	comments, postStats := applyPostProcessors(cc.RepoDir, comments, defaultPostProcessors())
+	writePostProcessStats(os.Stderr, postStats)
 	manifest := ag.RunManifest()
 
 	// The agent already froze an equal snapshot before session_end was written.
@@ -376,7 +382,7 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 		}
 		return errors.Join(resultErr, emitErr)
 	}
-	return emitErr
+	return reviewExitError(emitErr, opts.failOn, comments)
 }
 
 func resolveReviewMaxTools(templateDefault, cliValue int) int {

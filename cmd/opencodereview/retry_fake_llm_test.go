@@ -51,6 +51,11 @@ type fakeLLM struct {
 	// copy of the package-level markers and may be extended by a test that
 	// reviews files outside that set (the workspace-resume e2e suite does).
 	markers map[string]string
+	// commentOnFirst makes the first main-task call for each file submit a
+	// high-severity code_comment before task_done. Gate tests use it; retry
+	// tests leave it false and see the original task_done-only behavior.
+	commentOnFirst  bool
+	mainCallsByFile map[string]int
 }
 
 // newFakeLLM returns a server that succeeds on the first attempt for every
@@ -64,6 +69,7 @@ func newFakeLLM() *fakeLLM {
 		rateLimitOnce:   map[string]bool{},
 		hardFail:        map[string]bool{},
 		markers:         fileMarkers,
+		mainCallsByFile: map[string]int{},
 	}
 }
 
@@ -210,6 +216,17 @@ func (f *fakeLLM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	// Main-task rounds carry tool definitions; the plan phase does not.
 	if hasTools {
+		f.mu.Lock()
+		f.mainCallsByFile[file]++
+		mainCall := f.mainCallsByFile[file]
+		comment := f.commentOnFirst
+		f.mu.Unlock()
+		if comment && mainCall == 1 {
+			_, _ = fmt.Fprintf(w, `{"id":"msg_comment","type":"message","role":"assistant","model":"claude-test",
+				"content":[{"type":"tool_use","id":"tu_comment","name":"code_comment","input":{"comments":[{"path":%q,"content":"gate fixture finding","category":"bug","severity":"high"}]}}],
+				"stop_reason":"tool_use","usage":{"input_tokens":%d,"output_tokens":5}}`, file, f.mainInputTokens)
+			return
+		}
 		_, _ = fmt.Fprintf(w, `{"id":"msg_1","type":"message","role":"assistant","model":"claude-test",
 			"content":[{"type":"tool_use","id":"tu_1","name":"task_done","input":{"state":"DONE"}}],
 			"stop_reason":"tool_use","usage":{"input_tokens":%d,"output_tokens":5}}`, f.mainInputTokens)
