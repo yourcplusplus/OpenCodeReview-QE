@@ -160,3 +160,27 @@ func TestSnapshotName(t *testing.T) {
 		t.Fatalf("SnapshotName = %q", got)
 	}
 }
+
+func TestDatasetSelect(t *testing.T) {
+	records := []Record{
+		sampleRecord("https://github.com/acme/app/pull/1", "b1", "h1", "a.go", "one", 1, 1, 1),
+		sampleRecord("https://github.com/acme/app/pull/2", "b2", "h2", "b.go", "two", 2, 2, 1),
+		sampleRecord("https://github.com/acme/app/pull/3", "b3", "h3", "c.go", "three", 3, 3, 1),
+	}
+	path := writeDataset(t, "v2.json", records)
+	dataset, err := Load(path, LoadOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	unknown := dataset.Select([]string{"acme__app-pr1@h1", "acme__app-pr3@h3", "acme__app-pr9@zzz"})
+	if len(unknown) != 1 || unknown[0] != "acme__app-pr9@zzz" {
+		t.Fatalf("unknown = %#v", unknown)
+	}
+	if len(dataset.Instances) != 2 {
+		t.Fatalf("instances = %d, want 2", len(dataset.Instances))
+	}
+	if dataset.Instances[0].ID != "acme__app-pr1@h1" || dataset.Instances[1].ID != "acme__app-pr3@h3" {
+		t.Fatalf("selection wrong: %#v", dataset.Instances)
+	}
+}

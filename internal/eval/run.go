@@ -76,9 +76,10 @@ type ReviewRun struct {
 	// recall, so the report separates them out.
 	UnreviewableReferences int `json:"unreviewable_references,omitempty"`
 
-	// Predictions are kept in memory for W2 matching; the metrics JSON stays
-	// small and does not embed every comment.
-	Predictions []model.LlmComment `json:"-"`
+	// Predictions are embedded so the report is self-contained: when the
+	// matching policy evolves, scores can be recomputed offline from the
+	// frozen report instead of re-spending LLM tokens.
+	Predictions []model.LlmComment `json:"predictions,omitempty"`
 }
 
 // Run statuses.

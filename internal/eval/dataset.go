@@ -321,6 +321,32 @@ func normalizeLineRange(from, to int) (int, int) {
 	return from, to
 }
 
+// Select narrows the dataset to the given instance IDs (exact match) and
+// returns the number of IDs that matched nothing. Unknown IDs are reported
+// rather than silently dropped so a typo cannot shrink the run unnoticed.
+func (d *Dataset) Select(ids []string) (unknown []string) {
+	if len(ids) == 0 {
+		return nil
+	}
+	want := make(map[string]struct{}, len(ids))
+	for _, id := range ids {
+		want[strings.TrimSpace(id)] = struct{}{}
+	}
+	kept := make([]Instance, 0, len(want))
+	for _, inst := range d.Instances {
+		if _, ok := want[inst.ID]; ok {
+			kept = append(kept, inst)
+			delete(want, inst.ID)
+		}
+	}
+	d.Instances = kept
+	for id := range want {
+		unknown = append(unknown, id)
+	}
+	slices.Sort(unknown)
+	return unknown
+}
+
 // SnapshotName is the AACR-Bench repository archive name for repo.
 func SnapshotName(repo string) string {
 	return strings.ReplaceAll(strings.TrimSpace(repo), "/", "__") + ".tar.gz"

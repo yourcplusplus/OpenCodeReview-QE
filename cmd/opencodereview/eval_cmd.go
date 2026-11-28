@@ -21,6 +21,7 @@ type evalOptions struct {
 	dataset         string
 	limit           int
 	repos           []string
+	instances       []string
 	allLabels       bool
 	snapshotDir     string
 	repoCacheDir    string
@@ -85,6 +86,7 @@ func registerEvalFlags(cmd *cobra.Command, opts *evalOptions) {
 	cmd.Flags().StringVar(&opts.dataset, "dataset", "", "path to AACR-Bench JSON array or JSONL (required)")
 	cmd.Flags().IntVar(&opts.limit, "limit", 20, "maximum number of PR instances to evaluate (0 = all)")
 	cmd.Flags().StringSliceVar(&opts.repos, "repo", nil, "only evaluate these repositories (owner/name; repeatable or comma-separated)")
+	cmd.Flags().StringSliceVar(&opts.instances, "instance", nil, "only evaluate these instance IDs (exact match; repeatable or comma-separated)")
 	cmd.Flags().BoolVar(&opts.allLabels, "all-labels", false, "include label=0 (incorrect) AACR records; default keeps expert-verified positives")
 	cmd.Flags().StringVar(&opts.snapshotDir, "snapshot-dir", envOr("OCR_EVAL_SNAPSHOT_DIR", ""), "directory containing <owner>__<repo>.tar.gz AACR snapshots")
 	cmd.Flags().StringVar(&opts.repoCacheDir, "repo-cache", envOr("OCR_EVAL_REPO_CACHE", ""), "extracted repository cache (default: user cache dir)")
@@ -156,6 +158,11 @@ func executeEvalContext(ctx context.Context, opts evalOptions) (retErr error) {
 	}
 	if opts.limit > 0 && len(dataset.Instances) < opts.limit {
 		fmt.Fprintf(os.Stderr, "[eval] warning: requested %d instances, dataset selection has %d\n", opts.limit, len(dataset.Instances))
+	}
+	if len(opts.instances) > 0 {
+		if unknown := dataset.Select(opts.instances); len(unknown) > 0 {
+			fmt.Fprintf(os.Stderr, "[eval] warning: %d --instance id(s) matched nothing: %s\n", len(unknown), strings.Join(unknown, ", "))
+		}
 	}
 	if len(dataset.Instances) == 0 {
 		return fmt.Errorf("dataset selection is empty")
