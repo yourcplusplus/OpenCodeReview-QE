@@ -45,6 +45,79 @@ type evalOptions struct {
 
 var evalOpts evalOptions
 
+type evalRescoreOptions struct {
+	dataset    string
+	outputPath string
+	memorySeed string
+}
+
+var evalRescoreOpts evalRescoreOptions
+
+var evalRescoreCmd = &cobra.Command{
+	Use:   "rescore <report.json>",
+	Short: "Recompute matching metrics from a self-contained report",
+	Long: `Recompute every matching-derived metric of an ocr.eval/v1 report against a
+frozen dataset, without re-running any review. Works because reports embed
+each child's predictions: when the matching policy evolves, old runs are
+re-scored offline instead of re-spending LLM tokens.
+
+With --memory-seed, also writes a memory store seeded with every unmatched
+(false-positive) prediction — the simulated developer feedback used for the
+memory off/on ablation.`,
+	Example: `  # Re-score an old report after tweaking the matcher
+  ocr eval rescore metrics.json --dataset data/v2/dataset.json -o rescored.json
+
+  # Produce the FP seed for a memory-on ablation run
+  ocr eval rescore metrics.json --dataset data/v2/dataset.json \
+    --memory-seed fp-seed.json`,
+	Args: exactArgs(1),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return executeEvalRescore(args[0])
+	},
+}
+
+func executeEvalRescore(reportPath string) error {
+	if strings.TrimSpace(evalRescoreOpts.dataset) == "" {
+		return fmt.Errorf("--dataset is required")
+	}
+	dataset, err := eval.Load(evalRescoreOpts.dataset, eval.LoadOptions{
+		PositiveOnly: true,
+	})
+	if err != nil {
+		return err
+	}
+	data, err := os.ReadFile(reportPath)
+	if err != nil {
+		return fmt.Errorf("read report: %w", err)
+	}
+	var report eval.Report
+	if err := json.Unmarshal(data, &report); err != nil {
+		return fmt.Errorf("parse report %s: %w", reportPath, err)
+	}
+
+	rescored, err := eval.Rescore(dataset, report)
+	if err != nil {
+		return err
+	}
+	if strings.TrimSpace(evalRescoreOpts.memorySeed) != "" {
+		store, count, seedErr := eval.MemorySeed(dataset, rescored, time.Now())
+		if seedErr != nil {
+			return seedErr
+		}
+		store.SetPath(evalRescoreOpts.memorySeed)
+		if saveErr := store.Save(); saveErr != nil {
+			return saveErr
+		}
+		fmt.Fprintf(os.Stderr, "[eval] seeded %d false-positive key(s) into %s\n", count, evalRescoreOpts.memorySeed)
+	}
+	if err := writeEvalReport(rescored.OutputPath(evalRescoreOpts.outputPath), rescored); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "[eval] rescored %d run(s): P/R/F1 = %.4f/%.4f/%.4f\n",
+		len(rescored.Runs), rescored.Metrics.Precision, rescored.Metrics.Recall, rescored.Metrics.F1)
+	return nil
+}
+
 var evalCmd = &cobra.Command{
 	Use:   "eval [flags]",
 	Short: "Run the AACR-Bench evaluation harness",
@@ -79,6 +152,10 @@ extracted caches are reused across runs.`,
 
 func init() {
 	registerEvalFlags(evalCmd, &evalOpts)
+	evalCmd.AddCommand(evalRescoreCmd)
+	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.dataset, "dataset", "", "frozen AACR dataset the report was scored against (required)")
+	evalRescoreCmd.Flags().StringVarP(&evalRescoreOpts.outputPath, "output", "o", "-", "rescored report output path ('-' = stdout)")
+	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.memorySeed, "memory-seed", "", "write a memory.json seeded with unmatched predictions (for --memory on ablations)")
 	rootCmd.AddCommand(evalCmd)
 }
 

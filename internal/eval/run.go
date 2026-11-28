@@ -509,6 +509,16 @@ func BuildReport(dataset *Dataset, cfg ReportConfig, runs []ReviewRun) Report {
 	return report
 }
 
+// OutputPath resolves the write target for a rescored report: an explicit
+// path wins; "-" keeps stdout. An empty target (report originally written to
+// stdout) also stays on stdout so a piped rescore round-trips.
+func (r Report) OutputPath(configured string) string {
+	if configured != "" && configured != "-" {
+		return configured
+	}
+	return "-"
+}
+
 func percentile(values []float64, p float64) float64 {
 	if len(values) == 0 {
 		return 0

@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 alibaba/open-code-review Contributors
+
+package eval
+
+import (
+	"fmt"
+	"time"
+
+	"github.com/alibaba/open-code-review/internal/memory"
+)
+
+// Rescore recomputes every matching-derived metric of a report whose runs
+// embed predictions, against a frozen dataset. It is the zero-cost path for
+// iterating on the matching policy: reports are self-contained, so a changed
+// matcher re-scores old runs instead of re-spending LLM tokens.
+//
+// The report must be an ocr.eval/v1 document produced by this package, and
+// every run that embeds predictions must name an instance that exists in the
+// dataset — a report scored against a different dataset would silently
+// produce wrong recall otherwise.
+func Rescore(dataset *Dataset, report Report) (Report, error) {
+	if report.Schema != "ocr.eval/v1" {
+		return Report{}, fmt.Errorf("report schema %q, want %q", report.Schema, "ocr.eval/v1")
+	}
+	known := make(map[string]struct{}, len(dataset.Instances))
+	for _, inst := range dataset.Instances {
+		known[inst.ID] = struct{}{}
+	}
+	unknown := 0
+	for _, run := range report.Runs {
+		if len(run.Predictions) == 0 {
+			continue
+		}
+		if _, ok := known[run.InstanceID]; !ok {
+			unknown++
+		}
+	}
+	if unknown > 0 {
+		return Report{}, fmt.Errorf("%d run(s) embed predictions for instance ids absent from the dataset; wrong dataset?", unknown)
+	}
+	return BuildReport(dataset, report.Config, report.Runs), nil
+}
+
+// MemorySeed builds a suppression store from a scored report: every
+// prediction that did not match a reference is treated as confirmed feedback
+// (the simulation of a developer rejecting the comment) and becomes a global
+// key-issue entry. Matched predictions are never seeded, so the ablation
+// measures exactly one variable: suppressing known false positives.
+func MemorySeed(dataset *Dataset, report Report, now time.Time) (*memory.Store, int, error) {
+	instances := make(map[string]Instance, len(dataset.Instances))
+	for _, inst := range dataset.Instances {
+		instances[inst.ID] = inst
+	}
+	store := memory.NewStore("")
+	seeded := make(map[string]struct{})
+	count := 0
+	for _, run := range report.Runs {
+		inst, ok := instances[run.InstanceID]
+		if !ok {
+			continue
+		}
+		result := Match(run.Predictions, inst.Comments)
+		for _, pi := range result.UnmatchedPredictions {
+			prediction := run.Predictions[pi]
+			if prediction.Content == "" {
+				continue
+			}
+			key := memory.KeyIssueFingerprintFromComment(prediction)
+			if _, dup := seeded[key]; dup {
+				continue
+			}
+			seeded[key] = struct{}{}
+			entry := memory.Entry{
+				Key:       key,
+				Category:  prediction.Category,
+				Reason:    "rescore: unmatched prediction (simulated developer rejection)",
+				Scope:     "", // global: eval checkouts are scratch trees
+				CreatedAt: now.UTC(),
+				ExpiresAt: now.Add(memory.DefaultTTL).UTC(),
+			}
+			if err := store.Add(entry); err != nil {
+				return nil, 0, fmt.Errorf("seed entry: %w", err)
+			}
+			count++
+		}
+	}
+	return store, count, nil
+}

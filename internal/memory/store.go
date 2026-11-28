@@ -64,6 +64,21 @@ func DefaultStorePath(repoDir string) string {
 	return filepath.Join(repoDir, ".opencodereview", "memory.json")
 }
 
+// NewStore returns an empty store bound to path. Use it to build a store
+// programmatically (e.g. eval memory seeding); Open is for reading existing
+// files.
+func NewStore(path string) *Store {
+	return &Store{path: path, entries: make(map[string]Entry)}
+}
+
+// SetPath rebinds where Save writes. Used when a store was built
+// programmatically and the caller decides the destination afterwards.
+func (s *Store) SetPath(path string) {
+	if s != nil {
+		s.path = path
+	}
+}
+
 // Open loads the store at path. A missing file yields an empty store; a
 // corrupt file or a foreign schema is an error so the caller can disable
 // memory loudly instead of silently reviewing with no suppressions.
