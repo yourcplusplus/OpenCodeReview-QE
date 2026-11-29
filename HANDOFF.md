@@ -211,7 +211,11 @@ type ContextProvider interface {
 
 实现记录：PostProcessor 契约下沉到 `internal/postprocess`（internal 包不能 import main）；eval 的 `--memory on --memory-store <file>` 把 curated store 安装进每个临时检出（检出是 scratch 树，不装就无法跨 run 生效）。
 
-**真实 A/B 结果（2026-11-28，DeepSeek Flash，20 条，AACR v2）**：配对口径（16 条共同 ok 实例）P 0.298→0.372、R 0.315→0.393、F1 0.306→0.383，**误伤 = 0**（逐实例 matched 无一下降）；抑制机制端到端生效（stderr 记录 3 条被压）。**关键发现**：78 条种子指纹跨 run 复现仅 3 条（~4%）——Flash 非确定性生成导致同一问题每次措辞不同，content-only 指纹抓不住"换了说法的同一误报"；指标改善的大头是生成方差而非 memory（matched +7 > 抑制 3）。可测试的改进：`extra_body {"temperature":0}` 固定生成，或归一化/模板化指纹键。数据：`eval-results/w3-ablation-paired.json`（含 attribution 警告）。
+**真实 A/B 结果（2026-11-29，DeepSeek Flash，20 条，AACR v2，temperature=0，单变量）**：
+- 早期 A/B（默认温度）被生成方差污染：content 指纹跨 run 复发 0%，matched 波动全来自方差——已归档 `eval-results/w3-ablation-paired.json`；
+- 根因验证：prompt 注入分钟级时间戳 → 结构性非确定；实测 temp=0 下重跑同 PR 评论逐字复发仍为 0%，但**位置指纹（path+行号±3+category）复发 59–65%**；
+- 据此升级双通道抑制（content + location，commit d827d8b）后重跑干净消融：**P 0.306→0.508、FP 失败 39→19（−51%）、mislocated −70%、wrong_category −67%、F1 0.308→0.370；代价 recall −0.018（matched 34→32）**；实际抑制 51 条（content 0 命中 + location 51——双通道设计由数据驱动验证）；
+- coverage 两臂完全一致（0.8090，temp=0 复现了运营路径）；数据归档 `eval-results/w3-ablation-final.json`。
 
 **方向校准（来自上游官方路线）**：上游已有“反思模型作为过滤器”的单次误报过滤，以及“三层递进定位”；W3 不重复这两件事，定位为**特定领域（repo/language/rule/category）的跨 PR 长期误报记忆**：
 - L1 `location_fingerprint`：path + line + category，仅用于本次 run 内去重；
