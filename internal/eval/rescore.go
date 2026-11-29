@@ -71,16 +71,35 @@ func MemorySeed(dataset *Dataset, report Report, now time.Time) (*memory.Store, 
 				continue
 			}
 			seeded[key] = struct{}{}
-			entry := memory.Entry{
+			reason := "rescore: unmatched prediction (simulated developer rejection)"
+			expires := now.Add(memory.DefaultTTL).UTC()
+			if err := store.Add(memory.Entry{
 				Key:       key,
+				Kind:      memory.EntryKindContent,
 				Category:  prediction.Category,
-				Reason:    "rescore: unmatched prediction (simulated developer rejection)",
+				Reason:    reason,
 				Scope:     "", // global: eval checkouts are scratch trees
 				CreatedAt: now.UTC(),
-				ExpiresAt: now.Add(memory.DefaultTTL).UTC(),
+				ExpiresAt: expires,
+			}); err != nil {
+				return nil, 0, fmt.Errorf("seed content entry: %w", err)
 			}
-			if err := store.Add(entry); err != nil {
-				return nil, 0, fmt.Errorf("seed entry: %w", err)
+			// Location channel: the same issue re-appears reworded on the same
+			// file and line (measured recurrence ~60% across runs), so exact
+			// content keys alone would suppress almost nothing on a rerun.
+			if err := store.Add(memory.Entry{
+				Key:       "loc:" + key[:16],
+				Kind:      memory.EntryKindLocation,
+				Category:  prediction.Category,
+				Path:      prediction.Path,
+				StartLine: prediction.StartLine,
+				EndLine:   prediction.EndLine,
+				Reason:    reason,
+				Scope:     "",
+				CreatedAt: now.UTC(),
+				ExpiresAt: expires,
+			}); err != nil {
+				return nil, 0, fmt.Errorf("seed location entry: %w", err)
 			}
 			count++
 		}

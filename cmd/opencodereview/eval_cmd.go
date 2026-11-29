@@ -177,6 +177,7 @@ extracted caches are reused across runs.`,
 func init() {
 	registerEvalFlags(evalCmd, &evalOpts)
 	evalCmd.AddCommand(evalRescoreCmd)
+	evalCmd.AddCommand(evalInstancesCmd)
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.dataset, "dataset", "", "frozen AACR dataset the report was scored against (required)")
 	evalRescoreCmd.Flags().StringVarP(&evalRescoreOpts.outputPath, "output", "o", "-", "rescored report output path ('-' = stdout)")
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.memorySeed, "memory-seed", "", "write a memory.json seeded with unmatched predictions (for --memory on ablations)")
@@ -250,15 +251,35 @@ func validateEvalOptions(opts *evalOptions) error {
 }
 
 func executeEvalContext(ctx context.Context, opts evalOptions) (retErr error) {
+	// Explicit --instance ids are the most precise selector and must bypass
+	// the default --limit window: the dataset's lexicographic head (uppercase
+	// repo names) would otherwise silently cut the requested instances out
+	// before Select ever runs.
+	loadLimit := opts.limit
+	if len(opts.instances) > 0 {
+		loadLimit = 0
+	}
 	dataset, err := eval.Load(opts.dataset, eval.LoadOptions{
 		PositiveOnly: !opts.allLabels,
 		Repos:        opts.repos,
-		Limit:        opts.limit,
+		Limit:        loadLimit,
 	})
 	if err != nil {
 		return err
 	}
-	if opts.limit > 0 && len(dataset.Instances) < opts.limit {
+	if len(opts.instances) > 0 {
+		if unknown := dataset.Select(opts.instances); len(unknown) > 0 {
+			fmt.Fprintf(os.Stderr, "[eval] warning: %d --instance id(s) matched nothing: %s\n", len(unknown), strings.Join(unknown, ", "))
+		}
+		if len(dataset.Instances) == 0 {
+			return fmt.Errorf("dataset selection is empty")
+		}
+		// An explicit --limit still applies on top of the instance selection.
+		if opts.limit > 0 && len(dataset.Instances) > opts.limit {
+			dataset.Instances = dataset.Instances[:opts.limit]
+		}
+	}
+	if opts.limit > 0 && len(opts.instances) == 0 && len(dataset.Instances) < opts.limit {
 		fmt.Fprintf(os.Stderr, "[eval] warning: requested %d instances, dataset selection has %d\n", opts.limit, len(dataset.Instances))
 	}
 	if len(opts.instances) > 0 {
@@ -479,4 +500,27 @@ func installMemoryStore(checkoutDir, storePath string) error {
 		return fmt.Errorf("write checkout memory store: %w", err)
 	}
 	return nil
+}
+
+var evalInstancesCmd = &cobra.Command{
+	Use:   "instances",
+	Short: "List dataset instance IDs usable with --instance",
+	Args:  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, args []string) error {
+		if strings.TrimSpace(evalRescoreOpts.dataset) == "" {
+			return fmt.Errorf("--dataset is required")
+		}
+		dataset, err := eval.Load(evalRescoreOpts.dataset, eval.LoadOptions{
+			PositiveOnly: !evalOpts.allLabels,
+			Repos:        evalOpts.repos,
+		})
+		if err != nil {
+			return err
+		}
+		for _, inst := range dataset.Instances {
+			fmt.Printf("%s  refs=%-3d lang=%s\n", inst.ID, len(inst.Comments), inst.Language)
+		}
+		fmt.Fprintf(os.Stderr, "%d instance(s)\n", len(dataset.Instances))
+		return nil
+	},
 }

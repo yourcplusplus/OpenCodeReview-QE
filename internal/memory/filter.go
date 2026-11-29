@@ -44,10 +44,15 @@ func (f *Filter) Name() string { return "memory" }
 
 // reason names used in Stats.Reasons.
 const (
-	ReasonDuplicate  = "duplicate"
-	ReasonSuppressed = "suppressed"
-	ReasonSaveError  = "save_error"
+	ReasonDuplicate            = "duplicate"
+	ReasonSuppressed           = "suppressed"          // content-fingerprint hit
+	ReasonSuppressedByLocation = "suppressed_location" // path+line+category hit
+	ReasonSaveError            = "save_error"
 )
+
+// lineTolerance matches the eval matcher's drift window: a re-generated
+// finding may shift a couple of lines while staying the same issue.
+const lineTolerance = 3
 
 // Apply implements PostProcessor.
 func (f *Filter) Apply(repoDir string, in []model.LlmComment) ([]model.LlmComment, postprocess.Stats) {
@@ -82,6 +87,13 @@ func (f *Filter) Apply(repoDir string, in []model.LlmComment) ([]model.LlmCommen
 			f.store.RecordHit(key)
 			stats.Suppressed++
 			stats.Reasons[ReasonSuppressed]++
+			changed = true
+			continue
+		}
+		if _, hit := f.store.LookupLocation(comment.Path, comment.Category, comment.StartLine, f.scope, now, lineTolerance); hit {
+			f.store.RecordHit(key)
+			stats.Suppressed++
+			stats.Reasons[ReasonSuppressedByLocation]++
 			changed = true
 			continue
 		}

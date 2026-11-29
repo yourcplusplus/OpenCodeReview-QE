@@ -207,3 +207,36 @@ func TestFilterSaveErrorIsObservable(t *testing.T) {
 		t.Fatalf("save error must be observable: %#v", stats)
 	}
 }
+
+func TestFilterSuppressesByLocationChannel(t *testing.T) {
+	store := newTestStore(t)
+	if err := store.Add(Entry{
+		Key:       "loc-fixture",
+		Kind:      EntryKindLocation,
+		Category:  "bug",
+		Path:      "a.go",
+		StartLine: 10,
+		EndLine:   12,
+		Scope:     "/repo",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	filter := NewFilter(store, "/repo")
+	in := []model.LlmComment{
+		comment("a.go", "reworded beyond recognition", "bug", 13, 14),   // same window
+		comment("a.go", "same file wrong category", "security", 11, 11), // category mismatch
+		comment("b.go", "same text other file", "bug", 11, 11),          // path mismatch
+		comment("a.go", "same file far line", "bug", 40, 40),            // outside window
+	}
+	out, stats := filter.Apply("/repo", in)
+
+	if len(out) != 3 {
+		t.Fatalf("kept %d, want 3: %#v", len(out), out)
+	}
+	if stats.Reasons[ReasonSuppressedByLocation] != 1 || stats.Reasons[ReasonSuppressed] != 0 {
+		t.Fatalf("stats = %#v", stats)
+	}
+	if out[0].Content != "same file wrong category" {
+		t.Fatalf("category mismatch must survive: %#v", out)
+	}
+}

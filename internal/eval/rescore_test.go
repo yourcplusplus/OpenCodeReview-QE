@@ -128,19 +128,28 @@ func TestMemorySeedLabelsOnlyUnmatched(t *testing.T) {
 		t.Fatal(err)
 	}
 	if count != 1 {
-		t.Fatalf("seeded %d entries, want 1 (only the unmatched prediction)", count)
+		t.Fatalf("seeded %d false positives, want 1 (only the unmatched prediction)", count)
 	}
 
+	// Each FP seeds two channels: an exact-content key and a location key.
 	entries := store.List()
-	if len(entries) != 1 {
-		t.Fatalf("entries = %d, want 1", len(entries))
+	if len(entries) != 2 {
+		t.Fatalf("entries = %d, want 2 (content + location)", len(entries))
 	}
 	wantKey := memory.KeyIssueFingerprint("bug", "noise text")
-	if entries[0].Key != wantKey {
-		t.Fatalf("seeded key %s, want %s", entries[0].Key, wantKey)
+	kinds := map[string]memory.Entry{}
+	for _, entry := range entries {
+		kinds[entry.Kind] = entry
+		if entry.Scope != "" {
+			t.Fatalf("seed entries must be global, got scope %q", entry.Scope)
+		}
 	}
-	if entries[0].Scope != "" {
-		t.Fatalf("seed entries must be global, got scope %q", entries[0].Scope)
+	if kinds[memory.EntryKindContent].Key != wantKey {
+		t.Fatalf("content key = %s, want %s", kinds[memory.EntryKindContent].Key, wantKey)
+	}
+	loc := kinds[memory.EntryKindLocation]
+	if loc.Path != "zz.go" || loc.StartLine != 1 || loc.EndLine != 1 {
+		t.Fatalf("location entry = %#v", loc)
 	}
 
 	// The matched prediction ("real defect") must never be seeded.

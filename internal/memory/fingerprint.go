@@ -78,6 +78,10 @@ func LocationFingerprint(c model.LlmComment) string {
 	return hex.EncodeToString(h.Sum(nil))
 }
 
+// normalizeCategoryStr is the exported-behavior twin of normalizeCategory for
+// store-side location matching (package-internal alias).
+func normalizeCategoryStr(category string) string { return normalizeCategory(category) }
+
 // normalizeCategory canonicalizes the OCR category vocabulary. Unknown or
 // empty categories normalize to "unknown" so they still form stable keys.
 func normalizeCategory(category string) string {

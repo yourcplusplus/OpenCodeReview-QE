@@ -21,10 +21,23 @@ const DefaultTTL = 90 * 24 * time.Hour
 // a future format change fails loudly instead of silently ignoring entries.
 const StoreSchema = "ocr.memory/v1"
 
+// Entry kinds. Content entries suppress by exact fingerprint; location
+// entries suppress any comment of the same category that lands on the same
+// file and line window — LLMs reword findings across runs (measured: content
+// keys recur ~0%, location keys ~60%), so suppression needs both channels.
+const (
+	EntryKindContent  = "content"
+	EntryKindLocation = "location"
+)
+
 // Entry is one suppressed key issue.
 type Entry struct {
 	Key       string    `json:"key"`
+	Kind      string    `json:"kind,omitempty"` // content (default) | location
 	Category  string    `json:"category,omitempty"`
+	Path      string    `json:"path,omitempty"`       // location entries only
+	StartLine int       `json:"start_line,omitempty"` // location entries only
+	EndLine   int       `json:"end_line,omitempty"`   // location entries only
 	Reason    string    `json:"reason,omitempty"`
 	Scope     string    `json:"scope,omitempty"` // absolute repo path; empty = global
 	CreatedAt time.Time `json:"created_at"`
@@ -203,6 +216,30 @@ func (s *Store) Prune(now time.Time) int {
 		}
 	}
 	return removed
+}
+
+// LookupLocation finds a live location entry covering the given finding:
+// same file, compatible category, and a line window that contains the
+// prediction's start line. Location entries cannot be hash-keyed because
+// their whole point is range matching, so they are scanned linearly —
+// suppression tables are small (hundreds of entries), and this runs once per
+// generated comment.
+func (s *Store) LookupLocation(path, category string, startLine int, scope string, now time.Time, lineTolerance int) (Entry, bool) {
+	if s == nil {
+		return Entry{}, false
+	}
+	for _, entry := range s.entries {
+		if entry.Kind != EntryKindLocation || entry.Expired(now) || !entry.MatchesScope(scope) {
+			continue
+		}
+		if entry.Path != path || normalizeCategoryStr(entry.Category) != normalizeCategoryStr(category) {
+			continue
+		}
+		if startLine >= entry.StartLine-lineTolerance && startLine <= entry.EndLine+lineTolerance {
+			return entry, true
+		}
+	}
+	return Entry{}, false
 }
 
 // RecordHit increments the hit counter of a live entry. It is a no-op for
