@@ -24,6 +24,7 @@ import (
 	"github.com/alibaba/open-code-review/internal/session"
 	"github.com/alibaba/open-code-review/internal/telemetry"
 	"github.com/alibaba/open-code-review/internal/tool"
+	"github.com/alibaba/open-code-review/internal/verify"
 	"github.com/alibaba/open-code-review/internal/workflow"
 	"github.com/spf13/cobra"
 
@@ -54,6 +55,8 @@ type reviewOptions struct {
 	effort                  string
 	failOn                  string
 	memory                  string
+	verify                  string
+	verifyBudget            int
 	noFilter                bool
 	preview                 bool
 	analysis                bool
@@ -330,6 +333,11 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 			fmt.Fprintf(os.Stderr, "[ocr] warning: --memory disabled for this run: %v\n", memErr)
 		} else {
 			processors = append(processors, memoryFilter)
+		}
+	}
+	if opts.verify == "on" {
+		if rt != nil && rt.Client != nil {
+			processors = append(processors, verify.NewVerifier(rt.Client, rt.Model, cc.RepoDir, 2, opts.verifyBudget))
 		}
 	}
 	comments, postStats := postprocess.Apply(cc.RepoDir, comments, processors)

@@ -179,6 +179,17 @@ func validateReviewOptions(opts *reviewOptions) error {
 	default:
 		return fmt.Errorf("--memory: must be off or on")
 	}
+	switch strings.ToLower(strings.TrimSpace(opts.verify)) {
+	case "", "off":
+		opts.verify = "off"
+	case "on":
+		opts.verify = "on"
+		if opts.verifyBudget < 0 {
+			return fmt.Errorf("--verify-budget must be non-negative")
+		}
+	default:
+		return fmt.Errorf("--verify: must be off or on")
+	}
 	return nil
 }
 
@@ -240,6 +251,9 @@ func registerReviewFlags(cmd *cobra.Command, opts *reviewOptions) {
 	cmd.RegisterFlagCompletionFunc("fail-on", completeEnum("critical", "high", "medium", "low"))
 	cmd.Flags().StringVar(&opts.memory, "memory", "off", "suppress known false positives from the cross-PR memory store: off | on (store: <repo>/.opencodereview/memory.json)")
 	cmd.RegisterFlagCompletionFunc("memory", completeEnum("off", "on"))
+	cmd.Flags().StringVar(&opts.verify, "verify", "off", "second-stage judge verification for high/critical findings: off | on (budget-aware LLM re-check)")
+	cmd.RegisterFlagCompletionFunc("verify", completeEnum("off", "on"))
+	cmd.Flags().IntVar(&opts.verifyBudget, "verify-budget", 50000, "total token budget for the verify pass (0 = disabled)")
 	cmd.Flags().BoolVar(&opts.noFilter, "no-filter", false, "keep all review comments without LLM post-filtering")
 	cmd.Flags().IntVar(&opts.analysisMaxTokensBudget, "analysis-max-tokens-budget", 0, "cap total input and output tokens for Analysis only (0 = unlimited)")
 	cmd.Flags().BoolVar(&opts.analysis, "analysis", false, "include Behavior, Impact, and maintainer decisions (commit or range only; text/json); incomplete Analysis warns without changing the Review exit status")
