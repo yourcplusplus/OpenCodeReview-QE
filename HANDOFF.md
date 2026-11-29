@@ -230,7 +230,9 @@ type ContextProvider interface {
 - [ ] 200 PR（或 100）全量；effort low/medium/high、`--no-filter`、memory on/off。
 - [ ] 失败分类：漏报（定位错/类别错/误报/预算）。
 - [ ] `README` 增补、`CONTRIBUTIONS.md`（新增包/改动文件/净增行数）、简历 bullet。
-- [ ] 可选：verify pass + ContextProvider。
+- [x] 可选：verify pass + ContextProvider。
+
+实现记录（2026-11-29）：`internal/verify` — Verifier 作为 PostProcessor，对 ≥high 的 finding 做预算内 judge 复核（FileContextProvider 提供 ±40 行窗口，路径穿越拒绝），withdraw 撤销 / 错误与预算耗尽保留并分 reason 计数；`review --verify on|off` + `--verify-budget`（默认 5 万 token）。e2e：fixture judge withdraw → 评论在输出前消失、gate 通过；uphold → 保留；off → 不变。**效果数字待真跑**（每条复核一次 LLM 调用，仅 high/critical）。
 
 ---
 

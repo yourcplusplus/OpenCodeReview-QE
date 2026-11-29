@@ -57,7 +57,10 @@ type fakeLLM struct {
 	commentOnFirst bool
 	// commentText overrides the content of the comment emitted when
 	// commentOnFirst is set; empty defaults to the gate fixture text.
-	commentText     string
+	commentText string
+	// judgeSees is the verdict the fixture judge returns for verify-pass
+	// requests (default withdraw).
+	judgeSees       string
 	mainCallsByFile map[string]int
 }
 
@@ -188,6 +191,19 @@ func (f *fakeLLM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			panic(err)
 		}
 		_, _ = fmt.Fprintf(w, `{"id":"msg_group","type":"message","role":"assistant","model":"claude-test",
+			"content":[{"type":"text","text":%s}],
+			"stop_reason":"end_turn","usage":{"input_tokens":10,"output_tokens":5}}`, text)
+		return
+	}
+
+	if bytes.Contains(raw, []byte("code review verification judge")) {
+		verdict := "withdraw"
+		if f.judgeSees != "" {
+			verdict = f.judgeSees
+		}
+		text, _ := json.Marshal(map[string]string{"verdict": verdict, "reason": "fixture verdict"})
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = fmt.Fprintf(w, `{"id":"msg_judge","type":"message","role":"assistant","model":"claude-test",
 			"content":[{"type":"text","text":%s}],
 			"stop_reason":"end_turn","usage":{"input_tokens":10,"output_tokens":5}}`, text)
 		return
