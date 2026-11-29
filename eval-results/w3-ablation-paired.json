@@ -1,0 +1,242 @@
+{
+  "paired": [
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "off": {
+        "predictions": 2,
+        "matched": 1,
+        "references": 6
+      },
+      "on": {
+        "predictions": 2,
+        "matched": 1,
+        "references": 6
+      }
+    },
+    {
+      "instance_id": "astral-sh__uv-pr12941@61b521f",
+      "off": {
+        "predictions": 0,
+        "matched": 0,
+        "references": 1
+      },
+      "on": {
+        "predictions": 0,
+        "matched": 0,
+        "references": 1
+      }
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "off": {
+        "predictions": 12,
+        "matched": 2,
+        "references": 7
+      },
+      "on": {
+        "predictions": 17,
+        "matched": 4,
+        "references": 7
+      }
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "off": {
+        "predictions": 19,
+        "matched": 9,
+        "references": 25
+      },
+      "on": {
+        "predictions": 17,
+        "matched": 9,
+        "references": 25
+      }
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "off": {
+        "predictions": 2,
+        "matched": 0,
+        "references": 1
+      },
+      "on": {
+        "predictions": 4,
+        "matched": 0,
+        "references": 1
+      }
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "off": {
+        "predictions": 6,
+        "matched": 1,
+        "references": 2
+      },
+      "on": {
+        "predictions": 4,
+        "matched": 1,
+        "references": 2
+      }
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "off": {
+        "predictions": 7,
+        "matched": 1,
+        "references": 1
+      },
+      "on": {
+        "predictions": 4,
+        "matched": 1,
+        "references": 1
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "off": {
+        "predictions": 2,
+        "matched": 1,
+        "references": 3
+      },
+      "on": {
+        "predictions": 3,
+        "matched": 1,
+        "references": 3
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "off": {
+        "predictions": 12,
+        "matched": 4,
+        "references": 8
+      },
+      "on": {
+        "predictions": 11,
+        "matched": 5,
+        "references": 8
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "off": {
+        "predictions": 9,
+        "matched": 1,
+        "references": 11
+      },
+      "on": {
+        "predictions": 8,
+        "matched": 2,
+        "references": 11
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "off": {
+        "predictions": 5,
+        "matched": 2,
+        "references": 7
+      },
+      "on": {
+        "predictions": 6,
+        "matched": 3,
+        "references": 7
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr5177@419534c",
+      "off": {
+        "predictions": 4,
+        "matched": 1,
+        "references": 1
+      },
+      "on": {
+        "predictions": 3,
+        "matched": 1,
+        "references": 1
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "off": {
+        "predictions": 1,
+        "matched": 0,
+        "references": 2
+      },
+      "on": {
+        "predictions": 2,
+        "matched": 2,
+        "references": 2
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "off": {
+        "predictions": 7,
+        "matched": 2,
+        "references": 3
+      },
+      "on": {
+        "predictions": 5,
+        "matched": 2,
+        "references": 3
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "off": {
+        "predictions": 1,
+        "matched": 1,
+        "references": 6
+      },
+      "on": {
+        "predictions": 1,
+        "matched": 1,
+        "references": 6
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "off": {
+        "predictions": 5,
+        "matched": 2,
+        "references": 5
+      },
+      "on": {
+        "predictions": 7,
+        "matched": 2,
+        "references": 5
+      }
+    }
+  ],
+  "summary": {
+    "design": "paired A/B on 16 common ok instances; memory is the only intended variable; both runs on deepseek-flash, budget 400k, filter on",
+    "off_report": "eval-results/w3-real-20pr-off.json (20/20 ok)",
+    "on_report": "eval-results/w3-real-20pr-on.json (16/20 ok; 4 failed with HTTP 402 insufficient balance mid-run)",
+    "seed": "eval-results/w3-fp-seed.json (78 unmatched predictions from the off report, global scope)",
+    "paired_totals": {
+      "instances": 16,
+      "matched_off": 28,
+      "matched_on": 35,
+      "predictions_off": 94,
+      "predictions_on": 94,
+      "references": 89,
+      "casualty_instances": 0
+    },
+    "paired_metrics": {
+      "precision_off": 0.2979,
+      "precision_on": 0.3723,
+      "recall_off": 0.3146,
+      "recall_on": 0.3933,
+      "f1_off": 0.306,
+      "f1_on": 0.3825
+    },
+    "memory_direct_effect": {
+      "suppressed_in_stderr": 3,
+      "seed_keys": 78,
+      "cross_run_recurrence": "3/78 (~4%)"
+    },
+    "attribution_warning": "matched +7 exceeds the 3 suppressed comments: most of the metric delta is LLM generation variance (DeepSeek Flash is non-deterministic across identical inputs), not memory. The causal memory effect is bounded by the 3 suppressed comments; zero casualties observed (per-instance matched never decreased).",
+    "key_finding": "exact-content fingerprints rarely recur across independent generations (3/78 ~4%): same issue is reworded differently each run. Memory pipelines need deterministic generation (temperature=0) or normalized/semantic keys to show large ablation deltas on single-shot benchmarks."
+  }
+}

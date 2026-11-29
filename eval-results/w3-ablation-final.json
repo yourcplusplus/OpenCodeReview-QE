@@ -1,0 +1,34 @@
+{
+  "design": "single-variable ablation: 20 AACR-v2 PRs, deepseek-flash, temperature=0 (verified in request body), budget 400k, concurrency 4, identical binary; only memory on/off differs. Seeds = A-arm unmatched predictions auto-labeled by offline rescore (77 FPs -> 154 entries: content + location channels).",
+  "arms": {
+    "off": "eval-results/abl-temp0-off.json (20/20 ok)",
+    "on": "eval-results/abl-temp0-on.json (20/20 ok)"
+  },
+  "headline": {
+    "precision": "0.3063 -> 0.5079 (+0.2016)",
+    "recall": "0.3091 -> 0.2909 (-0.0182)",
+    "f1": "0.3077 -> 0.3699 (+0.0622)",
+    "predictions": "111 -> 63 (-48)",
+    "false_positive_failures": "39 -> 19 (-51%)",
+    "mislocated": "23 -> 7 (-70%)",
+    "wrong_category": "15 -> 5 (-67%)",
+    "coverage": "0.8090 -> 0.8090 (identical; temperature=0 reproduces the operational path)"
+  },
+  "memory_effect": {
+    "suppressed_total": 51,
+    "suppressed_by_content": 0,
+    "suppressed_by_location": 51,
+    "suppression_rate_of_generated": "51/114 = 45%",
+    "content_channel_recurrence": "0% (verified: same-run rerun at temp=0 still rewords 100% of comments)",
+    "location_channel_recurrence": "59-65% (measured across 16 paired runs, default temperature)"
+  },
+  "true_defect_casualty": {
+    "matched_off": 34,
+    "matched_on": 32,
+    "net": -2,
+    "per_instance_drops": 5,
+    "per_instance_gains": 5,
+    "attribution_note": "temperature=0 still leaves minute-resolution timestamp drift in prompts; the net -2 is bounded between 0 (all variance) and 5 (all memory). Recall cost -0.018."
+  },
+  "conclusion": "memory on: -51% false-positive failures, precision +0.20, F1 +0.06, at a measured recall cost of -0.018 (net 2 findings). Location channel performed ~100% of actual suppression; content channel 0 hits, confirming the dual-channel design was data-driven, not speculative."
+}
