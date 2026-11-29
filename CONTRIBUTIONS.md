@@ -40,15 +40,22 @@ W1 smoke：20 个 AACR v2 PR 走通 `snapshot -> 临时 git 检出 -> review 子
 
 ## 评测数字
 
-| 指标 | 值 | 配置 |
-|---|---|---|
-| Harness 自检 P/R/F1 | 0.8698 / 1.0000 / 0.9304 | AACR v2 50 PR，oracle stub，**非模型质量** |
-| Harness 自检 tokens / PR | 1200.2 | 同上 |
-| Harness 自检 p50 / p95 | 1s / 1s | 同上 |
-| 真实模型 Precision / Recall / F1 | TODO | 需配置 LLM 凭证后重跑 |
-| memory 重复误报下降 | TODO | off vs on（W3） |
+**真实模型基线（DeepSeek Flash，AACR v2 20 PR，temperature=0，单变量消融）**
 
-50 PR 自检的失败分类为 `false_positive=50, missed=0, mislocated=0, wrong_category=0`，与 oracle stub 每个 PR 额外注入 1 条噪声的预期一致。报告：`eval-results/w2-50pr-baseline.json`（gitignored）。
+| 指标 | memory off | memory on | Δ |
+|---|---:|---:|---:|
+| Precision | 0.3063 | **0.5079** | +0.20 |
+| Recall | 0.3091 | 0.2909 | −0.018（真缺陷代价） |
+| **F1** | 0.3077 | **0.3699** | +0.062 |
+| 误报失败 | 39 | **19** | −51% |
+| 定位失败 | 23 | **7** | −70% |
+| 类别失败 | 15 | **5** | −67% |
+| 覆盖率 | 0.809 | 0.809 | 不变 |
+| tokens/PR | 40.0 万 | 41.0 万 | +2% |
+
+memory 实际抑制 51 条生成评论（占生成量 45%），通道归因：content 0 命中、**location 51 命中**——实测内容指纹跨 run 复发 0%（prompt 注入时间戳导致结构性非确定），位置指纹复发 59–65%，双通道由数据驱动得出。误伤上界 5 条 / 净 2 条（temp=0 仍保留时间戳方差，报告归档 `eval-results/w3-ablation-final.json`）。
+
+**Harness 自检（oracle stub，非模型质量）**：50 PR oracle 基线 P/R/F1 = 0.8698/1.0000/0.9304，失败分类与注入噪声一致，证明打分器正确。
 
 ## 许可证
 
