@@ -12,13 +12,14 @@
 
 | 模块 | 文件 | 行数 | 说明 |
 |---|---|---|---|
-| PostProcessor 链 | `cmd/opencodereview/postprocess.go` | 84 | 空链 + 顺序/不变量/幂等契约测试（228 行测试） |
-| Eval | `internal/eval/{dataset,prepare,run,match,metrics}.go` | 1,509 | AACR 适配、临时检出、runner、匹配与指标（985 行测试） |
-| Eval CLI | `cmd/opencodereview/eval_cmd.go` | 328 | `ocr eval` 命令、报告写出（179 行测试） |
+| PostProcessor 链 | `internal/postprocess/` + `cmd/opencodereview/postprocess.go` | 107 | 接口下沉 + 顺序/不变量/幂等契约测试（310 行测试） |
+| Eval | `internal/eval/{dataset,prepare,run,match,metrics,rescore,negatives,verify_replay}.go` | 2,098 | AACR 适配、临时检出、runner、匹配、指标、离线重算、负样本、verify 回放（1,511 行测试） |
+| Eval CLI | `cmd/opencodereview/eval_cmd.go` | 674 | `ocr eval` / `eval rescore` / `eval instances` / `eval verify` 命令（190 行测试） |
 | Gate | `internal/gate/` | 138 | severity 阈值、`gate.Error`、exit 3（112 行测试） |
 | Gate CLI | `cmd/opencodereview/gate_error.go` | 38 | 退出码映射、过滤后判定（128 行测试） |
-| Memory | `internal/memory/` | TODO | 两级指纹、抑制表、TTL（W3） |
-| Verify（可选） | `internal/verify/` | TODO | 二阶段验证 + ContextProvider（W4） |
+| Memory | `internal/memory/` | 488 | 内容+位置双通道指纹、抑制表、TTL、store（537 行测试） |
+| Memory CLI | `cmd/opencodereview/memory_cmd.go` | 235 | `ocr memory add/list/remove`（e2e 123 行） |
+| Verify（可选） | `internal/verify/` | 227 | 二阶段验证 + ContextProvider + 预算控制（234 行测试） |
 
 W1 smoke：20 个 AACR v2 PR 走通 `snapshot -> 临时 git 检出 -> review 子进程 -> metrics JSON`。W2 的 50 PR harness baseline 使用 oracle stub（本机没有 LLM 凭证），验证 50/50 检出、匹配、分类与指标；这些数字不是模型质量，真实模型基线需要配置 LLM 后重跑。
 
@@ -57,6 +58,7 @@ memory 实际抑制 51 条生成评论（占生成量 45%），通道归因：co
 
 **effort 消融**：low 省 28% token 掉 0.047 F1；**high 多花 10% token 只涨 0.005 F1**——曲线在 medium 饱和。
 **filter 消融**：本子集端到端未测出净收益（F1 +0.024 在方差内，误报数不变）；与官方拦截率口径不矛盾。
+**verify 离线回放**（冻结基线 predictions，只重跑 judge）：111 条预测中 31 条 high/critical 进入复核；两次回放撤回 1 / 0 条，均为 FP（TP 丢失 0），F1 +0.003 / 0；judge token 为 review 总量的 1.4–1.8%。结论：高危段误报密度低，收益在 judge 抖动内，**默认关闭**；误报主体在 medium/low 段。
 **Harness 自检（oracle stub，非模型质量）**：50 PR oracle 基线 P/R/F1 = 0.8698/1.0000/0.9304，失败分类与注入噪声一致，证明打分器正确。
 完整报告：`docs/w4-ablation-report.md` + `eval-results/w4-ablation-matrix.json`。
 

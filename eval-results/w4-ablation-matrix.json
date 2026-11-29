@@ -1,0 +1,133 @@
+{
+  "schema": "ocr.eval-ablation/v1",
+  "dataset": "AACR v2 first 20 PRs",
+  "model": "deepseek-flash",
+  "protocol": "temperature=0, budget 400k, concurrency 4, single variable per arm",
+  "arms": {
+    "baseline_medium": {
+      "precision": 0.3063,
+      "recall": 0.3091,
+      "f1": 0.3077,
+      "matched": 34,
+      "predictions": 111,
+      "references": 110,
+      "coverage": 0.809,
+      "tokens_per_pr": 399550.8,
+      "p50_seconds": 96,
+      "p95_seconds": 166.05,
+      "total_tokens": 7991016,
+      "terminal": {
+        "complete": 13,
+        "partial": 7
+      },
+      "failures": {
+        "mislocated": 23,
+        "wrong_category": 15,
+        "missed": 76,
+        "false_positive": 39,
+        "unreviewable": 5
+      }
+    },
+    "effort_low": {
+      "precision": 0.2784,
+      "recall": 0.2455,
+      "f1": 0.2609,
+      "matched": 27,
+      "predictions": 97,
+      "references": 110,
+      "coverage": 0.7753,
+      "tokens_per_pr": 286270.9,
+      "p50_seconds": 59,
+      "p95_seconds": 110.7,
+      "total_tokens": 5725418,
+      "terminal": {
+        "partial": 6,
+        "complete": 14
+      },
+      "failures": {
+        "mislocated": 13,
+        "wrong_category": 17,
+        "missed": 83,
+        "false_positive": 40,
+        "unreviewable": 5
+      }
+    },
+    "effort_high": {
+      "precision": 0.307,
+      "recall": 0.3182,
+      "f1": 0.3125,
+      "matched": 35,
+      "predictions": 114,
+      "references": 110,
+      "coverage": 0.7865,
+      "tokens_per_pr": 438168.75,
+      "p50_seconds": 125,
+      "p95_seconds": 208.55,
+      "total_tokens": 8763375,
+      "terminal": {
+        "partial": 8,
+        "complete": 12
+      },
+      "failures": {
+        "mislocated": 23,
+        "wrong_category": 12,
+        "missed": 75,
+        "false_positive": 44,
+        "unreviewable": 5
+      }
+    },
+    "no_filter": {
+      "precision": 0.3364,
+      "recall": 0.3273,
+      "f1": 0.3318,
+      "matched": 36,
+      "predictions": 107,
+      "references": 110,
+      "coverage": 0.7191,
+      "tokens_per_pr": 386802.35,
+      "p50_seconds": 81,
+      "p95_seconds": 156.75,
+      "total_tokens": 7736047,
+      "terminal": {
+        "partial": 7,
+        "complete": 13
+      },
+      "failures": {
+        "mislocated": 14,
+        "wrong_category": 18,
+        "missed": 74,
+        "false_positive": 39,
+        "unreviewable": 5
+      }
+    },
+    "memory_on": {
+      "precision": 0.5079,
+      "recall": 0.2909,
+      "f1": 0.3699,
+      "matched": 32,
+      "predictions": 63,
+      "references": 110,
+      "coverage": 0.809,
+      "tokens_per_pr": 409527.5,
+      "p50_seconds": 88.5,
+      "p95_seconds": 164.9,
+      "total_tokens": 8190550,
+      "terminal": {
+        "complete": 14,
+        "partial": 6
+      },
+      "failures": {
+        "mislocated": 7,
+        "wrong_category": 5,
+        "missed": 78,
+        "false_positive": 19,
+        "unreviewable": 5
+      }
+    }
+  },
+  "findings": {
+    "effort": "high adds +10% tokens for +0.005 F1 over medium — the curve saturates at medium; low trades 28% tokens for -0.047 F1",
+    "filter": "no-filter shows no net F1 loss on this subset (+0.024, within variance; FP identical) — upstream filter contribution not measurable end-to-end at n=20",
+    "memory": "the only arm with a clear F1 gain (+0.062): FP failures -51%, precision +0.20, recall cost -0.018; location channel performed all suppression"
+  }
+}

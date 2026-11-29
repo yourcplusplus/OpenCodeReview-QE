@@ -1,0 +1,36 @@
+{
+  "schema": "ocr.eval-verify-replay/v1",
+  "source_report": "eval-results/abl-temp0-off.json",
+  "dataset": "AACR-Bench v2 (sha256 98ef74e4d4d9adb08b6b6feab41294df785ebc9312570e1a77bbff48638c4129)",
+  "protocol": "offline judge replay over frozen baseline predictions (ocr eval verify); deepseek-flash, temperature=0, min severity high, budget 200000; review generations not re-run",
+  "eligible": 31,
+  "findings": 111,
+  "replays": [
+    {
+      "run": 1,
+      "withdrawn": 1,
+      "withdrawn_matched": 0,
+      "withdrawn_unmatched": 1,
+      "upheld": 30,
+      "judge_tokens": 140366,
+      "precision": 0.3091,
+      "recall": 0.3091,
+      "f1": 0.3091
+    },
+    {
+      "run": 2,
+      "withdrawn": 0,
+      "withdrawn_matched": 0,
+      "withdrawn_unmatched": 0,
+      "upheld": 31,
+      "judge_tokens": 114269,
+      "precision": 0.3063,
+      "recall": 0.3091,
+      "f1": 0.3077
+    }
+  ],
+  "review_tokens_total": 7991016,
+  "judge_token_share": "1.4%-1.8% of review tokens",
+  "conclusion": "Two replays differ by one borderline withdrawal: the judge is not bitwise stable at temperature=0. At the high/critical threshold verify removes 0-1 false positives per 31 eligible findings, so the F1 gain (0 to +0.003) is inside judge noise. Default off; the false-positive mass sits below the threshold.",
+  "archived_report": "eval-results/abl-temp0-off.verified.json is replay run 2"
+}

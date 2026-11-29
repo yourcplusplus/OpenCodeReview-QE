@@ -68,6 +68,49 @@ A real-world code review benchmark built from **50** popular open-source reposit
 
 ![Benchmark](imgs/benchmark-en.png)
 
+## Quality-Engineering Extension (This Fork)
+
+This fork (Apache-2.0) leaves the review agent — tool loop, session, diff pipeline — untouched and adds four measurable quality-engineering capabilities around its output. Everything is a CLI subcommand or a comment post-processor, so upstream behavior is unchanged when the new flags are off.
+
+| Capability | Entry point | What it does |
+|---|---|---|
+| **Eval harness** | `ocr eval` | Reviews AACR-Bench PRs from repository snapshots and reports Precision / Recall / F1 (±3-line matching with category mapping), a five-way failure taxonomy, coverage, line drift, token and latency percentiles. |
+| **CI gate** | `--fail-on high` | Blocks the pipeline on surviving findings with a dedicated exit code `3`, distinct from a run failure (`1`); `--preview` never triggers it. |
+| **Cross-PR memory** | `--memory on --memory-store memory.json` | Suppresses recurring false positives with content and location fingerprints (TTL, feedback via `ocr memory add`). |
+| **Verify pass** | `--verify on` | Re-checks high/critical findings with a budgeted judge call and withdraws the ones ruled false positives. |
+
+### Ablation results
+
+> 20 AACR-Bench v2 PRs (6 repositories), DeepSeek Flash, `temperature=0`, one variable changed per arm, identical binary / budget / concurrency. Full report: [`docs/w4-ablation-report.md`](docs/w4-ablation-report.md).
+
+| Arm | Precision | Recall | F1 | Tokens/PR |
+|---|---:|---:|---:|---:|
+| Baseline (medium effort, filter on) | 0.3063 | 0.3091 | 0.3077 | 400k |
+| Effort low | 0.2784 | 0.2455 | 0.2609 | 286k |
+| Effort high | 0.3070 | 0.3182 | 0.3125 | 438k |
+| `--no-filter` | 0.3364 | 0.3273 | 0.3318 | 387k |
+| **Memory on** | **0.5079** | 0.2909 | **0.3699** | 410k |
+
+What the numbers say:
+
+- **Effort saturates at medium.** High effort buys +0.005 F1 for +10% tokens; low effort saves 28% tokens and loses 0.047 F1.
+- **Memory is the only intervention with a clear F1 gain** (+0.062): false-positive failures drop 39 → 19 (−51%), precision rises 0.31 → 0.51, at a recall cost of 0.018. The location channel does the work (51 suppressions; exact-content recurrence across runs was 0%).
+- **The built-in filter shows no measurable end-to-end F1 difference at n=20** (+0.024, within run variance). This measures end-to-end F1, not the filter's interception rate, so it does not contradict upstream's filter benchmark.
+- **Verify at the high/critical threshold is inside judge noise**: two offline replays over 31 eligible findings withdrew 1 and 0 false positives (F1 +0.003 / 0) for 1.4–1.8% extra tokens — default off; the false-positive mass sits below the threshold.
+
+Reproduce an arm:
+
+```bash
+ocr eval --dataset aacr-v2.json --limit 20 \
+  --snapshot-dir ~/aacr/snapshots --provider deepseek --model deepseek-flash \
+  --output arm.json
+
+# Re-score archived predictions after a matcher change — no LLM calls:
+ocr eval rescore arm.json --dataset aacr-v2.json -o rescored.json
+```
+
+The matching policy and report schema are documented in [`docs/eval-contract.md`](docs/eval-contract.md); the change inventory is in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
+
 ## Why Open Code Review?
 
 ### The Problem with General-Purpose Agents

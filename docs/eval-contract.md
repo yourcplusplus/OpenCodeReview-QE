@@ -97,6 +97,24 @@ ocr eval --dataset data/v2/dataset.json --limit 20 \
 
 `--snapshot-dir` 放 HuggingFace `Alibaba-Aone/aacr-bench-repos` 的 `repos/*.tar.gz`。没有 LLM 凭证时可以用 `--review-bin` 指向一个受控 stub 做 harness 验证；报告的 `config.model` / `runs[].model` 会显示 stub 名称，这类分数不得作为模型质量引用。
 
+## Verify 回放契约
+
+`ocr eval verify <report.json> --dataset <frozen.json>` 对报告内嵌的 predictions 重新执行 verify judge，**不重跑 review**：
+
+- 只对 severity ≥ `--min-severity`（high | critical，默认 high）的预测发起 judge 调用，总预算 `--verify-budget`；
+- 检出从 `--repo-cache` / `--snapshot-dir` 重建，供 ContextProvider 读取 ±40 行窗口；
+- 输出仍是 `ocr.eval/v1`，新增 optional `verify` 段：
+
+```json
+{"min_severity": 2, "budget_tokens": 200000, "instances": 18,
+ "findings_before": 111, "findings_eligible": 31,
+ "withdrawn": 0, "withdrawn_matched": 0, "withdrawn_unmatched": 0,
+ "upheld": 31, "errors": 0, "budget_exhausted": 0, "judge_tokens": 114269}
+```
+
+- `withdrawn_matched` 是撤回里匹配过参考的数量（真阳性损失），`withdrawn_unmatched` 是移除的误报；
+- 没有 predictions 的 run 原样保留；`negative_echo` 会被丢弃——它描述的是已不存在的预测集合。
+
 ## Gate 契约
 
 `ocr review --fail-on <critical|high|medium|low>` 在评论输出之后判定**经 PostProcessor 过滤后的** comments：

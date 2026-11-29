@@ -232,9 +232,11 @@ type ContextProvider interface {
 - [x] `CONTRIBUTIONS.md`（新增包/改动文件/真实数字）、简历 bullet 已填充真实数字。
 - [x] 可选：verify pass + ContextProvider。
 - [ ] 200 PR（或 100）全量扩展（快照已备 24 仓库，待预算）。
-- [ ] `README` 增补（待定稿后）。
+- [x] `README` 增补（Quality-Engineering Extension 章节 + 消融表 + 复现命令）。
 
-实现记录（2026-11-29）：`internal/verify` — Verifier 作为 PostProcessor，对 ≥high 的 finding 做预算内 judge 复核（FileContextProvider 提供 ±40 行窗口，路径穿越拒绝），withdraw 撤销 / 错误与预算耗尽保留并分 reason 计数；`review --verify on|off` + `--verify-budget`（默认 5 万 token）。e2e：fixture judge withdraw → 评论在输出前消失、gate 通过；uphold → 保留；off → 不变。**效果数字待真跑**（每条复核一次 LLM 调用，仅 high/critical）。
+实现记录（2026-11-29）：`internal/verify` — Verifier 作为 PostProcessor，对 ≥high 的 finding 做预算内 judge 复核（FileContextProvider 提供 ±40 行窗口，路径穿越拒绝），withdraw 撤销 / 错误与预算耗尽保留并分 reason 计数；`review --verify on|off` + `--verify-budget`（默认 5 万 token）。e2e：fixture judge withdraw → 评论在输出前消失、gate 通过；uphold → 保留；off → 不变。
+
+**效果已实测（离线回放，2026-11-29）**：新增 `ocr eval verify <report>`，冻结基线臂已归档的 predictions，只重跑 judge（不重跑 review）。111 条预测中 31 条 high/critical 进入复核；两次回放分别撤回 1 条（TP 丢失 0、FP 移除 1，F1 +0.003）和 0 条（指标不变），judge token 为 review 总量的 1.4–1.8%。结论：高危段误报密度低，verify 收益在 judge 抖动内，**默认关闭**；误报主体在 medium/low，需先加 `--verify-min-severity` 才能测。证据：`eval-results/abl-temp0-off.verified.json`、`eval-results/w4-verify-replay.json`、报告 §4。
 
 ---
 
