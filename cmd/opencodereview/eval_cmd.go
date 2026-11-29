@@ -49,6 +49,7 @@ type evalRescoreOptions struct {
 	dataset    string
 	outputPath string
 	memorySeed string
+	negatives  string
 	instances  []string
 }
 
@@ -119,7 +120,7 @@ func executeEvalRescore(reportPath string) error {
 		report.Runs = filtered
 	}
 
-	rescored, err := eval.Rescore(dataset, report)
+	rescored, err := eval.Rescore(dataset, report, evalRescoreOpts.negatives)
 	if err != nil {
 		return err
 	}
@@ -181,6 +182,7 @@ func init() {
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.dataset, "dataset", "", "frozen AACR dataset the report was scored against (required)")
 	evalRescoreCmd.Flags().StringVarP(&evalRescoreOpts.outputPath, "output", "o", "-", "rescored report output path ('-' = stdout)")
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.memorySeed, "memory-seed", "", "write a memory.json seeded with unmatched predictions (for --memory on ablations)")
+	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.negatives, "negatives", "", "AACR v1 dataset file: score predictions against expert-rejected comments (label=0) and embed negative_echo")
 	evalRescoreCmd.Flags().StringSliceVar(&evalRescoreOpts.instances, "instance", nil, "rescore only these instance IDs (exact match; repeatable or comma-separated)")
 	rootCmd.AddCommand(evalCmd)
 }
