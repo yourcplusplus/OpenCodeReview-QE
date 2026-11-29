@@ -14,6 +14,8 @@ import (
 	"time"
 
 	"github.com/alibaba/open-code-review/internal/eval"
+	"github.com/alibaba/open-code-review/internal/llm"
+	"github.com/alibaba/open-code-review/internal/verify"
 	"github.com/spf13/cobra"
 )
 
@@ -76,6 +78,139 @@ memory off/on ablation.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return executeEvalRescore(args[0])
 	},
+}
+
+type evalVerifyOptions struct {
+	dataset      string
+	snapshotDir  string
+	repoCacheDir string
+	workDir      string
+	keepWork     bool
+	outputPath   string
+	minSeverity  string
+	budget       int
+	provider     string
+	model        string
+}
+
+var evalVerifyOpts evalVerifyOptions
+
+var evalVerifyCmd = &cobra.Command{
+	Use:   "verify <report.json>",
+	Short: "Replay second-stage verification over archived predictions",
+	Long: `Re-apply the verify judge to the predictions embedded in an ocr.eval/v1
+report, without re-running any review. The review generations stay frozen, so
+the precision/recall delta isolates the verify decision itself instead of
+mixing in generation variance; only judge calls are spent.
+
+Every checkout is reconstructed from the AACR snapshots named by --snapshot-dir.
+Runs without embedded predictions are left untouched. The output report carries
+a "verify" section with the withdraw/uphold/error/budget counts and judge tokens.`,
+	Example: `  # Replay the judge over a baseline arm's predictions
+  ocr eval verify arm.json --dataset data/v2/dataset.json \
+    --snapshot-dir ~/aacr/snapshots --verify-budget 200000 -o arm-verified.json`,
+	Args: exactArgs(1),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return executeEvalVerify(args[0])
+	},
+}
+
+// parseVerifySeverity maps a name to the gate/verify rank scale.
+func parseVerifySeverity(raw string) (int, error) {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "", "high":
+		return 2, nil
+	case "critical":
+		return 3, nil
+	default:
+		return 0, fmt.Errorf("--min-severity: must be high or critical")
+	}
+}
+
+func executeEvalVerify(reportPath string) (retErr error) {
+	opts := evalVerifyOpts
+	if strings.TrimSpace(opts.dataset) == "" {
+		return fmt.Errorf("--dataset is required")
+	}
+	if opts.budget < 0 {
+		return fmt.Errorf("--verify-budget must be non-negative")
+	}
+	minSeverity, err := parseVerifySeverity(opts.minSeverity)
+	if err != nil {
+		return err
+	}
+	dataset, err := eval.Load(opts.dataset, eval.LoadOptions{PositiveOnly: true})
+	if err != nil {
+		return err
+	}
+	data, err := os.ReadFile(reportPath)
+	if err != nil {
+		return fmt.Errorf("read report: %w", err)
+	}
+	var report eval.Report
+	if err := json.Unmarshal(data, &report); err != nil {
+		return fmt.Errorf("parse report %s: %w", reportPath, err)
+	}
+
+	repoCache := strings.TrimSpace(opts.repoCacheDir)
+	if repoCache == "" {
+		if cacheDir, cacheErr := os.UserCacheDir(); cacheErr == nil {
+			repoCache = filepath.Join(cacheDir, "opencodereview", "eval", "repos")
+		}
+	}
+	preparer, err := eval.NewPreparer(eval.PreparerConfig{
+		SnapshotDir:  opts.snapshotDir,
+		RepoCacheDir: repoCache,
+		WorkDir:      opts.workDir,
+		KeepWork:     opts.keepWork,
+	})
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if closeErr := preparer.Close(); closeErr != nil {
+			retErr = errors.Join(retErr, fmt.Errorf("close eval preparer: %w", closeErr))
+		}
+	}()
+
+	cfgPath, err := defaultConfigPath()
+	if err != nil {
+		return err
+	}
+	endpoint, err := llm.ResolveEndpointWithOptions(cfgPath, llm.ResolveOptions{
+		Context:  context.Background(),
+		Provider: opts.provider,
+		Model:    opts.model,
+	})
+	if err != nil {
+		return fmt.Errorf("resolve LLM endpoint: %w", err)
+	}
+	client := llm.NewLLMClient(endpoint, nil, nil)
+
+	replayed, stats, err := eval.ReplayVerify(context.Background(), dataset, report, eval.VerifyReplayConfig{
+		MinSeverity:  minSeverity,
+		BudgetTokens: opts.budget,
+		Checkout: func(ctx context.Context, inst eval.Instance) (string, func(), error) {
+			prepared, prepErr := preparer.Prepare(ctx, inst)
+			if prepErr != nil {
+				return "", nil, prepErr
+			}
+			return prepared.Dir, func() { _ = prepared.Close() }, nil
+		},
+		NewVerifier: func(repoDir string) *verify.Verifier {
+			return verify.NewVerifier(client, endpoint.Model, repoDir, minSeverity, opts.budget)
+		},
+	})
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "[eval] %s\n", stats.Describe())
+	if err := writeEvalReport(replayed.OutputPath(opts.outputPath), replayed); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "[eval] replay P/R/F1 = %.4f/%.4f/%.4f\n",
+		replayed.Metrics.Precision, replayed.Metrics.Recall, replayed.Metrics.F1)
+	return nil
 }
 
 func executeEvalRescore(reportPath string) error {
@@ -184,6 +319,17 @@ func init() {
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.memorySeed, "memory-seed", "", "write a memory.json seeded with unmatched predictions (for --memory on ablations)")
 	evalRescoreCmd.Flags().StringVar(&evalRescoreOpts.negatives, "negatives", "", "AACR v1 dataset file: score predictions against expert-rejected comments (label=0) and embed negative_echo")
 	evalRescoreCmd.Flags().StringSliceVar(&evalRescoreOpts.instances, "instance", nil, "rescore only these instance IDs (exact match; repeatable or comma-separated)")
+	evalCmd.AddCommand(evalVerifyCmd)
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.dataset, "dataset", "", "frozen AACR dataset the report was scored against (required)")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.snapshotDir, "snapshot-dir", envOr("OCR_EVAL_SNAPSHOT_DIR", ""), "directory containing <owner>__<repo>.tar.gz AACR snapshots")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.repoCacheDir, "repo-cache", envOr("OCR_EVAL_REPO_CACHE", ""), "extracted repository cache (default: user cache dir)")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.workDir, "work-dir", "", "scratch directory for per-instance checkouts (default: temp dir)")
+	evalVerifyCmd.Flags().BoolVar(&evalVerifyOpts.keepWork, "keep-work", false, "keep scratch checkouts after the replay")
+	evalVerifyCmd.Flags().StringVarP(&evalVerifyOpts.outputPath, "output", "o", "-", "replayed report output path ('-' = stdout)")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.minSeverity, "min-severity", "high", "lowest severity to judge: high | critical")
+	evalVerifyCmd.Flags().IntVar(&evalVerifyOpts.budget, "verify-budget", 50000, "total judge token budget for the replay (0 = disabled)")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.provider, "provider", "", "override the judge provider")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.model, "model", "", "override the judge model")
 	rootCmd.AddCommand(evalCmd)
 }
 

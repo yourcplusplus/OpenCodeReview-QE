@@ -81,6 +81,9 @@ func TestVerifyWithdrawsJudgeRejectedFinding(t *testing.T) {
 	if client.calls != 1 {
 		t.Fatalf("judge calls = %d, want 1", client.calls)
 	}
+	if v.TokensUsed != 100 {
+		t.Fatalf("TokensUsed = %d, want the judge response total (100)", v.TokensUsed)
+	}
 }
 
 func TestVerifyKeepsJudgeUpheldFinding(t *testing.T) {

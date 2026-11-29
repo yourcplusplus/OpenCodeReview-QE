@@ -31,6 +31,12 @@ var severityRank = map[string]int{
 	"low":      0,
 }
 
+// SeverityRank maps a severity label onto the verify/gate rank scale. Unknown
+// or empty labels rank 0 (low).
+func SeverityRank(label string) int {
+	return severityRank[strings.ToLower(strings.TrimSpace(label))]
+}
+
 // ContextProvider builds the evidence text a judge sees for one finding.
 // The diff is the precise context for review findings; providers exist so a
 // future richer context (repo search, dependency graph) can be swapped in
@@ -94,7 +100,11 @@ type Verifier struct {
 	MinSeverity  int // verify findings at or above this rank
 	BudgetTokens int
 	Provider     ContextProvider
-	now          func() time.Time
+	// TokensUsed is the judge token total of the last Apply call. Replay and
+	// the eval harness read it; the review path reports it via postprocess
+	// stats instead.
+	TokensUsed int64
+	now        func() time.Time
 }
 
 // NewVerifier builds a Verifier over the given client. minSeverity uses the
@@ -130,6 +140,7 @@ Respond with ONLY a JSON object: {"verdict":"uphold"|"withdraw","reason":"<one s
 // withdrawn findings are dropped.
 func (v *Verifier) Apply(repoDir string, in []model.LlmComment) ([]model.LlmComment, postprocess.Stats) {
 	stats := postprocess.Stats{Reasons: map[string]int{}}
+	v.TokensUsed = 0
 	if len(in) == 0 || v.Client == nil || v.BudgetTokens <= 0 {
 		return in, stats
 	}
@@ -142,7 +153,7 @@ func (v *Verifier) Apply(repoDir string, in []model.LlmComment) ([]model.LlmComm
 	used := int64(0)
 	out := make([]model.LlmComment, 0, len(in))
 	for _, comment := range in {
-		if severityRank[strings.ToLower(strings.TrimSpace(comment.Severity))] < v.MinSeverity {
+		if SeverityRank(comment.Severity) < v.MinSeverity {
 			out = append(out, comment)
 			continue
 		}
@@ -175,6 +186,7 @@ func (v *Verifier) Apply(repoDir string, in []model.LlmComment) ([]model.LlmComm
 			out = append(out, comment)
 		}
 	}
+	v.TokensUsed = used
 	return out, stats
 }
 

@@ -486,6 +486,8 @@ type Report struct {
 	Failures     Failures      `json:"failures"`
 	Runs         []ReviewRun   `json:"runs"`
 	NegativeEcho *NegativeEcho `json:"negative_echo,omitempty"`
+	// Verify is set only by an offline verification replay (ocr eval verify).
+	Verify *VerifyReplayStats `json:"verify,omitempty"`
 }
 
 // BuildReport aggregates child runs into the stable metrics document.

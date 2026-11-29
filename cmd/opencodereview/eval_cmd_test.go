@@ -177,3 +177,19 @@ func TestEffortLabel(t *testing.T) {
 		t.Fatalf("effortLabel high = %q", got)
 	}
 }
+
+func TestParseVerifySeverity(t *testing.T) {
+	tests := map[string]int{"": 2, "high": 2, "HIGH": 2, "critical": 3}
+	for raw, want := range tests {
+		got, err := parseVerifySeverity(raw)
+		if err != nil {
+			t.Fatalf("parseVerifySeverity(%q): %v", raw, err)
+		}
+		if got != want {
+			t.Fatalf("parseVerifySeverity(%q) = %d, want %d", raw, got, want)
+		}
+	}
+	if _, err := parseVerifySeverity("medium"); err == nil {
+		t.Fatal("medium must be rejected: the judge threshold is high/critical")
+	}
+}
