@@ -381,3 +381,20 @@ func TestParseElapsed(t *testing.T) {
 		t.Fatalf("fallback = %v", got)
 	}
 }
+
+func TestParsePostProcessStats(t *testing.T) {
+	stderr := "[eval] noise\n" +
+		"[ocr] postprocess: suppressed 5 comment(s)\n" +
+		"[ocr] postprocess:   suppressed: 2\n" +
+		"[ocr] postprocess:   suppressed_location: 3\n"
+	stats := parsePostProcessStats(stderr)
+	if stats == nil || stats.Suppressed != 5 {
+		t.Fatalf("stats = %#v", stats)
+	}
+	if stats.ByReason["suppressed"] != 2 || stats.ByReason["suppressed_location"] != 3 {
+		t.Fatalf("by_reason = %#v", stats.ByReason)
+	}
+	if parsePostProcessStats("no stats here") != nil {
+		t.Fatal("missing block must yield nil")
+	}
+}

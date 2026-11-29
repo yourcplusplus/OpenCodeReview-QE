@@ -75,6 +75,10 @@ type ReviewRun struct {
 	// paths, ...). They can never be matched and must not silently depress
 	// recall, so the report separates them out.
 	UnreviewableReferences int `json:"unreviewable_references,omitempty"`
+	// PostProcess is the child's post-processing outcome parsed from its
+	// diagnostics (memory suppression channels, dedup) — persisted so ablation
+	// reports are self-contained without stderr scraping.
+	PostProcess *PostProcessStats `json:"postprocess,omitempty"`
 
 	// Predictions are embedded so the report is self-contained: when the
 	// matching policy evolves, scores can be recomputed offline from the
@@ -184,6 +188,7 @@ func (r *Runner) Run(ctx context.Context, repoDir string, inst Instance) (Review
 	run.Predictions = payload.Comments
 	run.Comments = len(payload.Comments)
 	run.ReviewStatus = payload.Status
+	run.PostProcess = parsePostProcessStats(tail.String())
 	if payload.Manifest != nil {
 		coverage := payload.Manifest.Coverage
 		run.CoverageSelected = len(coverage.Selected)
@@ -273,6 +278,45 @@ type reviewSummary struct {
 	InputTokens   int64  `json:"input_tokens"`
 	OutputTokens  int64  `json:"output_tokens"`
 	Elapsed       string `json:"elapsed"`
+}
+
+// PostProcessStats mirrors the child's [ocr] postprocess diagnostics.
+type PostProcessStats struct {
+	Suppressed int            `json:"suppressed"`
+	ByReason   map[string]int `json:"by_reason"`
+}
+
+// parsePostProcessStats reads the postprocess block from child stderr:
+//
+//	[ocr] postprocess: suppressed 5 comment(s)
+//	[ocr] postprocess:   suppressed: 2
+//	[ocr] postprocess:   suppressed_location: 3
+//
+// Returns nil when the child printed no suppression block (empty chain).
+func parsePostProcessStats(stderr string) *PostProcessStats {
+	total := -1
+	byReason := map[string]int{}
+	for line := range strings.SplitSeq(stderr, "\n") {
+		line = strings.TrimSpace(line)
+		if trimmedBody, isTotal := strings.CutPrefix(line, "[ocr] postprocess: suppressed "); isTotal {
+			if n, err := strconv.Atoi(strings.TrimSuffix(strings.TrimSpace(trimmedBody), " comment(s)")); err == nil {
+				total = n
+			}
+			continue
+		}
+		if rest, ok := strings.CutPrefix(line, "[ocr] postprocess:"); ok {
+			rest = strings.TrimSpace(rest)
+			if reason, num, found := strings.Cut(rest, ": "); found {
+				if n, err := strconv.Atoi(strings.TrimSpace(num)); err == nil {
+					byReason[strings.TrimSpace(reason)] = n
+				}
+			}
+		}
+	}
+	if total < 0 {
+		return nil
+	}
+	return &PostProcessStats{Suppressed: total, ByReason: byReason}
 }
 
 // excludedPaths flattens the manifest's excluded set into a lookup of the

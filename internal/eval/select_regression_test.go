@@ -6,7 +6,9 @@ import (
 	"testing"
 )
 
-func TestDebugSelectRealDataset(t *testing.T) {
+// Regression: --instance must match IDs exactly as generated from the frozen
+// dataset (the CLI default --limit window once cut these out).
+func TestSelectRealDatasetRegression(t *testing.T) {
 	d, err := Load("/home/haoliang26/.cache/opencodereview/eval/datasets/v2.json", LoadOptions{PositiveOnly: true})
 	if err != nil {
 		t.Fatal(err)
