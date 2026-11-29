@@ -479,12 +479,13 @@ type datasetReport struct {
 
 // Report is the `ocr.eval/v1` metrics document.
 type Report struct {
-	Schema   string        `json:"schema"`
-	Dataset  datasetReport `json:"dataset"`
-	Config   ReportConfig  `json:"config"`
-	Metrics  Metrics       `json:"metrics"`
-	Failures Failures      `json:"failures"`
-	Runs     []ReviewRun   `json:"runs"`
+	Schema       string        `json:"schema"`
+	Dataset      datasetReport `json:"dataset"`
+	Config       ReportConfig  `json:"config"`
+	Metrics      Metrics       `json:"metrics"`
+	Failures     Failures      `json:"failures"`
+	Runs         []ReviewRun   `json:"runs"`
+	NegativeEcho *NegativeEcho `json:"negative_echo,omitempty"`
 }
 
 // BuildReport aggregates child runs into the stable metrics document.

@@ -78,7 +78,7 @@ func TestRescoreReproducesFreshMetrics(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	rescored, err := Rescore(dataset, fromFile)
+	rescored, err := Rescore(dataset, fromFile, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,12 +108,12 @@ func TestRescoreRejectsWrongDataset(t *testing.T) {
 	}
 
 	empty := &Dataset{Name: DatasetName, Instances: nil}
-	if _, err := Rescore(empty, report); err == nil {
+	if _, err := Rescore(empty, report, ""); err == nil {
 		t.Fatal("predictions for unknown instances must be rejected")
 	}
 
 	report.Schema = "other/v1"
-	if _, err := Rescore(rescoreDataset(), report); err == nil {
+	if _, err := Rescore(rescoreDataset(), report, ""); err == nil {
 		t.Fatal("foreign schema must be rejected")
 	}
 }

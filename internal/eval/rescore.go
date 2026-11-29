@@ -5,6 +5,7 @@ package eval
 
 import (
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/alibaba/open-code-review/internal/memory"
@@ -19,7 +20,7 @@ import (
 // every run that embeds predictions must name an instance that exists in the
 // dataset — a report scored against a different dataset would silently
 // produce wrong recall otherwise.
-func Rescore(dataset *Dataset, report Report) (Report, error) {
+func Rescore(dataset *Dataset, report Report, negativesPath string) (Report, error) {
 	if report.Schema != "ocr.eval/v1" {
 		return Report{}, fmt.Errorf("report schema %q, want %q", report.Schema, "ocr.eval/v1")
 	}
@@ -39,7 +40,17 @@ func Rescore(dataset *Dataset, report Report) (Report, error) {
 	if unknown > 0 {
 		return Report{}, fmt.Errorf("%d run(s) embed predictions for instance ids absent from the dataset; wrong dataset?", unknown)
 	}
-	return BuildReport(dataset, report.Config, report.Runs), nil
+	rescored := BuildReport(dataset, report.Config, report.Runs)
+	if strings.TrimSpace(negativesPath) != "" {
+		set, count, err := LoadNegatives(negativesPath)
+		if err != nil {
+			return Report{}, fmt.Errorf("load negatives: %w", err)
+		}
+		echo := set.ScoreNegatives(report.Runs, LineTolerance)
+		echo.Negatives = count
+		rescored.NegativeEcho = echo
+	}
+	return rescored, nil
 }
 
 // MemorySeed builds a suppression store from a scored report: every

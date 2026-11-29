@@ -93,6 +93,9 @@ type Dataset struct {
 // value keeps every label and every repository.
 type LoadOptions struct {
 	PositiveOnly bool
+	// NegativeOnly keeps label=0 records only (AACR expert-rejected comments).
+	// Mutually exclusive with PositiveOnly; PositiveOnly wins if both are set.
+	NegativeOnly bool
 	Repos        []string
 	Limit        int
 }
@@ -205,6 +208,9 @@ func groupRecords(records []Record, opts LoadOptions) ([]Instance, error) {
 			return nil, fmt.Errorf("%s: label must be 0 or 1, got %d", where, record.Label)
 		}
 		if opts.PositiveOnly && record.Label != 1 {
+			continue
+		}
+		if opts.NegativeOnly && !opts.PositiveOnly && record.Label != 0 {
 			continue
 		}
 
