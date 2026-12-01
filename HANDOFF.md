@@ -238,6 +238,8 @@ type ContextProvider interface {
 
 **效果已实测（离线回放，2026-11-29）**：新增 `ocr eval verify <report>`，冻结基线臂已归档的 predictions，只重跑 judge（不重跑 review）。111 条预测中 31 条 high/critical 进入复核；两次回放分别撤回 1 条（TP 丢失 0、FP 移除 1，F1 +0.003）和 0 条（指标不变），judge token 为 review 总量的 1.4–1.8%。结论：高危段误报密度低，verify 收益在 judge 抖动内，**默认关闭**；误报主体在 medium/low，需先加 `--verify-min-severity` 才能测。证据：`eval-results/abl-temp0-off.verified.json`、`eval-results/w4-verify-replay.json`、报告 §4。
 
+**运行时尝试（负结果，已回滚，2026-12-01）**：先做 `ocr eval trace` 诊断（20 PR：7 partial、17 个未覆盖文件 100% 是 budget、工具失败仅 3/664），据此实现 `--budget-scheduler`（请求级 reserve/settle + per-group lease）。20 PR 对照结果：coverage 0.809→0.472、F1 0.308→0.218、tokens −24%、2 个运行完全失败；把预算提高到 baseline 实际花费（cline pr5524 55 万）仍是 0/18（baseline 53.6 万覆盖 14/18）。根因是请求级预留在并发 group 之间形成 finalization 活锁；baseline 的"超支"实际在买 coverage。调度代码已回滚，`ocr eval trace` 与诊断证据保留；运行时线停止，不再投入。
+
 ---
 
 ## 8. 评测协议（AACR-Bench）
