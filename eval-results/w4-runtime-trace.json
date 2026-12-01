@@ -1,0 +1,834 @@
+{
+  "schema": "ocr.eval-trace/v1",
+  "summary": {
+    "runs": 20,
+    "complete": 13,
+    "partial": 7,
+    "failed": 0,
+    "selected": 89,
+    "completed": 72,
+    "failed_items": 17,
+    "coverage": 0.809,
+    "tokens": 7991016,
+    "tool_calls": 664,
+    "tool_failures": 3,
+    "task_retries": 15,
+    "llm_errors": 0,
+    "failed_by_class": {
+      "budget": 17
+    }
+  },
+  "runs": [
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-955770570/c54e913c-d993-4a54-b824-72902a1b7d99.jsonl",
+      "session_id": "c54e913c-d993-4a54-b824-72902a1b7d99",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "repo": "astral-sh/uv",
+      "base_commit": "b871d2d102c122bd81236fede24e0567e637d710",
+      "head_commit": "ed57db2b34c2a7a955b2dc76583dce7ace02e628",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:47:16Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 165.512025189,
+      "tokens": 454942,
+      "groups": [
+        {
+          "paths": [
+            "crates/uv-cache-key/Cargo.toml",
+            "crates/uv-cache-key/src/canonical_url.rs",
+            "crates/uv-distribution-types/src/any.rs"
+          ],
+          "tokens": 454942
+        }
+      ],
+      "tool_calls": 27,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 3,
+        "completed": 3,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-3723586807/3e5e14d4-31ec-4db7-afb5-1ba171de6474.jsonl",
+      "session_id": "3e5e14d4-31ec-4db7-afb5-1ba171de6474",
+      "instance_id": "astral-sh__uv-pr12941@61b521f",
+      "repo": "astral-sh/uv",
+      "base_commit": "041c7a5e63d5559ce5571a30e177c072b1b357b2",
+      "head_commit": "61b521f4e9a1e8bdba760394740814f25cc108c2",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:50:02Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 3.832297108,
+      "tokens": 13847,
+      "groups": [
+        {
+          "paths": [
+            "crates/uv/Cargo.toml"
+          ],
+          "tokens": 13847
+        }
+      ],
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 1,
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-3802746634/c03363a7-fa04-4d0a-9a3b-51bf889f0aa2.jsonl",
+      "session_id": "c03363a7-fa04-4d0a-9a3b-51bf889f0aa2",
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "base_commit": "7c369e84052aaee15a6dedf8928b5af4c869037b",
+      "head_commit": "29e03a6294edfe43b49eba20fe49099cef601d34",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:50:07Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 102.459749391,
+      "tokens": 185205,
+      "groups": [
+        {
+          "paths": [
+            ".github/scripts/download-translations.js",
+            ".github/workflows/poeditor-sync.yml"
+          ],
+          "tokens": 185205
+        }
+      ],
+      "tool_calls": 13,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 2,
+        "completed": 2,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-2973823812/02ad706a-0d64-4739-bed4-771add2797f0.jsonl",
+      "session_id": "02ad706a-0d64-4739-bed4-771add2797f0",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "base_commit": "841251d09eb6d512cf27806b5ed089a9ce873b68",
+      "head_commit": "32b54ddf11ea27b8ed85d2139fe38e0dcb7f3d43",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:51:49Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 76.878536701,
+      "tokens": 531482,
+      "groups": [
+        {
+          "paths": [
+            "client/src/Components/Table/index.jsx",
+            "client/src/Pages/Incidents/Components/IncidentTable/index.jsx",
+            "client/src/Pages/Logs/Queue/components/JobTable/index.jsx"
+          ],
+          "tokens": 243639
+        },
+        {
+          "paths": [
+            "client/src/Validation/validation.js",
+            "client/src/locales/en.json"
+          ],
+          "tokens": 123489
+        },
+        {
+          "paths": [
+            "server/src/controllers/statusPageController.js",
+            "server/src/db/models/Monitor.js",
+            "server/src/db/mongo/MongoDB.js",
+            "server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js",
+            "server/src/db/mongo/migration/index.js",
+            "server/src/service/infrastructure/statusService.js"
+          ],
+          "tokens": 81100
+        },
+        {
+          "paths": [
+            "client/src/Hooks/logHooks.js"
+          ],
+          "tokens": 51640
+        },
+        {
+          "paths": [
+            "server/package.json",
+            "server/src/service/infrastructure/SuperSimpleQueue/SuperSimpleQueue.js",
+            "server/src/service/infrastructure/networkService.js"
+          ],
+          "tokens": 27852
+        },
+        {
+          "paths": [
+            ".gitignore"
+          ],
+          "tokens": 1969
+        }
+      ],
+      "tool_calls": 55,
+      "tool_failures": 2,
+      "tool_failures_by_tool": {
+        "code_search": 1,
+        "file_read": 1
+      },
+      "task_retries": 2,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 16,
+        "completed": 14,
+        "failed": 2,
+        "failed_by_class": {
+          "budget": 2
+        },
+        "failed_paths": [
+          "client/src/locales/en.json",
+          "server/package.json"
+        ]
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-2454914514/722a697b-f4ee-4743-93c2-4309d897237b.jsonl",
+      "session_id": "722a697b-f4ee-4743-93c2-4309d897237b",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "repo": "browser-use/browser-use",
+      "base_commit": "b50bb2216721b82d81e0fda8fb50a31266e09ce4",
+      "head_commit": "0b21e50ca640581ecd46990475c8b223eaa05045",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:53:07Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 117.554777223,
+      "tokens": 435425,
+      "groups": [
+        {
+          "paths": [
+            "browser_use/browser/browser.py",
+            "browser_use/browser/chrome.py"
+          ],
+          "tokens": 420483
+        },
+        {
+          "paths": [
+            "browser_use/agent/service.py",
+            "examples/custom-functions/file_upload.py"
+          ],
+          "tokens": 14361
+        }
+      ],
+      "tool_calls": 33,
+      "tool_failures": 0,
+      "task_retries": 1,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 4,
+        "completed": 3,
+        "failed": 1,
+        "failed_by_class": {
+          "budget": 1
+        },
+        "failed_paths": [
+          "browser_use/browser/chrome.py"
+        ]
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-4230287728/6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70.jsonl",
+      "session_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "repo": "browser-use/browser-use",
+      "base_commit": "e85a547378b236c9788802d28e816f10940a7e53",
+      "head_commit": "72f1585f9add5b72e829eaee3b5bff684e0b08d3",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:55:04Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 98.535037932,
+      "tokens": 413026,
+      "groups": [
+        {
+          "paths": [
+            "browser_use/llm/google/chat.py"
+          ],
+          "tokens": 413026
+        }
+      ],
+      "tool_calls": 28,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 1,
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-2282458361/65451a71-7359-4d42-a40c-8349a1c1bec6.jsonl",
+      "session_id": "65451a71-7359-4d42-a40c-8349a1c1bec6",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "repo": "browser-use/browser-use",
+      "base_commit": "01abdc414b4bea9da34d10c2fb5383c870396f50",
+      "head_commit": "aab7b3bb54e2b15ee3b32ad7de74c91fc8b22f52",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:56:43Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 53.461506336,
+      "tokens": 468775,
+      "groups": [
+        {
+          "paths": [
+            "browser_use/agent/service.py"
+          ],
+          "tokens": 194067
+        },
+        {
+          "paths": [
+            "browser_use/browser/browser.py",
+            "browser_use/browser/context.py",
+            "browser_use/browser/dolphin_service.py",
+            "browser_use/dom/service.py"
+          ],
+          "tokens": 154612
+        },
+        {
+          "paths": [
+            "pyproject.toml"
+          ],
+          "tokens": 86441
+        },
+        {
+          "paths": [
+            "browser_use/controller/registry/views.py",
+            "browser_use/controller/service.py"
+          ],
+          "tokens": 32713
+        }
+      ],
+      "tool_calls": 51,
+      "tool_failures": 0,
+      "task_retries": 2,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 8,
+        "completed": 6,
+        "failed": 2,
+        "failed_by_class": {
+          "budget": 2
+        },
+        "failed_paths": [
+          "browser_use/dom/service.py",
+          "browser_use/browser/dolphin_service.py"
+        ]
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-1861134997/8847e989-b38e-45c9-bac7-9794914cf295.jsonl",
+      "session_id": "8847e989-b38e-45c9-bac7-9794914cf295",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "repo": "cline/cline",
+      "base_commit": "283d7d6928755ce5f62827e25c437a7a77964549",
+      "head_commit": "cb4d5c90460885942cbbae0298b95f4ee5682086",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:57:37Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 44.779814519,
+      "tokens": 129648,
+      "groups": [
+        {
+          "paths": [
+            "src/api/providers/deepseek.ts",
+            "src/api/providers/openai.ts"
+          ],
+          "tokens": 129648
+        }
+      ],
+      "tool_calls": 16,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 2,
+        "completed": 2,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-3764193017/0429ffe2-570f-4fb4-ae27-0fad6d1bb51c.jsonl",
+      "session_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "repo": "cline/cline",
+      "base_commit": "23a0d4164651f039da6c730dac07a4a47689513e",
+      "head_commit": "7d18fb9df620c61420c6939df22fb6f7af836bb2",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T03:58:22Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 156.552090451,
+      "tokens": 445163,
+      "groups": [
+        {
+          "paths": [
+            "package.json",
+            "src/integrations/editor/DiffViewProvider.ts",
+            "src/integrations/misc/extract-text.ts"
+          ],
+          "tokens": 445163
+        }
+      ],
+      "tool_calls": 34,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 3,
+        "completed": 3,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-2660196532/130fba91-fde6-451f-9d73-20a10239eff6.jsonl",
+      "session_id": "130fba91-fde6-451f-9d73-20a10239eff6",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "base_commit": "e84f2ff962f708a68390bc855cf9cd07228a3637",
+      "head_commit": "d0a8db831cbe657faf792f00c0e3325de0b75fb4",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:00:59Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 159.674763945,
+      "tokens": 444873,
+      "groups": [
+        {
+          "paths": [
+            "src/core/controller/models/updateApiConfigurationProto.ts",
+            "src/core/storage/state.ts",
+            "webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts"
+          ],
+          "tokens": 433164
+        },
+        {
+          "paths": [
+            "webview-ui/src/components/history/HistoryPreview.tsx"
+          ],
+          "tokens": 11042
+        }
+      ],
+      "tool_calls": 34,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 4,
+        "completed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-1010957022/c8189543-ecd0-4129-853b-3b56f0b21a02.jsonl",
+      "session_id": "c8189543-ecd0-4129-853b-3b56f0b21a02",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "repo": "cline/cline",
+      "base_commit": "0ec447c9922dd928c660470842a0236a0e385073",
+      "head_commit": "2195a689b787a963bdacc35d348f4590c30a2692",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:03:39Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 83.236305263,
+      "tokens": 216597,
+      "groups": [
+        {
+          "paths": [
+            "src/core/controller/index.ts",
+            "src/extension.ts",
+            "src/services/auth/AuthService.ts"
+          ],
+          "tokens": 216597
+        }
+      ],
+      "tool_calls": 24,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 3,
+        "completed": 3,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-2786298213/47d34930-a170-4bb2-b646-64c858b4b04a.jsonl",
+      "session_id": "47d34930-a170-4bb2-b646-64c858b4b04a",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "repo": "cline/cline",
+      "base_commit": "a1bf1f95a30ca95581d9811488636aec42dd2f80",
+      "head_commit": "419534ccd4241fc11827741eb0d76ba0c9d21277",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:05:03Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 66.083111593,
+      "tokens": 442504,
+      "groups": [
+        {
+          "paths": [
+            "src/core/task/index.ts"
+          ],
+          "tokens": 442504
+        }
+      ],
+      "tool_calls": 39,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 1,
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-28450627/34268b89-2743-4ac6-9777-16abb739558d.jsonl",
+      "session_id": "34268b89-2743-4ac6-9777-16abb739558d",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "repo": "cline/cline",
+      "base_commit": "9dc021a881852866d3ef5c9636b929a9e1b68f22",
+      "head_commit": "ca7f02b8cf8cd36d832a63e1c9ad892356c7df66",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:06:09Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 32.599704861,
+      "tokens": 536500,
+      "groups": [
+        {
+          "paths": [
+            "src/core/controller/task/taskFeedback.ts",
+            "src/core/task/ToolExecutor.ts",
+            "src/core/task/index.ts"
+          ],
+          "tokens": 189002
+        },
+        {
+          "paths": [
+            "src/core/controller/models/updateApiConfigurationProto.ts",
+            "src/core/controller/state/updateSettings.ts",
+            "src/shared/proto-conversions/models/api-configuration-conversion.ts",
+            "src/shared/proto-conversions/state/settings-conversion.ts"
+          ],
+          "tokens": 142201
+        },
+        {
+          "paths": [
+            "src/api/index.ts",
+            "src/api/providers/cline.ts",
+            "src/api/providers/gemini.ts",
+            "src/api/providers/litellm.ts",
+            "src/api/providers/vertex.ts",
+            "src/shared/api.ts"
+          ],
+          "tokens": 132822
+        },
+        {
+          "paths": [
+            "src/core/controller/index.ts",
+            "src/core/controller/models/refreshGroqModels.ts"
+          ],
+          "tokens": 65003
+        },
+        {
+          "paths": [
+            "src/extension.ts"
+          ],
+          "tokens": 3502
+        }
+      ],
+      "tool_calls": 73,
+      "tool_failures": 0,
+      "task_retries": 2,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 18,
+        "completed": 14,
+        "failed": 4,
+        "failed_by_class": {
+          "budget": 4
+        },
+        "failed_paths": [
+          "src/core/controller/models/updateApiConfigurationProto.ts",
+          "src/services/browser/BrowserSession.ts",
+          "src/services/posthog/telemetry/TelemetryService.ts",
+          "src/core/controller/state/updateSettings.ts"
+        ]
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-3514461358/10a5f003-dda3-43ce-8aaa-e64cc5fad0f4.jsonl",
+      "session_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "repo": "cline/cline",
+      "base_commit": "8cdc4a936d64483f3123509ab3688f452fcd6d91",
+      "head_commit": "f098af0f52bf1cdb7eb561c380caef5746b58d40",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:06:42Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 104.582615794,
+      "tokens": 439696,
+      "groups": [
+        {
+          "paths": [
+            "src/core/task/index.ts",
+            "src/integrations/terminal/TerminalProcess.ts",
+            "src/services/telemetry/TelemetryService.ts",
+            "src/services/telemetry/index.ts"
+          ],
+          "tokens": 438397
+        }
+      ],
+      "tool_calls": 34,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 4,
+        "completed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-692686227/135dc846-aa10-48bc-aaf1-313b2a3c02e3.jsonl",
+      "session_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "base_commit": "2980f27779cf37a9656b25418a3c5cfca989e244",
+      "head_commit": "b045f18e378341876ee69e729fc855cab501c3cd",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:08:27Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 51.086894287,
+      "tokens": 562272,
+      "groups": [
+        {
+          "paths": [
+            "packages/shared/ReactSymbols.js",
+            "packages/shared/isValidElementType.js"
+          ],
+          "tokens": 203028
+        },
+        {
+          "paths": [
+            "packages/react-server/src/ReactFizzServer.js",
+            "packages/react/src/ReactClient.js"
+          ],
+          "tokens": 147853
+        },
+        {
+          "paths": [
+            "packages/react-devtools-shared/src/backend/fiber/renderer.js",
+            "packages/react-devtools-shared/src/backend/types.js"
+          ],
+          "tokens": 105183
+        },
+        {
+          "paths": [
+            "packages/react-reconciler/src/ReactFiber.js",
+            "packages/react-reconciler/src/ReactFiberBeginWork.js",
+            "packages/react-reconciler/src/ReactFiberCompleteWork.js",
+            "packages/react-reconciler/src/ReactWorkTags.js",
+            "packages/react-reconciler/src/getComponentNameFromFiber.js"
+          ],
+          "tokens": 104901
+        }
+      ],
+      "tool_calls": 61,
+      "tool_failures": 1,
+      "tool_failures_by_tool": {
+        "file_read": 1
+      },
+      "task_retries": 5,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 11,
+        "completed": 6,
+        "failed": 5,
+        "failed_by_class": {
+          "budget": 5
+        },
+        "failed_paths": [
+          "packages/react-reconciler/src/ReactWorkTags.js",
+          "packages/react-devtools-shared/src/backend/types.js",
+          "packages/react-reconciler/src/ReactFiberCompleteWork.js",
+          "packages/react-reconciler/src/ReactFiber.js",
+          "packages/react-reconciler/src/getComponentNameFromFiber.js"
+        ]
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-1000456651/307157dd-9e48-4087-a6ee-2d3c6a68ce10.jsonl",
+      "session_id": "307157dd-9e48-4087-a6ee-2d3c6a68ce10",
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "repo": "facebook/react",
+      "base_commit": "8e9a5fc6c1a6252ca1727ab8fe0d4ee13f2568ec",
+      "head_commit": "be58f26f9a6e579d8df36d901a59249d9ac1393f",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:09:19Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 56.945513741,
+      "tokens": 206433,
+      "groups": [
+        {
+          "paths": [
+            "packages/react-reconciler/src/ReactFiberHooks.js"
+          ],
+          "tokens": 206433
+        }
+      ],
+      "tool_calls": 17,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 1,
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-1018017968/c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e.jsonl",
+      "session_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "repo": "gofr-dev/gofr",
+      "base_commit": "567a9ca6e318ed76523533cdfc47c6199f1e5ac6",
+      "head_commit": "b9cdcbb2b9fc78499d15d51ffbb7c861592b0efe",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:10:16Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 93.229089309,
+      "tokens": 721062,
+      "groups": [
+        {
+          "paths": [
+            "pkg/gofr/handler.go",
+            "pkg/gofr/http/responder.go",
+            "pkg/gofr/http/response/response.go"
+          ],
+          "tokens": 721062
+        }
+      ],
+      "tool_calls": 21,
+      "tool_failures": 0,
+      "task_retries": 2,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 3,
+        "completed": 1,
+        "failed": 2,
+        "failed_by_class": {
+          "budget": 2
+        },
+        "failed_paths": [
+          "pkg/gofr/handler.go",
+          "pkg/gofr/http/response/response.go"
+        ]
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-4086328001/5fa91963-082f-48ad-85b4-6cd162809796.jsonl",
+      "session_id": "5fa91963-082f-48ad-85b4-6cd162809796",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "repo": "gofr-dev/gofr",
+      "base_commit": "30116f05e9b88763fabc862af0a0f3a8a83a0c5b",
+      "head_commit": "dc0b3e630423b72cb9b2f273fdc18a5c11d12984",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:11:50Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 167.416572347,
+      "tokens": 482429,
+      "groups": [
+        {
+          "paths": [
+            "pkg/gofr/datasource/mongo/mongo.go"
+          ],
+          "tokens": 482429
+        }
+      ],
+      "tool_calls": 26,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 1,
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-2592283961/899e84d0-2172-45dd-8a03-4678272e034d.jsonl",
+      "session_id": "899e84d0-2172-45dd-8a03-4678272e034d",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "repo": "gofr-dev/gofr",
+      "base_commit": "ca741320534061d5e4550931949e27543b6c69bf",
+      "head_commit": "2c0c0997cad66a1ee1e47f95db6a830394157c00",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:14:38Z",
+      "terminal_state": "complete",
+      "elapsed_seconds": 102.755163935,
+      "tokens": 411044,
+      "groups": [
+        {
+          "paths": [
+            "pkg/gofr/testutil/port.go"
+          ],
+          "tokens": 411044
+        }
+      ],
+      "tool_calls": 40,
+      "tool_failures": 0,
+      "task_retries": 0,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 1,
+        "completed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "session_path": "/home/haoliang26/.opencodereview/sessions/tmp-ocr-eval-3314756612-instance-1087635637/f3de4969-298d-4f6c-99da-0e6c5eeb8b9a.jsonl",
+      "session_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "repo": "gofr-dev/gofr",
+      "base_commit": "4d679f47e1525868cfeee249f981b18f054a1824",
+      "head_commit": "49ab39432cf4892ee84569099b8065dfe45fae92",
+      "model": "deepseek-flash",
+      "started_at": "2026-11-29T04:16:21Z",
+      "terminal_state": "partial",
+      "elapsed_seconds": 124.838769649,
+      "tokens": 450093,
+      "groups": [
+        {
+          "paths": [
+            "pkg/gofr/datasource/pubsub/nats/client.go",
+            "pkg/gofr/datasource/pubsub/nats/connection_manager.go"
+          ],
+          "tokens": 450093
+        }
+      ],
+      "tool_calls": 34,
+      "tool_failures": 0,
+      "task_retries": 1,
+      "llm_errors": 0,
+      "coverage": {
+        "selected": 2,
+        "completed": 1,
+        "failed": 1,
+        "failed_by_class": {
+          "budget": 1
+        },
+        "failed_paths": [
+          "pkg/gofr/datasource/pubsub/nats/connection_manager.go"
+        ]
+      }
+    }
+  ]
+}
