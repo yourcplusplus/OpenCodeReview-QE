@@ -1,6 +1,6 @@
 # W6 Agent Harness — 统一回归入口
 
-> 状态：Harness 产品化的最小交付；Phase 1 实验主线结束。
+> 状态：Harness 产品化的最小交付；Gate A 已 PASS，项目主要开发阶段结束。
 > 入口：`./scripts/w6-harness.sh`
 > 可选：`make harness` / `make harness-stability`（本机无 make，未实际验证；shell 脚本是主入口）
 
@@ -52,6 +52,18 @@ eval-results/harness/
 
 `summary.json` 包含阶段状态、Fake OpenAI 请求数/分类、Fake MCP 调用数、checkpoint、real API 0；不写 token/认证信息。CI 用 `if: always()` 上传该目录和 Stage 2A JSON，失败时也保留证据。
 
+### Gate A：GitHub PR/push 验收（PASS）
+
+- PR **#8**（head `4c07815`）的 Agent Harness `replay-and-resume` 成功，run [46912295765](https://github.com/yourcplusplus/OpenCodeReview-QE/actions/runs/46912295765)。
+- PR 合并为 `00773435`；main push 的 Agent Harness 成功，run [46913573219](https://github.com/yourcplusplus/OpenCodeReview-QE/actions/runs/46913573219)。
+- 下载 main run artifact `ocr-harness-report`（id `15624172177`，3,763 bytes）核对：
+  - `Status: PASS`，failed stage none；
+  - CLI Build / Agent Replay / Endpoint Safety / Failed Item Resume 全 PASS；
+  - Fake OpenAI 4（`main_first=2, main_after_tool=2, non_mcp=0`），Fake MCP 2，real API 0；
+  - 副作用计数 1→2，resume checkpoint `done`。
+- PR 无 branch protection，`PR Commit Policy` 不是 required check，不阻塞合并。
+- 合并前修复了 Windows `go vet` 的 `fmt.Sprint` 未使用错误；Windows `Test` 仍有既有失败（`internal/eval` 的 CRLF/硬编码 home 路径、`internal/memory` 的权限断言），main 此前同样失败，与 Harness 无关，不作为 Gate A 条件。
+
 ### Gate B：干净环境复现
 
 已用 `git clone` 到临时目录、隔离 HOME、不依赖本机 `~/.opencodereview` / Session / 预构建 CLI 运行：
@@ -90,7 +102,8 @@ HOME=$(mktemp -d) ./scripts/w6-harness.sh
 
 - Fake MCP 是 Controller 进程内的 remote HTTP server，独立于 OCR 子进程，但不是独立 OS 进程 + 持久化调用日志；
 - Stage 2A 是 fixture repo + 固定响应，不代表真实模型/真实业务 MCP；
-- `.github/workflows/harness.yml`：PR/push 运行 `scripts/w6-harness.sh`，并 `if: always()` 上传 `eval-results/harness/` 与 Stage 2A JSON；**本机无法验证 GitHub runner，Gate A 仍待实际 PR/push**；
+- `.github/workflows/harness.yml`：PR/push 已实际在 GitHub hosted runner 通过，并 `if: always()` 上传 `eval-results/harness/` 与 Stage 2A JSON；PR run 46912295765、main push run 46913573219；
+- Windows CI 的既有 `Test` 失败不属于 Harness 回归（见 Gate A 小节）；
 - 没有 Capability Model、Tool Journal、生产幂等修复；
 - Crash Recovery 不支持，且不应伪造 manifest 绕过 admission。
 
@@ -100,4 +113,5 @@ HOME=$(mktemp -d) ./scripts/w6-harness.sh
 - Phase 1 实验主线：结束；
 - Capability Model：不实现；
 - Phase 2 Runtime 改造：不启动；
-- 下一阶段：验证 CI workflow、报告归档与可复现性，不再扩展实验问题域。
+- **Gate A：PASS**；项目主要开发阶段结束；
+- 后续只做简历定稿、上游 Context/Plan/Tool/Finding 架构学习、Google AI Mode 岗位调研；不再扩展实验问题域或新增模块。

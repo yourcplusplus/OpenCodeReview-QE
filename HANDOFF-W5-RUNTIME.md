@@ -8,6 +8,7 @@
 - **Memory 的 20 PR 正收益已被真负样本离线 replay 推翻**，简历不能再把“误报 39→19 / F1 +6.2pp”当真实增益。
 - **Runtime 主线已冻结**：Step 1/2 完成，工具级并行在工程上 GO（P50 +36.6%），但只读工具只占 review 总耗时 0.27%，端到端理论收益 +0.08%；不实施 Step 4，不写 `internal/toolruntime`。
 - 本轮最后一个零 API 探针是 Risk Router 分层扫描，结论 **INCONCLUSIVE**：高风险分层有弱信号，但不稳健、主要受 PR 规模驱动，低风险层仍有 4 条 Code Defect；不立项 Router。
+- **Gate A 已 PASS**：PR #8 与 main push 的 Agent Harness 均成功，artifact 摘要 PASS（Fake OpenAI 4、Fake MCP 2、real API 0、checkpoint done）；项目主要开发阶段结束。
 
 ### 0.1 2026-12-02 更新：Step 1/2 已完成
 
@@ -170,6 +171,22 @@
 - **当前优先级**：Gate A（GitHub Runner 实际 PR/push 验收）→ 简历定稿 → 上游 Context/Plan/Tool/Finding 架构学习 → Google AI Mode 岗位调研 → 可选 Context 数据探针。每一步有停止条件，不并行开新方向。
 - **简历定位**：OpenCodeReview-QE — Go Agent Harness & Code Review Quality Engineering；三条主线 = Evaluation / Trace Replay / Integration & Reliability。Gate A 未过前不写 CI 已完成，不写生产副作用修复。
 - **项目主要开发阶段**在 Gate A 通过后结束；之后只做面试准备与岗位匹配，不再增加模块。
+
+### 0.16 2026-12-02 更新：Gate A PASS（Harness 产品化收口）
+
+- PR **#8** 已合并，merge commit `00773435`；合并前 head `4c07815`（tree `21672cc`）。
+- 合并前修正 Windows `go vet` 失败：`internal/agentreplay/state_test.go` 删除未使用的 `fmt.Sprint(state)`；Windows vet 随后通过。
+- PR CI：**Agent Harness `replay-and-resume` success**（run 46912295765）。
+- main push CI：**Agent Harness success**（run 46913573219，约 1 分钟）。
+- Artifact `ocr-harness-report`（id 15624172177，3,763 bytes）内容核对：
+  - Status **PASS**，failed stage none；
+  - CLI Build / Agent Replay / Endpoint Safety / Failed Item Resume 全 PASS；
+  - Endpoint Safety 2 fake hits，real API **0**；
+  - Fake OpenAI requests **4**（`main_first=2, main_after_tool=2, non_mcp=0`）；
+  - Fake MCP calls **2**，副作用计数 1→2，resume checkpoint **done**。
+- 分支保护 API 返回 “Branch not protected”，`PR Commit Policy` 不是 required check，不阻塞合并；合并方式为 merge commit。
+- 既有 Windows `Test` 仍失败（`internal/eval` 的 CRLF/硬编码 home 路径、`internal/memory` 的权限断言），**main 分支此前同样失败**，与本次 Harness 改动无关；本次只修复了 vet，未把 Windows test 绿灯写成 Gate A 条件。
+- **Gate A：PASS。项目主要开发阶段结束**；不再新增 Harness 模块，后续只做简历定稿、上游架构学习和岗位调研。
 
 ## 1. 已确认的结论
 
