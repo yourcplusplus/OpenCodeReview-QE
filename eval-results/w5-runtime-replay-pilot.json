@@ -1,0 +1,927 @@
+{
+  "schema": "ocr.eval-tool-replay/v1",
+  "generated_at": "2026-12-02T10:58:00.995968467Z",
+  "config": {
+    "trace_path": "eval-results/w4-runtime-trace.json",
+    "repo_cache_dir": "/home/haoliang26/.cache/opencodereview/eval/repos",
+    "repeat": 3,
+    "warmup": 1,
+    "envelope_repeat": 1,
+    "batch_concurrencies": [
+      1,
+      2,
+      4
+    ],
+    "outer_concurrency": 4,
+    "max_git_procs": 16,
+    "seed": 42,
+    "instances": [
+      "astral-sh__uv-pr11088@ed57db2",
+      "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "gofr-dev__gofr-pr1355@dc0b3e6"
+    ],
+    "envelope": true,
+    "go_version": "go1.27.4",
+    "git_version": "git version 2.43.0",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "race_tested": false,
+    "race_note": "not run in this environment (CGO_ENABLED=0; no C compiler)"
+  },
+  "coverage": {
+    "sessions": 3,
+    "sessions_with_turns": 3,
+    "multi_tool_turns": 39,
+    "multi_tool_calls": 80,
+    "mixed_turns": 0,
+    "mixed_calls": 0,
+    "pure_readonly_turns": 58,
+    "pure_readonly_calls": 99,
+    "replayable_pure_calls": 99,
+    "pure_readonly_batches": 39,
+    "pure_readonly_batch_calls": 80,
+    "single_readonly_turns": 19,
+    "single_readonly_calls": 19,
+    "expected_failures": 2,
+    "excluded_batches": 0,
+    "missing_results": 0,
+    "pairing_errors": 0,
+    "orphan_tool_calls": 0
+  },
+  "correctness": {
+    "batch_calls_expected": 80,
+    "batch_calls_observed": 80,
+    "batch_calls_matched": 80,
+    "readonly_calls_expected": 99,
+    "readonly_calls_observed": 99,
+    "readonly_calls_matched": 99,
+    "expected_failures": 2,
+    "missing": 0,
+    "extra": 0,
+    "content_mismatches": 0,
+    "order_mismatches": 0,
+    "unexpected_errors": 0,
+    "executions": 1257
+  },
+  "batches": [
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#2",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.803,
+      "parallel_ms": {
+        "2": 2.55,
+        "4": 1.486
+      },
+      "ratios": {
+        "2": 0.6705232711017617,
+        "4": 0.3907441493557718
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#3",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 36.57,
+      "parallel_ms": {
+        "2": 30.152,
+        "4": 29.27
+      },
+      "ratios": {
+        "2": 0.8245009570686355,
+        "4": 0.8003828274541974
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#4",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.014,
+      "parallel_ms": {
+        "2": 2.773,
+        "4": 2.722
+      },
+      "ratios": {
+        "2": 0.6908320876930742,
+        "4": 0.6781265570503239
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#5",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 65.701,
+      "parallel_ms": {
+        "2": 40.731,
+        "4": 43.482
+      },
+      "ratios": {
+        "2": 0.6199449019040807,
+        "4": 0.6618164107091217
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#6",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 40.655,
+      "parallel_ms": {
+        "2": 36.575,
+        "4": 36.579
+      },
+      "ratios": {
+        "2": 0.8996433403025459,
+        "4": 0.8997417291846022
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#7",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 41.64,
+      "parallel_ms": {
+        "2": 37.2,
+        "4": 36.484
+      },
+      "ratios": {
+        "2": 0.8933717579250721,
+        "4": 0.8761767531219982
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#8",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.117,
+      "parallel_ms": {
+        "2": 3.305,
+        "4": 3.433
+      },
+      "ratios": {
+        "2": 0.5402975314696747,
+        "4": 0.561222821644597
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#11",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.464,
+      "parallel_ms": {
+        "2": 3.434,
+        "4": 3.94
+      },
+      "ratios": {
+        "2": 0.53125,
+        "4": 0.609529702970297
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#13",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 60.95,
+      "parallel_ms": {
+        "2": 35.245,
+        "4": 32.574
+      },
+      "ratios": {
+        "2": 0.5782608695652173,
+        "4": 0.5344380639868744
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#15",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.501,
+      "parallel_ms": {
+        "2": 1.289,
+        "4": 1.388
+      },
+      "ratios": {
+        "2": 0.5153938424630148,
+        "4": 0.5549780087964814
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#2",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Hooks/logHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 23.911,
+      "parallel_ms": {
+        "2": 22.94,
+        "4": 22.516
+      },
+      "ratios": {
+        "2": 0.9593910752373385,
+        "4": 0.9416586508301618
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#3",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "server/src/controllers/statusPageController.js,server/src/db/models/Monitor.js,server/src/db/mongo/MongoDB.js,server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js,server/src/db/mongo/migration/index.js,server/src/service/infrastructure/statusService.js",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.655,
+      "parallel_ms": {
+        "2": 2.537,
+        "4": 1.452
+      },
+      "ratios": {
+        "2": 0.6941176470588235,
+        "4": 0.3972640218878249
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#4",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read_diff"
+      ],
+      "serial_ms": 1.24,
+      "parallel_ms": {
+        "2": 1.326,
+        "4": 1.314
+      },
+      "ratios": {
+        "2": 1.0693548387096774,
+        "4": 1.0596774193548388
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#6",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 3.876,
+      "parallel_ms": {
+        "2": 2.741,
+        "4": 2.673
+      },
+      "ratios": {
+        "2": 0.707172342621259,
+        "4": 0.6896284829721363
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#9",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.332,
+      "parallel_ms": {
+        "2": 16.523,
+        "4": 19.189
+      },
+      "ratios": {
+        "2": 0.8126598465473145,
+        "4": 0.9437831988982884
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#10",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "server/src/controllers/statusPageController.js,server/src/db/models/Monitor.js,server/src/db/mongo/MongoDB.js,server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js,server/src/db/mongo/migration/index.js,server/src/service/infrastructure/statusService.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 27.325,
+      "parallel_ms": {
+        "2": 23.775,
+        "4": 23.701
+      },
+      "ratios": {
+        "2": 0.8700823421774931,
+        "4": 0.8673741994510522
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#13",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Hooks/logHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.488,
+      "parallel_ms": {
+        "2": 22.647,
+        "4": 22.961
+      },
+      "ratios": {
+        "2": 0.9248203201568115,
+        "4": 0.9376429271479908
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#14",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Hooks/logHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read_diff",
+        "file_find"
+      ],
+      "serial_ms": 1.774,
+      "parallel_ms": {
+        "2": 1.762,
+        "4": 1.734
+      },
+      "ratios": {
+        "2": 0.9932356257046223,
+        "4": 0.9774520856820744
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#16",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.37,
+      "parallel_ms": {
+        "2": 3.039,
+        "4": 2.839
+      },
+      "ratios": {
+        "2": 0.6954233409610984,
+        "4": 0.6496567505720824
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#17",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "server/src/controllers/statusPageController.js,server/src/db/models/Monitor.js,server/src/db/mongo/MongoDB.js,server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js,server/src/db/mongo/migration/index.js,server/src/service/infrastructure/statusService.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.311,
+      "parallel_ms": {
+        "2": 23.526,
+        "4": 22.834
+      },
+      "ratios": {
+        "2": 0.9677100900826786,
+        "4": 0.9392456089835877
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#21",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.716,
+      "parallel_ms": {
+        "2": 1.464,
+        "4": 1.375
+      },
+      "ratios": {
+        "2": 0.5390279823269514,
+        "4": 0.5062592047128129
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#22",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 33.872,
+      "parallel_ms": {
+        "2": 19.059,
+        "4": 17.905
+      },
+      "ratios": {
+        "2": 0.562677137458668,
+        "4": 0.5286076995748701
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#24",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 3.847,
+      "parallel_ms": {
+        "2": 2.669,
+        "4": 2.776
+      },
+      "ratios": {
+        "2": 0.6937873667793085,
+        "4": 0.7216012477255004
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#26",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read_diff"
+      ],
+      "serial_ms": 3.112,
+      "parallel_ms": {
+        "2": 3.134,
+        "4": 3.144
+      },
+      "ratios": {
+        "2": 1.0070694087403598,
+        "4": 1.0102827763496145
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#27",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 7.87,
+      "parallel_ms": {
+        "2": 5.954,
+        "4": 5.743
+      },
+      "ratios": {
+        "2": 0.7565438373570521,
+        "4": 0.729733163913596
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#29",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.22,
+      "parallel_ms": {
+        "2": 15.646,
+        "4": 16.554
+      },
+      "ratios": {
+        "2": 0.8140478668054111,
+        "4": 0.8612903225806451
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#30",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.286,
+      "parallel_ms": {
+        "2": 22.461,
+        "4": 22.491
+      },
+      "ratios": {
+        "2": 0.9248538252491146,
+        "4": 0.9260891048340607
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#31",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 18.251,
+      "parallel_ms": {
+        "2": 13.128,
+        "4": 13.849
+      },
+      "ratios": {
+        "2": 0.7193030518875677,
+        "4": 0.7588077365623801
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#33",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read_diff"
+      ],
+      "serial_ms": 19.536,
+      "parallel_ms": {
+        "2": 19.011,
+        "4": 18.769
+      },
+      "ratios": {
+        "2": 0.9731265356265355,
+        "4": 0.9607391482391481
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#36",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 10.083,
+      "parallel_ms": {
+        "2": 6.818,
+        "4": 6.849
+      },
+      "ratios": {
+        "2": 0.6761876425666964,
+        "4": 0.6792621243677477
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#2",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.388,
+      "parallel_ms": {
+        "2": 21.638,
+        "4": 22.319
+      },
+      "ratios": {
+        "2": 0.8872396260455963,
+        "4": 0.9151631950139412
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#3",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 24.087,
+      "parallel_ms": {
+        "2": 21.968,
+        "4": 22.084
+      },
+      "ratios": {
+        "2": 0.9120272346078798,
+        "4": 0.9168431103914975
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#4",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.032,
+      "parallel_ms": {
+        "2": 2.961,
+        "4": 2.892
+      },
+      "ratios": {
+        "2": 0.734375,
+        "4": 0.7172619047619048
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#8",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 18.175,
+      "parallel_ms": {
+        "2": 16.508,
+        "4": 16.128
+      },
+      "ratios": {
+        "2": 0.9082806052269601,
+        "4": 0.887372764786795
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#10",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 15.779,
+      "parallel_ms": {
+        "2": 12.991,
+        "4": 13.227
+      },
+      "ratios": {
+        "2": 0.8233094619430888,
+        "4": 0.8382660498130426
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#11",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.662,
+      "parallel_ms": {
+        "2": 3.379,
+        "4": 3.324
+      },
+      "ratios": {
+        "2": 0.7247962247962249,
+        "4": 0.712998712998713
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#12",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 5.814,
+      "parallel_ms": {
+        "2": 3.086,
+        "4": 3.126
+      },
+      "ratios": {
+        "2": 0.5307877536979704,
+        "4": 0.5376676986584107
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#13",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 30.609,
+      "parallel_ms": {
+        "2": 16.505,
+        "4": 18.92
+      },
+      "ratios": {
+        "2": 0.539220490705348,
+        "4": 0.6181188539318502
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#16",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 17.935,
+      "parallel_ms": {
+        "2": 14.433,
+        "4": 14.543
+      },
+      "ratios": {
+        "2": 0.8047393364928911,
+        "4": 0.8108725954836912
+      },
+      "matched": true
+    }
+  ],
+  "modes": [
+    {
+      "mode": 2,
+      "batches": 39,
+      "p50_improvement": 0.2434561626429479,
+      "p90_ratio": 0.96879337919145,
+      "mean_improvement": 0.23104137392144047,
+      "cumulative_improvement": 0.22247767367168403,
+      "serial_seconds": 0.6924559999999998,
+      "parallel_seconds": 0.5384000000000002,
+      "regressed_batches": 2,
+      "max_ratio": 1.0693548387096774
+    },
+    {
+      "mode": 4,
+      "batches": 39,
+      "p50_improvement": 0.2411922634376199,
+      "p90_ratio": 0.9471743887664603,
+      "mean_improvement": 0.24082621064731993,
+      "cumulative_improvement": 0.22228560370622819,
+      "serial_seconds": 0.6924559999999998,
+      "parallel_seconds": 0.5385329999999999,
+      "regressed_batches": 2,
+      "max_ratio": 1.0596774193548388
+    }
+  ],
+  "envelope": {
+    "instances": 3,
+    "groups": 6,
+    "turns": 58,
+    "calls": 99,
+    "serial_seconds": 0.605080985,
+    "parallel_seconds": {
+      "2": 0.469045409,
+      "4": 0.459175936
+    },
+    "speedup": {
+      "2": 1.290026452428191,
+      "4": 1.3177541276901756
+    },
+    "tool_share": 0.0014765018332991466,
+    "median_tool_share": 0.0016808270883532461,
+    "theoretical_overall_speedup": {
+      "2": 1.0003320604661756,
+      "4": 1.0003561602578044
+    },
+    "max_git_children": 7,
+    "max_git_procs": 16,
+    "git_sampler_ok": true,
+    "matched": true
+  },
+  "verdict": {
+    "decision": "INCONCLUSIVE",
+    "chosen_concurrency": 2,
+    "gates": {
+      "correctness": false,
+      "coverage": false,
+      "git_resources": true,
+      "goroutines": true,
+      "mode_2_cumulative": true,
+      "mode_2_envelope": true,
+      "mode_2_p50": true,
+      "mode_2_p90": true,
+      "race": false
+    },
+    "reasons": [
+      "coverage: batches 39/245, calls 80/506, excluded 0, missing 0, pairing errors 0",
+      "correctness: batch calls 80 expected/80 observed/80 matched, missing 0, extra 0, content 0, order 0, unexpected errors 0",
+      "race detector was not run: not run in this environment (CGO_ENABLED=0; no C compiler)"
+    ],
+    "thresholds": {
+      "cumulative_improvement": 0.15,
+      "envelope_regression": 0.05,
+      "goroutine_tolerance": 2,
+      "p50_improvement": 0.2,
+      "p90_ratio": 1.05
+    }
+  }
+}

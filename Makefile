@@ -1,4 +1,4 @@
-.PHONY: build test clean run help fmt vet check coverage \
+.PHONY: build test harness harness-stability clean run help fmt vet check coverage \
 	build-all dist sha256sum version-info \
 	build-linux-amd64 build-linux-arm64 build-darwin-amd64 build-darwin-arm64 \
 	build-windows-amd64 build-windows-arm64 \
@@ -28,6 +28,21 @@ define BUILD_PLATFORM
 		-o $(DIST_DIR)/$(BINARY_NAME)-$(1)-$(2)$(3) \
 		./cmd/opencodereview
 endef
+
+
+# ── Agent Harness regression ────────────────────────────────────────────────
+# Self-contained: temporary HOME, fake OpenAI, fake MCP; no real provider/API.
+HARNESS_BIN := $(abspath $(DIST_DIR)/$(BINARY_NAME)$(EXE))
+HARNESS_TEST := LC_ALL=C OCR_W6_BIN=$(HARNESS_BIN) $(GO) test ./internal/agentreplay
+
+harness: build
+	$(GO) test ./internal/agentreplay -count=1
+	OCR_W6_ENDPOINT_GATE=1 $(HARNESS_TEST) -run TestW6EndpointSafetyGate -v -count=1
+	OCR_W6_STAGE2A_GATE1=1 $(HARNESS_TEST) -run TestW6Stage2AGate1 -v -count=1
+
+harness-stability: build
+	OCR_W6_ENDPOINT_GATE=1 $(HARNESS_TEST) -run TestW6EndpointSafetyGate -v -count=3
+	OCR_W6_STAGE2A_GATE1=1 $(HARNESS_TEST) -run TestW6Stage2AGate1 -v -count=3
 
 # ── Development targets ──────────────────────────────────────────────────────
 build:

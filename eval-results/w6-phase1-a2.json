@@ -1,0 +1,52 @@
+{
+  "schema": "ocr.w6-phase1-a2/v1",
+  "generated_at": "2026-12-02",
+  "execution_scope": "reviewtask_group",
+  "checkpoint_writer": "harness calls session.RecordReviewItemDone for control case C; A/B are killed before checkpoint",
+  "cases": [
+    {
+      "scenario": "A",
+      "response_observed": false,
+      "effect_count": 1,
+      "expected_results": 0,
+      "persisted_results": 0,
+      "checkpoint": "absent",
+      "process_exit": "killed_after_effect_before_result",
+      "passed": true,
+      "note": "E=1, R=0, C=absent; expected"
+    },
+    {
+      "scenario": "B0",
+      "response_observed": false,
+      "effect_count": 1,
+      "expected_results": 0,
+      "persisted_results": 0,
+      "checkpoint": "absent",
+      "process_exit": "killed_after_buffered_result_before_flush",
+      "passed": true,
+      "note": "E=1, R=0, C=absent; result was in the writer buffer, not flushed"
+    },
+    {
+      "scenario": "B",
+      "response_observed": true,
+      "effect_count": 1,
+      "expected_results": 1,
+      "persisted_results": 1,
+      "checkpoint": "absent",
+      "process_exit": "killed_after_result_before_checkpoint",
+      "passed": true,
+      "note": "E=1, R=1, C=absent; large result forced a flush before checkpoint"
+    },
+    {
+      "scenario": "C",
+      "response_observed": true,
+      "effect_count": 1,
+      "expected_results": 1,
+      "persisted_results": 1,
+      "checkpoint": "done",
+      "process_exit": "normal_completion",
+      "passed": true,
+      "note": "E=1, R=1, C=done; control"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "conclusion": "failed-item resume re-executed the synthetic non-idempotent tool; this is not evidence of a production MCP incident",
+  "execution_scope": "real_cli_review_and_resume",
+  "fake_endpoint": true,
+  "first_run": {
+    "expected_results": 1,
+    "mcp_calls": 1,
+    "persisted_results": 1,
+    "review_item_failed": [
+      "a.go a.go task failed: task_done reported FAILED"
+    ],
+    "terminal_state": "failed"
+  },
+  "generated_at": "2026-12-02",
+  "llm_requests": {
+    "budget": 10,
+    "main_after_tool": 2,
+    "main_first": 2,
+    "non_mcp": 0,
+    "total": 4
+  },
+  "real_api_requests": 0,
+  "resume": {
+    "admission_passed": true,
+    "checkpoint": "done",
+    "mcp_calls_after": 2,
+    "side_effect_delta": 1
+  },
+  "schema": "ocr.w6-phase1-p1b-stage2a/v1",
+  "tool_calls": 2
+}

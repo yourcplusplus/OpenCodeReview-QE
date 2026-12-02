@@ -11,6 +11,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/alibaba/open-code-review/internal/llm"
 	"github.com/alibaba/open-code-review/internal/model"
@@ -105,6 +106,38 @@ func TestExecuteToolCall_DynamicSuccessRecordsResult(t *testing.T) {
 	}
 	if !rec.ToolResults[0].OK {
 		t.Errorf("successful result marked failed: %+v", rec.ToolResults[0])
+	}
+}
+
+type slowProvider struct {
+	tool  tool.Tool
+	delay time.Duration
+}
+
+func (p *slowProvider) Tool() tool.Tool { return p.tool }
+func (p *slowProvider) Execute(context.Context, map[string]any) (string, error) {
+	time.Sleep(p.delay)
+	return "ok", nil
+}
+
+// TestExecuteToolCall_SuccessRecordsDuration verifies the success path writes
+// the measured provider duration into the session record instead of zero.
+func TestExecuteToolCall_SuccessRecordsDuration(t *testing.T) {
+	reg := tool.NewRegistry()
+	reg.Register(&slowProvider{tool: tool.Dynamic("slow_ok"), delay: 10 * time.Millisecond})
+	reg.Freeze()
+	r := NewRunner(Deps{Tools: reg, CommentCollector: tool.NewCommentCollector()})
+
+	rec := &session.TaskRecord{}
+	r.executeToolCall(context.Background(), "file.go", llm.ToolCall{
+		Function: llm.FunctionCall{Name: "slow_ok", Arguments: `{}`},
+	}, rec, "")
+
+	if len(rec.ToolResults) != 1 {
+		t.Fatalf("expected 1 recorded tool result, got %d", len(rec.ToolResults))
+	}
+	if got := rec.ToolResults[0].Duration; got < 5*time.Millisecond {
+		t.Errorf("recorded duration = %v, want at least 5ms", got)
 	}
 }
 

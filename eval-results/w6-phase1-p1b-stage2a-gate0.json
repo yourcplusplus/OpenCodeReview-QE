@@ -1,0 +1,61 @@
+{
+  "schema": "ocr.w6-phase1-p1b-stage2a-gate0/v1",
+  "generated_at": "2026-12-02",
+  "gate": "clean_partial_failed_resume",
+  "result": "PASS",
+  "source_session_id": "34268b89-2743-4ac6-9777-16abb739558d",
+  "instance_id": "cline__cline-pr5524@ca7f02b",
+  "manifest_before": {
+    "terminal_state": "partial",
+    "selected": 18,
+    "completed": 14,
+    "failed": 4,
+    "failed_paths": [
+      "src/core/controller/models/updateApiConfigurationProto.ts",
+      "src/services/browser/BrowserSession.ts",
+      "src/services/posthog/telemetry/TelemetryService.ts",
+      "src/core/controller/state/updateSettings.ts"
+    ]
+  },
+  "resume_runs": [
+    {
+      "session_id": "5b003645-5604-4000-a765-da9dcdb591c6",
+      "admission": "passed",
+      "reused_items": 14,
+      "failed_items_selected": 4,
+      "agent_requests_observed": [
+        "grouping_task",
+        "main_task updateApiConfigurationProto.ts,updateSettings.ts",
+        "main_task BrowserSession.ts"
+      ],
+      "review_item_done": 0,
+      "review_item_failed": 3,
+      "note": "timeout/cancel after entering Agent path"
+    },
+    {
+      "session_id": "60b0f354-45a6-4b84-8138-f7eb04024a78",
+      "admission": "passed",
+      "reused_items": 14,
+      "failed_items_selected": 4,
+      "review_item_done": 2,
+      "review_item_failed": 2,
+      "session_end": true,
+      "note": "failed items were retried; two transitioned to done"
+    }
+  ],
+  "api_usage": {
+    "unintended_real_api": true,
+    "cause": "--provider deepseek forced OCR config; OCR_LLM_URL/OCR_LLM_TOKEN did not override the configured DeepSeek endpoint",
+    "responses": 19,
+    "prompt_tokens": 151754,
+    "completion_tokens": 7849,
+    "cache_read_tokens": 127360,
+    "prompt_plus_completion_tokens": 159603
+  },
+  "conclusion": [
+    "Clean partial/failed resume reuses completed items and retries failed items in the real Agent path.",
+    "Stage 2A premise is valid; failed->done transitions were observed.",
+    "The runs were not zero-API; Stage 2A must be rerun only after a fake endpoint is verified.",
+    "Phase 2 remains not approved."
+  ]
+}

@@ -1,0 +1,1182 @@
+{
+  "method": {
+    "unit": "PR",
+    "n_prs": 20,
+    "n_refs": 110,
+    "rules": {
+      "primary": "high = source-path security/data/concurrency OR lines>=500 OR files>=15; medium = config or lines>=100 or files>=5",
+      "strict": "high = (sensitive AND (lines>=100 or files>=5)) OR size_high",
+      "size_only": "high = lines>=500 or files>=15",
+      "sensitive_only": "high = sensitive source path",
+      "security_only": "high = security source path"
+    },
+    "exclusions": [
+      "tests",
+      "docs",
+      "lock/manifest files",
+      "examples"
+    ],
+    "label_source": "AACR v2 expert-confirmed comments (all label=1), grouped by PR URL"
+  },
+  "rules": {
+    "primary": {
+      "rule": "primary",
+      "tiers": {
+        "high": [
+          "astral-sh__uv-pr11088@ed57db2",
+          "bluewave-labs__Checkmate-pr2883@32b54dd",
+          "cline__cline-pr4676@d0a8db8",
+          "cline__cline-pr4786@2195a68",
+          "cline__cline-pr5524@ca7f02b",
+          "cline__cline-pr5955@f098af0",
+          "gofr-dev__gofr-pr1395@2c0c099"
+        ],
+        "medium": [
+          "astral-sh__uv-pr12941@61b521f",
+          "bluewave-labs__Checkmate-pr1897@29e03a6",
+          "browser-use__browser-use-pr1482@0b21e50",
+          "browser-use__browser-use-pr3172@72f1585",
+          "browser-use__browser-use-pr857@aab7b3b",
+          "cline__cline-pr2347@7d18fb9",
+          "facebook__react-pr32499@b045f18",
+          "gofr-dev__gofr-pr1325@b9cdcbb",
+          "gofr-dev__gofr-pr1355@dc0b3e6",
+          "gofr-dev__gofr-pr1617@49ab394"
+        ],
+        "low": [
+          "cline__cline-pr1808@cb4d5c9",
+          "cline__cline-pr5177@419534c",
+          "facebook__react-pr33059@be58f26"
+        ]
+      },
+      "tier_counts": {
+        "high": 7,
+        "medium": 10,
+        "low": 3
+      },
+      "tier_refs": {
+        "high": 64,
+        "medium": 41,
+        "low": 5
+      },
+      "tier_ref_mean": {
+        "high": 9.142857142857142,
+        "medium": 4.1,
+        "low": 1.6666666666666667
+      },
+      "high_pr_share": 0.35,
+      "high_ref_share": 0.5818181818181818,
+      "high_mean_refs": 9.142857142857142,
+      "rest_mean_refs": 3.5384615384615383,
+      "mean_diff": 5.604395604395604,
+      "permutation_p": 0.016228070175438595,
+      "total_refs": 110
+    },
+    "strict": {
+      "rule": "strict",
+      "tiers": {
+        "medium": [
+          "astral-sh__uv-pr11088@ed57db2",
+          "astral-sh__uv-pr12941@61b521f",
+          "bluewave-labs__Checkmate-pr1897@29e03a6",
+          "browser-use__browser-use-pr1482@0b21e50",
+          "browser-use__browser-use-pr3172@72f1585",
+          "browser-use__browser-use-pr857@aab7b3b",
+          "cline__cline-pr2347@7d18fb9",
+          "facebook__react-pr32499@b045f18",
+          "gofr-dev__gofr-pr1325@b9cdcbb",
+          "gofr-dev__gofr-pr1355@dc0b3e6",
+          "gofr-dev__gofr-pr1617@49ab394"
+        ],
+        "high": [
+          "bluewave-labs__Checkmate-pr2883@32b54dd",
+          "cline__cline-pr4676@d0a8db8",
+          "cline__cline-pr5524@ca7f02b",
+          "cline__cline-pr5955@f098af0",
+          "gofr-dev__gofr-pr1395@2c0c099"
+        ],
+        "low": [
+          "cline__cline-pr1808@cb4d5c9",
+          "cline__cline-pr4786@2195a68",
+          "cline__cline-pr5177@419534c",
+          "facebook__react-pr33059@be58f26"
+        ]
+      },
+      "tier_counts": {
+        "medium": 11,
+        "high": 5,
+        "low": 4
+      },
+      "tier_refs": {
+        "medium": 47,
+        "high": 51,
+        "low": 12
+      },
+      "tier_ref_mean": {
+        "medium": 4.2727272727272725,
+        "high": 10.2,
+        "low": 3.0
+      },
+      "high_pr_share": 0.25,
+      "high_ref_share": 0.4636363636363636,
+      "high_mean_refs": 10.2,
+      "rest_mean_refs": 3.933333333333333,
+      "mean_diff": 6.266666666666666,
+      "permutation_p": 0.0260577915376677,
+      "total_refs": 110
+    },
+    "size_only": {
+      "rule": "size_only",
+      "tiers": {
+        "low": [
+          "astral-sh__uv-pr11088@ed57db2",
+          "cline__cline-pr1808@cb4d5c9",
+          "cline__cline-pr2347@7d18fb9",
+          "cline__cline-pr4786@2195a68",
+          "cline__cline-pr5177@419534c",
+          "facebook__react-pr33059@be58f26"
+        ],
+        "medium": [
+          "astral-sh__uv-pr12941@61b521f",
+          "bluewave-labs__Checkmate-pr1897@29e03a6",
+          "browser-use__browser-use-pr1482@0b21e50",
+          "browser-use__browser-use-pr3172@72f1585",
+          "browser-use__browser-use-pr857@aab7b3b",
+          "cline__cline-pr4676@d0a8db8",
+          "cline__cline-pr5955@f098af0",
+          "facebook__react-pr32499@b045f18",
+          "gofr-dev__gofr-pr1325@b9cdcbb",
+          "gofr-dev__gofr-pr1355@dc0b3e6",
+          "gofr-dev__gofr-pr1617@49ab394"
+        ],
+        "high": [
+          "bluewave-labs__Checkmate-pr2883@32b54dd",
+          "cline__cline-pr5524@ca7f02b",
+          "gofr-dev__gofr-pr1395@2c0c099"
+        ]
+      },
+      "tier_counts": {
+        "low": 6,
+        "medium": 11,
+        "high": 3
+      },
+      "tier_refs": {
+        "low": 26,
+        "medium": 48,
+        "high": 36
+      },
+      "tier_ref_mean": {
+        "low": 4.333333333333333,
+        "medium": 4.363636363636363,
+        "high": 12.0
+      },
+      "high_pr_share": 0.15,
+      "high_ref_share": 0.32727272727272727,
+      "high_mean_refs": 12.0,
+      "rest_mean_refs": 4.352941176470588,
+      "mean_diff": 7.647058823529412,
+      "permutation_p": 0.05263157894736842,
+      "total_refs": 110
+    },
+    "sensitive_only": {
+      "rule": "sensitive_only",
+      "tiers": {
+        "high": [
+          "astral-sh__uv-pr11088@ed57db2",
+          "bluewave-labs__Checkmate-pr2883@32b54dd",
+          "cline__cline-pr4676@d0a8db8",
+          "cline__cline-pr4786@2195a68",
+          "cline__cline-pr5524@ca7f02b",
+          "cline__cline-pr5955@f098af0"
+        ],
+        "medium": [
+          "astral-sh__uv-pr12941@61b521f",
+          "bluewave-labs__Checkmate-pr1897@29e03a6",
+          "browser-use__browser-use-pr1482@0b21e50",
+          "browser-use__browser-use-pr3172@72f1585",
+          "browser-use__browser-use-pr857@aab7b3b",
+          "cline__cline-pr2347@7d18fb9",
+          "facebook__react-pr32499@b045f18",
+          "gofr-dev__gofr-pr1325@b9cdcbb",
+          "gofr-dev__gofr-pr1355@dc0b3e6",
+          "gofr-dev__gofr-pr1395@2c0c099",
+          "gofr-dev__gofr-pr1617@49ab394"
+        ],
+        "low": [
+          "cline__cline-pr1808@cb4d5c9",
+          "cline__cline-pr5177@419534c",
+          "facebook__react-pr33059@be58f26"
+        ]
+      },
+      "tier_counts": {
+        "high": 6,
+        "medium": 11,
+        "low": 3
+      },
+      "tier_refs": {
+        "high": 58,
+        "medium": 47,
+        "low": 5
+      },
+      "tier_ref_mean": {
+        "high": 9.666666666666666,
+        "medium": 4.2727272727272725,
+        "low": 1.6666666666666667
+      },
+      "high_pr_share": 0.3,
+      "high_ref_share": 0.5272727272727272,
+      "high_mean_refs": 9.666666666666666,
+      "rest_mean_refs": 3.7142857142857144,
+      "mean_diff": 5.952380952380952,
+      "permutation_p": 0.017956656346749224,
+      "total_refs": 110
+    },
+    "security_only": {
+      "rule": "security_only",
+      "tiers": {
+        "medium": [
+          "astral-sh__uv-pr11088@ed57db2",
+          "astral-sh__uv-pr12941@61b521f",
+          "bluewave-labs__Checkmate-pr1897@29e03a6",
+          "bluewave-labs__Checkmate-pr2883@32b54dd",
+          "browser-use__browser-use-pr1482@0b21e50",
+          "browser-use__browser-use-pr3172@72f1585",
+          "browser-use__browser-use-pr857@aab7b3b",
+          "cline__cline-pr2347@7d18fb9",
+          "cline__cline-pr4676@d0a8db8",
+          "cline__cline-pr5955@f098af0",
+          "facebook__react-pr32499@b045f18",
+          "gofr-dev__gofr-pr1325@b9cdcbb",
+          "gofr-dev__gofr-pr1355@dc0b3e6",
+          "gofr-dev__gofr-pr1395@2c0c099",
+          "gofr-dev__gofr-pr1617@49ab394"
+        ],
+        "low": [
+          "cline__cline-pr1808@cb4d5c9",
+          "cline__cline-pr5177@419534c",
+          "facebook__react-pr33059@be58f26"
+        ],
+        "high": [
+          "cline__cline-pr4786@2195a68",
+          "cline__cline-pr5524@ca7f02b"
+        ]
+      },
+      "tier_counts": {
+        "medium": 15,
+        "low": 3,
+        "high": 2
+      },
+      "tier_refs": {
+        "medium": 93,
+        "low": 5,
+        "high": 12
+      },
+      "tier_ref_mean": {
+        "medium": 6.2,
+        "low": 1.6666666666666667,
+        "high": 6.0
+      },
+      "high_pr_share": 0.1,
+      "high_ref_share": 0.10909090909090909,
+      "high_mean_refs": 6.0,
+      "rest_mean_refs": 5.444444444444445,
+      "mean_diff": 0.5555555555555554,
+      "permutation_p": 0.9578947368421052,
+      "total_refs": 110
+    }
+  },
+  "primary_table": [
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "tier": "high",
+      "refs": 6,
+      "files_count": 4,
+      "lines_total": 66,
+      "sensitive_categories": [
+        "data"
+      ],
+      "config_hit": true,
+      "extensions": {
+        ".lock": 1,
+        ".toml": 1,
+        ".rs": 2
+      },
+      "categories": {
+        "Code Defect": 4,
+        "Performance": 1,
+        "Maintainability and Readability": 1
+      }
+    },
+    {
+      "instance_id": "astral-sh__uv-pr12941@61b521f",
+      "tier": "medium",
+      "refs": 1,
+      "files_count": 3,
+      "lines_total": 110,
+      "sensitive_categories": [],
+      "config_hit": true,
+      "extensions": {
+        ".lock": 1,
+        ".toml": 1,
+        ".rs": 1
+      },
+      "categories": {
+        "Security Vulnerability": 1
+      }
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "tier": "medium",
+      "refs": 7,
+      "files_count": 3,
+      "lines_total": 225,
+      "sensitive_categories": [],
+      "config_hit": true,
+      "extensions": {
+        ".js": 1,
+        ".md": 1,
+        ".yml": 1
+      },
+      "categories": {
+        "Code Defect": 7
+      }
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "tier": "high",
+      "refs": 25,
+      "files_count": 17,
+      "lines_total": 847,
+      "sensitive_categories": [
+        "concurrency",
+        "data"
+      ],
+      "config_hit": true,
+      "extensions": {
+        "(none)": 1,
+        ".jsx": 3,
+        ".js": 10,
+        ".json": 3
+      },
+      "categories": {
+        "Performance": 3,
+        "Code Defect": 19,
+        "Maintainability and Readability": 3
+      }
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "tier": "medium",
+      "refs": 1,
+      "files_count": 5,
+      "lines_total": 135,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".py": 5
+      },
+      "categories": {
+        "Code Defect": 1
+      }
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "tier": "medium",
+      "refs": 2,
+      "files_count": 1,
+      "lines_total": 328,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".py": 1
+      },
+      "categories": {
+        "Code Defect": 2
+      }
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "tier": "medium",
+      "refs": 1,
+      "files_count": 11,
+      "lines_total": 97,
+      "sensitive_categories": [],
+      "config_hit": true,
+      "extensions": {
+        ".py": 9,
+        ".mdx": 1,
+        ".toml": 1
+      },
+      "categories": {
+        "Code Defect": 1
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "tier": "low",
+      "refs": 3,
+      "files_count": 3,
+      "lines_total": 16,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".md": 1,
+        ".ts": 2
+      },
+      "categories": {
+        "Code Defect": 2,
+        "Maintainability and Readability": 1
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "tier": "medium",
+      "refs": 8,
+      "files_count": 4,
+      "lines_total": 59,
+      "sensitive_categories": [],
+      "config_hit": true,
+      "extensions": {
+        ".md": 1,
+        ".json": 1,
+        ".ts": 2
+      },
+      "categories": {
+        "Code Defect": 3,
+        "Performance": 2,
+        "Maintainability and Readability": 3
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "tier": "high",
+      "refs": 11,
+      "files_count": 5,
+      "lines_total": 254,
+      "sensitive_categories": [
+        "data"
+      ],
+      "config_hit": true,
+      "extensions": {
+        ".md": 1,
+        ".ts": 3,
+        ".tsx": 1
+      },
+      "categories": {
+        "Code Defect": 2,
+        "Performance": 7,
+        "Maintainability and Readability": 2
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "tier": "high",
+      "refs": 7,
+      "files_count": 3,
+      "lines_total": 69,
+      "sensitive_categories": [
+        "security"
+      ],
+      "config_hit": false,
+      "extensions": {
+        ".ts": 3
+      },
+      "categories": {
+        "Security Vulnerability": 3,
+        "Code Defect": 2,
+        "Maintainability and Readability": 2
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr5177@419534c",
+      "tier": "low",
+      "refs": 1,
+      "files_count": 1,
+      "lines_total": 28,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".ts": 1
+      },
+      "categories": {
+        "Code Defect": 1
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "tier": "high",
+      "refs": 5,
+      "files_count": 18,
+      "lines_total": 327,
+      "sensitive_categories": [
+        "concurrency",
+        "security"
+      ],
+      "config_hit": true,
+      "extensions": {
+        ".ts": 18
+      },
+      "categories": {
+        "Code Defect": 5
+      }
+    },
+    {
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "tier": "high",
+      "refs": 4,
+      "files_count": 4,
+      "lines_total": 160,
+      "sensitive_categories": [
+        "concurrency"
+      ],
+      "config_hit": false,
+      "extensions": {
+        ".ts": 4
+      },
+      "categories": {
+        "Performance": 2,
+        "Code Defect": 1,
+        "Maintainability and Readability": 1
+      }
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "tier": "medium",
+      "refs": 11,
+      "files_count": 11,
+      "lines_total": 87,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".js": 11
+      },
+      "categories": {
+        "Code Defect": 7,
+        "Maintainability and Readability": 4
+      }
+    },
+    {
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "tier": "low",
+      "refs": 1,
+      "files_count": 2,
+      "lines_total": 44,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".js": 2
+      },
+      "categories": {
+        "Code Defect": 1
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "tier": "medium",
+      "refs": 2,
+      "files_count": 5,
+      "lines_total": 215,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".md": 1,
+        ".go": 4
+      },
+      "categories": {
+        "Code Defect": 2
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "tier": "medium",
+      "refs": 3,
+      "files_count": 2,
+      "lines_total": 224,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".go": 2
+      },
+      "categories": {
+        "Code Defect": 3
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "tier": "high",
+      "refs": 6,
+      "files_count": 24,
+      "lines_total": 457,
+      "sensitive_categories": [],
+      "config_hit": true,
+      "extensions": {
+        ".go": 19,
+        ".mod": 4,
+        ".sum": 1
+      },
+      "categories": {
+        "Code Defect": 2,
+        "Maintainability and Readability": 4
+      }
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "tier": "medium",
+      "refs": 5,
+      "files_count": 4,
+      "lines_total": 492,
+      "sensitive_categories": [],
+      "config_hit": false,
+      "extensions": {
+        ".go": 4
+      },
+      "categories": {
+        "Code Defect": 4,
+        "Maintainability and Readability": 1
+      }
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "lines": 100,
+      "files": 5,
+      "high_n": 16,
+      "high_pr_share": 0.8,
+      "high_ref_share": 0.8818181818181818,
+      "high_refs": 97
+    },
+    {
+      "lines": 100,
+      "files": 10,
+      "high_n": 16,
+      "high_pr_share": 0.8,
+      "high_ref_share": 0.8818181818181818,
+      "high_refs": 97
+    },
+    {
+      "lines": 100,
+      "files": 15,
+      "high_n": 14,
+      "high_pr_share": 0.7,
+      "high_ref_share": 0.7727272727272727,
+      "high_refs": 85
+    },
+    {
+      "lines": 100,
+      "files": 30,
+      "high_n": 14,
+      "high_pr_share": 0.7,
+      "high_ref_share": 0.7727272727272727,
+      "high_refs": 85
+    },
+    {
+      "lines": 300,
+      "files": 5,
+      "high_n": 13,
+      "high_pr_share": 0.65,
+      "high_ref_share": 0.7818181818181819,
+      "high_refs": 86
+    },
+    {
+      "lines": 300,
+      "files": 10,
+      "high_n": 11,
+      "high_pr_share": 0.55,
+      "high_ref_share": 0.7545454545454545,
+      "high_refs": 83
+    },
+    {
+      "lines": 300,
+      "files": 15,
+      "high_n": 9,
+      "high_pr_share": 0.45,
+      "high_ref_share": 0.6454545454545455,
+      "high_refs": 71
+    },
+    {
+      "lines": 300,
+      "files": 30,
+      "high_n": 9,
+      "high_pr_share": 0.45,
+      "high_ref_share": 0.6454545454545455,
+      "high_refs": 71
+    },
+    {
+      "lines": 500,
+      "files": 5,
+      "high_n": 11,
+      "high_pr_share": 0.55,
+      "high_ref_share": 0.7181818181818181,
+      "high_refs": 79
+    },
+    {
+      "lines": 500,
+      "files": 10,
+      "high_n": 9,
+      "high_pr_share": 0.45,
+      "high_ref_share": 0.6909090909090909,
+      "high_refs": 76
+    },
+    {
+      "lines": 500,
+      "files": 15,
+      "high_n": 7,
+      "high_pr_share": 0.35,
+      "high_ref_share": 0.5818181818181818,
+      "high_refs": 64
+    },
+    {
+      "lines": 500,
+      "files": 30,
+      "high_n": 6,
+      "high_pr_share": 0.3,
+      "high_ref_share": 0.5272727272727272,
+      "high_refs": 58
+    },
+    {
+      "lines": 1000,
+      "files": 5,
+      "high_n": 11,
+      "high_pr_share": 0.55,
+      "high_ref_share": 0.7181818181818181,
+      "high_refs": 79
+    },
+    {
+      "lines": 1000,
+      "files": 10,
+      "high_n": 9,
+      "high_pr_share": 0.45,
+      "high_ref_share": 0.6909090909090909,
+      "high_refs": 76
+    },
+    {
+      "lines": 1000,
+      "files": 15,
+      "high_n": 7,
+      "high_pr_share": 0.35,
+      "high_ref_share": 0.5818181818181818,
+      "high_refs": 64
+    },
+    {
+      "lines": 1000,
+      "files": 30,
+      "high_n": 6,
+      "high_pr_share": 0.3,
+      "high_ref_share": 0.5272727272727272,
+      "high_refs": 58
+    }
+  ],
+  "leave_one_out": [
+    {
+      "removed": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.4588235294117647,
+      "high_mean": 6.5,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 2.9615384615384617
+    },
+    {
+      "removed": "cline__cline-pr4676@d0a8db8",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.5353535353535354,
+      "high_mean": 8.833333333333334,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 5.294871794871796
+    },
+    {
+      "removed": "astral-sh__uv-pr12941@61b521f",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5871559633027523,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.75,
+      "mean_diff": 5.392857142857142
+    },
+    {
+      "removed": "browser-use__browser-use-pr1482@0b21e50",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5871559633027523,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.75,
+      "mean_diff": 5.392857142857142
+    },
+    {
+      "removed": "browser-use__browser-use-pr857@aab7b3b",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5871559633027523,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.75,
+      "mean_diff": 5.392857142857142
+    },
+    {
+      "removed": "cline__cline-pr5177@419534c",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5871559633027523,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.75,
+      "mean_diff": 5.392857142857142
+    },
+    {
+      "removed": "facebook__react-pr33059@be58f26",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5871559633027523,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.75,
+      "mean_diff": 5.392857142857142
+    },
+    {
+      "removed": "browser-use__browser-use-pr3172@72f1585",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5925925925925926,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.6666666666666665,
+      "mean_diff": 5.476190476190476
+    },
+    {
+      "removed": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5925925925925926,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.6666666666666665,
+      "mean_diff": 5.476190476190476
+    },
+    {
+      "removed": "cline__cline-pr1808@cb4d5c9",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5981308411214953,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.5833333333333335,
+      "mean_diff": 5.559523809523808
+    },
+    {
+      "removed": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.5981308411214953,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.5833333333333335,
+      "mean_diff": 5.559523809523808
+    },
+    {
+      "removed": "gofr-dev__gofr-pr1617@49ab394",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.6095238095238096,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.4166666666666665,
+      "mean_diff": 5.726190476190476
+    },
+    {
+      "removed": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.6213592233009708,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.25,
+      "mean_diff": 5.892857142857142
+    },
+    {
+      "removed": "cline__cline-pr4786@2195a68",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.5533980582524272,
+      "high_mean": 9.5,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 5.961538461538462
+    },
+    {
+      "removed": "cline__cline-pr2347@7d18fb9",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.6274509803921569,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 3.1666666666666665,
+      "mean_diff": 5.976190476190476
+    },
+    {
+      "removed": "astral-sh__uv-pr11088@ed57db2",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.5576923076923077,
+      "high_mean": 9.666666666666666,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 6.128205128205128
+    },
+    {
+      "removed": "gofr-dev__gofr-pr1395@2c0c099",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.5576923076923077,
+      "high_mean": 9.666666666666666,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 6.128205128205128
+    },
+    {
+      "removed": "facebook__react-pr32499@b045f18",
+      "high_n": 7,
+      "high_pr_share": 0.3684210526315789,
+      "high_ref_share": 0.6464646464646465,
+      "high_mean": 9.142857142857142,
+      "rest_mean": 2.9166666666666665,
+      "mean_diff": 6.226190476190476
+    },
+    {
+      "removed": "cline__cline-pr5524@ca7f02b",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.5619047619047619,
+      "high_mean": 9.833333333333334,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 6.294871794871796
+    },
+    {
+      "removed": "cline__cline-pr5955@f098af0",
+      "high_n": 6,
+      "high_pr_share": 0.3157894736842105,
+      "high_ref_share": 0.5660377358490566,
+      "high_mean": 10.0,
+      "rest_mean": 3.5384615384615383,
+      "mean_diff": 6.461538461538462
+    }
+  ],
+  "category_mix": {
+    "high": {
+      "Code Defect": 35,
+      "Performance": 13,
+      "Maintainability and Readability": 13,
+      "Security Vulnerability": 3
+    },
+    "medium": {
+      "Security Vulnerability": 1,
+      "Code Defect": 30,
+      "Performance": 2,
+      "Maintainability and Readability": 8
+    },
+    "low": {
+      "Code Defect": 4,
+      "Maintainability and Readability": 1
+    }
+  },
+  "notes": [
+    "20 PR only; no clean PRs in this subset (every PR has >=1 expert comment)",
+    "tier assignment uses diff paths/size only; labels are joined afterwards",
+    "PR is the analysis unit; 110 comments are not 110 independent samples"
+  ],
+  "extras": {
+    "tier_density": {
+      "high": {
+        "prs": 7,
+        "refs": 64,
+        "lines": 2180,
+        "files": 75,
+        "refs_per_100_lines": 2.936,
+        "refs_per_file": 0.853,
+        "expected_refs_by_lines": 56.56,
+        "observed_over_expected": 1.132
+      },
+      "medium": {
+        "prs": 10,
+        "refs": 41,
+        "lines": 1972,
+        "files": 49,
+        "refs_per_100_lines": 2.079,
+        "refs_per_file": 0.837,
+        "expected_refs_by_lines": 51.16,
+        "observed_over_expected": 0.801
+      },
+      "low": {
+        "prs": 3,
+        "refs": 5,
+        "lines": 88,
+        "files": 6,
+        "refs_per_100_lines": 5.682,
+        "refs_per_file": 0.833,
+        "expected_refs_by_lines": 2.28,
+        "observed_over_expected": 2.19
+      }
+    },
+    "leave_one_out_p": [
+      {
+        "removed": "bluewave-labs__Checkmate-pr2883@32b54dd",
+        "high_n": 6,
+        "high_ref_share": 0.4588,
+        "permutation_p": 0.0685
+      },
+      {
+        "removed": "cline__cline-pr4676@d0a8db8",
+        "high_n": 6,
+        "high_ref_share": 0.5354,
+        "permutation_p": 0.0379
+      },
+      {
+        "removed": "astral-sh__uv-pr12941@61b521f",
+        "high_n": 7,
+        "high_ref_share": 0.5872,
+        "permutation_p": 0.024
+      },
+      {
+        "removed": "browser-use__browser-use-pr1482@0b21e50",
+        "high_n": 7,
+        "high_ref_share": 0.5872,
+        "permutation_p": 0.024
+      },
+      {
+        "removed": "browser-use__browser-use-pr857@aab7b3b",
+        "high_n": 7,
+        "high_ref_share": 0.5872,
+        "permutation_p": 0.024
+      },
+      {
+        "removed": "cline__cline-pr5177@419534c",
+        "high_n": 7,
+        "high_ref_share": 0.5872,
+        "permutation_p": 0.024
+      },
+      {
+        "removed": "facebook__react-pr33059@be58f26",
+        "high_n": 7,
+        "high_ref_share": 0.5872,
+        "permutation_p": 0.024
+      },
+      {
+        "removed": "browser-use__browser-use-pr3172@72f1585",
+        "high_n": 7,
+        "high_ref_share": 0.5926,
+        "permutation_p": 0.0225
+      },
+      {
+        "removed": "gofr-dev__gofr-pr1325@b9cdcbb",
+        "high_n": 7,
+        "high_ref_share": 0.5926,
+        "permutation_p": 0.0225
+      },
+      {
+        "removed": "cline__cline-pr4786@2195a68",
+        "high_n": 6,
+        "high_ref_share": 0.5534,
+        "permutation_p": 0.0212
+      },
+      {
+        "removed": "cline__cline-pr1808@cb4d5c9",
+        "high_n": 7,
+        "high_ref_share": 0.5981,
+        "permutation_p": 0.0206
+      },
+      {
+        "removed": "gofr-dev__gofr-pr1355@dc0b3e6",
+        "high_n": 7,
+        "high_ref_share": 0.5981,
+        "permutation_p": 0.0206
+      },
+      {
+        "removed": "gofr-dev__gofr-pr1617@49ab394",
+        "high_n": 7,
+        "high_ref_share": 0.6095,
+        "permutation_p": 0.0175
+      },
+      {
+        "removed": "astral-sh__uv-pr11088@ed57db2",
+        "high_n": 6,
+        "high_ref_share": 0.5577,
+        "permutation_p": 0.0171
+      },
+      {
+        "removed": "gofr-dev__gofr-pr1395@2c0c099",
+        "high_n": 6,
+        "high_ref_share": 0.5577,
+        "permutation_p": 0.0171
+      },
+      {
+        "removed": "cline__cline-pr5524@ca7f02b",
+        "high_n": 6,
+        "high_ref_share": 0.5619,
+        "permutation_p": 0.0136
+      },
+      {
+        "removed": "bluewave-labs__Checkmate-pr1897@29e03a6",
+        "high_n": 7,
+        "high_ref_share": 0.6214,
+        "permutation_p": 0.0124
+      },
+      {
+        "removed": "cline__cline-pr5955@f098af0",
+        "high_n": 6,
+        "high_ref_share": 0.566,
+        "permutation_p": 0.0106
+      },
+      {
+        "removed": "cline__cline-pr2347@7d18fb9",
+        "high_n": 7,
+        "high_ref_share": 0.6275,
+        "permutation_p": 0.0103
+      },
+      {
+        "removed": "facebook__react-pr32499@b045f18",
+        "high_n": 7,
+        "high_ref_share": 0.6465,
+        "permutation_p": 0.0034
+      }
+    ],
+    "low_tier_comments": [
+      {
+        "instance_id": "cline__cline-pr1808@cb4d5c9",
+        "path": "src/api/providers/openai.ts",
+        "category": "Code Defect",
+        "note": "The condition for Azure API shape detection was incorrectly modified to check the base URL for 'deepseek'; it should verify 'azure.com' in the base URL while excluding DeepSeek mod"
+      },
+      {
+        "instance_id": "cline__cline-pr1808@cb4d5c9",
+        "path": "src/api/providers/openai.ts",
+        "category": "Code Defect",
+        "note": "Model checks using substring `includes` can create false positives (e.g., custom model names that contain these tokens). If model IDs are known, prefer exact match or a small set/r"
+      },
+      {
+        "instance_id": "cline__cline-pr1808@cb4d5c9",
+        "path": "src/api/providers/openai.ts",
+        "category": "Maintainability and Readability",
+        "note": "**Duplicate code**: The condition `modelId.includes(\"deepseek-reasoner\") || modelId.includes(\"deepseek-r1\")` is duplicated across multiple provider files (openai.ts, deepseek.ts, q"
+      },
+      {
+        "instance_id": "cline__cline-pr5177@419534c",
+        "path": "src/core/task/index.ts",
+        "category": "Code Defect",
+        "note": "Missing error handling for the asynchronous checkpoint commit operation may cause unhandled promise rejections and leave checkpoint messages without commit hashes on failure."
+      },
+      {
+        "instance_id": "facebook__react-pr33059@be58f26",
+        "path": "packages/react-reconciler/src/ReactFiberHooks.js",
+        "category": "Code Defect",
+        "note": "The added condition requiring `existingStateHook.next !== null` may cause the memoized state to be ignored for form components with a single state hook."
+      }
+    ],
+    "route_options": {
+      "high_only": {
+        "prs": 7,
+        "pr_share": 0.35,
+        "refs": 64,
+        "ref_share": 0.582
+      },
+      "high_plus_medium": {
+        "prs": 17,
+        "pr_share": 0.85,
+        "refs": 105,
+        "ref_share": 0.955
+      },
+      "low_deprioritized": {
+        "prs": 3,
+        "pr_share": 0.15,
+        "refs": 5,
+        "ref_share": 0.045
+      }
+    }
+  }
+}

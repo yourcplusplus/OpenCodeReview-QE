@@ -506,6 +506,41 @@ func TestAddToolResult(t *testing.T) {
 	}
 }
 
+func TestAddToolResultWithDuration(t *testing.T) {
+	setTestHome(t, t.TempDir())
+	repoDir := t.TempDir()
+	sh := New(repoDir, "main", "model", SessionOptions{})
+	fs := sh.GetOrCreateFileSession("file.go")
+	rec := fs.AppendTaskRecord(MainTask, nil)
+
+	rec.AddToolResultWithDuration("file_read", `{"path":"main.go"}`, "package main", 25*time.Millisecond)
+
+	if len(rec.ToolResults) != 1 {
+		t.Fatalf("len = %d", len(rec.ToolResults))
+	}
+	result := rec.ToolResults[0]
+	if !result.OK || result.Duration != 25*time.Millisecond {
+		t.Errorf("successful result = %+v, want ok with 25ms", result)
+	}
+	if err := sh.Finalize(); err != nil {
+		t.Fatalf("Finalize: %v", err)
+	}
+	records := readJSONLRecords(t, sessionJSONLPath(t, repoDir, sh.SessionID))
+	var persisted map[string]any
+	for _, record := range records {
+		if record["type"] == "tool_call" {
+			persisted = record
+			break
+		}
+	}
+	if persisted == nil {
+		t.Fatal("successful tool call was not persisted")
+	}
+	if got, _ := persisted["duration_ms"].(float64); got != 25 {
+		t.Errorf("persisted duration_ms = %v, want 25", persisted["duration_ms"])
+	}
+}
+
 func TestAddToolFailure(t *testing.T) {
 	setTestHome(t, t.TempDir())
 	repoDir := t.TempDir()

@@ -1,0 +1,2387 @@
+{
+  "schema": "ocr.w5-harness-phase0/v1",
+  "generated_at": "2026-12-02",
+  "data": {
+    "prs": 20,
+    "expert_positive_comments": 110,
+    "predictions": 111,
+    "matched": 34,
+    "missed": 76,
+    "coverage_selected": 89,
+    "coverage_completed": 72,
+    "coverage_failed": 17,
+    "unreviewable_references": 5
+  },
+  "matching": {
+    "policy": "exact path; start line within reference interval \u00b13; canonical category; greedy one-to-one by distance",
+    "reproduced": "34/110 matched, 76 unmatched; same as eval-results/abl-temp0-off.json"
+  },
+  "classification": {
+    "by_outcome": {
+      "code_seen_with_extra_retrieval": 64,
+      "no_source_lines": 1,
+      "excluded": 5,
+      "budget_failed": 6
+    },
+    "by_context": {
+      "same_file_only": 14,
+      "targeted_retrieval": 56,
+      "no_same_file": 6
+    },
+    "cross_tab": {
+      "code_seen_with_extra_retrieval|same_file_only": 14,
+      "code_seen_with_extra_retrieval|targeted_retrieval": 48,
+      "no_source_lines|targeted_retrieval": 1,
+      "excluded|no_same_file": 4,
+      "code_seen_with_extra_retrieval|no_same_file": 2,
+      "budget_failed|targeted_retrieval": 6,
+      "excluded|targeted_retrieval": 1
+    },
+    "definitions": {
+      "excluded": "reference path excluded from review by pipeline (unsupported ext / secret / filter)",
+      "budget_failed": "reference path selected but its group failed (baseline: all 17 failed items were budget)",
+      "code_seen_with_extra_retrieval": "exact changed line present in prompt/tool output and some related retrieval evidence",
+      "same_file_only": "exact changed line present, only the file itself was read; no cross-file/targeted retrieval",
+      "no_same_file": "no same-file read; may still be excluded/budget"
+    }
+  },
+  "strong_context_gaps": [
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "path": "server/src/service/infrastructure/SuperSimpleQueue/SuperSimpleQueue.js",
+      "line": 91,
+      "category": "Code Defect",
+      "note": "**Breaking change: API compatibility issue**\n\nThis change modifies the signature of `updateJob` to pass an object with `repeat` and `data` properties instead of just the interval. This suggests you've upgraded `super-simple-scheduler` from 1.3.0 to 1.4.0.\n\n**Concerns:**\n1. Ensure all callers of `updateJob` have been updated to work with the new API\n2. Verify that the library version 1.4.0 is backwards compatible or that you've tested all affected code paths\n3. Consider adding error handling in case the scheduler rejects the new format"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "path": "server/src/service/infrastructure/SuperSimpleQueue/SuperSimpleQueue.js",
+      "line": 91,
+      "category": "Maintainability and Readability",
+      "note": "Passing the entire MongoDB document via `monitor.toObject()` creates tight coupling with schema structure and risks invalid historical job data if monitor fields change. Explicitly pass only required fields (url, type, interval) in the data object instead."
+    }
+  ],
+  "manual_assessment": {
+    "code_seen_ratio": "64/76 (84.2%)",
+    "targeted_retrieval_ratio": "56/76 (73.7%)",
+    "strong_cross_file_gaps": "2 refs in 1 PR (Checkmate pr2883 SuperSimpleQueue updateJob/toObject); both in completed file, no caller/schema retrieval",
+    "gate_5_refs_3_prs": "NOT MET under conservative classification (2 refs, 1 PR); ambiguous cases do not reach 5 across 3 PRs without counting file-local/design comments",
+    "dominant_cause": "model reasoning/attention or design/domain judgment, not missing repository context"
+  },
+  "verdict": {
+    "decision": "NO_GO",
+    "scope": "Diff-aware Context & Coverage Harness",
+    "reasons": [
+      "No selected-but-code-not-in-context cases (0/76).",
+      "64/76 missed refs had the exact changed line in prompt/tool context; 56/76 had related-token retrieval.",
+      "Only 2 clear cross-file context gaps, both in one PR; pre-registered \u22655 refs across \u22653 PRs not met.",
+      "11/76 misses are excluded/budget coverage, not context acquisition; a context harness cannot fix them.",
+      "No 3-PR prototype: first gates fail, so no false-positive/token experiment was run."
+    ]
+  },
+  "limitations": [
+    "exact-line search and targeted-token retrieval are heuristics; 20 non-targeted cases were manually reviewed, not all 76.",
+    "Some expert comments are design/domain/style judgments that context retrieval cannot fix (e.g., Go toolchain semantics, migration-on-connect, React DevTools intent).",
+    "All AACR refs are positives; no clean/negative PR sample for false-positive measurement.",
+    "Sessions do save full llm_request.messages, so exact-line presence is verifiable; caller/test relevance still requires manual judgment."
+  ],
+  "refs": [
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "repo": "astral-sh/uv",
+      "pr": 11088,
+      "ref_index": 1,
+      "path": "crates/uv-cache-key/src/canonical_url.rs",
+      "from_line": 74,
+      "to_line": 77,
+      "category": "Code Defect",
+      "note": "The percent-encoding decoding silently ignores failures when decoding fails. Consider if this behavior is intentional or if failed decoding should be handled differently, such as logging a warning or using the original path.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if let Ok(path) = urlencoding::decode(url.path()).map(|path| path.to_string()) {",
+        "url.set_path(&path);"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "repo": "astral-sh/uv",
+      "pr": 11088,
+      "ref_index": 2,
+      "path": "crates/uv-cache-key/src/canonical_url.rs",
+      "from_line": 75,
+      "to_line": 75,
+      "category": "Code Defect",
+      "note": "Missing import for urlencoding crate. While the dependency is correctly listed in Cargo.toml, you need to add `use urlencoding;` or `use urlencoding::decode;` to the imports at the top of the file.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if let Ok(path) = urlencoding::decode(url.path()).map(|path| path.to_string()) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "Cargo.toml"
+      ],
+      "targeted_tokens": [
+        "Cargo.toml"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "repo": "astral-sh/uv",
+      "pr": 11088,
+      "ref_index": 3,
+      "path": "crates/uv-cache-key/src/canonical_url.rs",
+      "from_line": 90,
+      "to_line": 90,
+      "category": "Code Defect",
+      "note": "The current path decoding logic incorrectly processes percent-encoded slashes (%2F), which would convert them to literal slashes and merge distinct path segments (e.g., \"a%2Fb\" becomes \"a/b\"). This violates URL structural integrity and fails to handle scheme-specific parsing rules for file:// versus https:// URLs as required by the WHATWG URL specification.",
+      "side": "right",
+      "classification": "no_source_lines",
+      "snippets": [],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "URL",
+        "WHATWG",
+        "e.g"
+      ],
+      "targeted_tokens": [
+        "URL"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "repo": "astral-sh/uv",
+      "pr": 11088,
+      "ref_index": 4,
+      "path": "crates/uv-distribution-types/src/any.rs",
+      "from_line": 17,
+      "to_line": 20,
+      "category": "Performance",
+      "note": "**Data duplication concern**: The LocalDist variants now store both the distribution (which already contains version information) and a separate CanonicalVersion. This creates redundancy and increases memory overhead. Consider whether the canonical version could be computed on-demand instead of being stored.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "Installed(InstalledDist, CanonicalVersion),",
+        "Cached(CachedDist, CanonicalVersion),"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "repo": "astral-sh/uv",
+      "pr": 11088,
+      "ref_index": 5,
+      "path": "crates/uv-distribution-types/src/any.rs",
+      "from_line": 70,
+      "to_line": 74,
+      "category": "Maintainability and Readability",
+      "note": "Consider deriving `Ord` and `PartialOrd` for `LocalDist` if ordering is needed, as `CanonicalVersion` already implements them. This would allow `LocalDist` to be used in ordered collections directly.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "self.name() == other.name() && self.canonical_version() == other.canonical_version()",
+        "fn eq(&self, other: &Self) -> bool {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "CanonicalVersion",
+        "LocalDist",
+        "PartialOrd"
+      ],
+      "targeted_tokens": [
+        "CanonicalVersion",
+        "LocalDist",
+        "PartialOrd"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "astral-sh__uv-pr12941@61b521f",
+      "repo": "astral-sh/uv",
+      "pr": 12941,
+      "ref_index": 0,
+      "path": "Cargo.lock",
+      "from_line": 4664,
+      "to_line": 4664,
+      "category": "Security Vulnerability",
+      "note": "Wiremock is typically used for testing/mocking HTTP servers and should ideally be a dev-dependency rather than a regular dependency to avoid including it in production binaries.\n",
+      "side": "right",
+      "classification": "excluded",
+      "snippets": [],
+      "same_read": false,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "HTTP"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "no_same_file"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 1897,
+      "ref_index": 0,
+      "path": ".github/scripts/download-translations.js",
+      "from_line": 1,
+      "to_line": 5,
+      "category": "Code Defect",
+      "note": "Missing global axios error interceptor prevents proper handling and logging of network failures. Without it, the application cannot differentiate or log critical error types like HTTP status errors, no response scenarios, or request configuration issues.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "import { fileURLToPath } from 'url';",
+        "import axios from 'axios';"
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "HTTP"
+      ],
+      "targeted_tokens": [
+        "HTTP"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 1897,
+      "ref_index": 2,
+      "path": ".github/scripts/download-translations.js",
+      "from_line": 12,
+      "to_line": 12,
+      "category": "Code Defect",
+      "note": "Default language mismatch: This script defaults to 'tr,en' but the workflow file `.github/workflows/poeditor-sync.yml` (line 58) defaults to 'tr,gb'. This inconsistency could cause unexpected behavior when the workflow runs on schedule without manual input.\n\n```suggestion\n-const LANGUAGES = (process.env.LANGUAGES || 'tr,en').split(',');\n+const LANGUAGES = (process.env.LANGUAGES || 'tr,gb').split(',');\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "const LANGUAGES = (process.env.LANGUAGES || 'tr,en').split(',');"
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "LANGUAGES",
+        "process.env",
+        "split(",
+        "sync.yml"
+      ],
+      "targeted_tokens": [
+        "sync.yml"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 1897,
+      "ref_index": 3,
+      "path": ".github/scripts/download-translations.js",
+      "from_line": 12,
+      "to_line": 12,
+      "category": "Code Defect",
+      "note": "`LANGUAGES` parsing should trim whitespace and drop empty entries (e.g. `\"tr, en,\"`). Otherwise you may request an empty/invalid language code.\n\n```suggestion\nconst LANGUAGES = (process.env.LANGUAGES || 'tr,en')\n  .split(',')\n  .map(s => s.trim())\n  .filter(Boolean);\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "const LANGUAGES = (process.env.LANGUAGES || 'tr,en').split(',');"
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "LANGUAGES",
+        "e.g",
+        "filter(",
+        "map(",
+        "process.env",
+        "s.trim",
+        "split(",
+        "trim()"
+      ],
+      "targeted_tokens": [
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 1897,
+      "ref_index": 4,
+      "path": ".github/scripts/download-translations.js",
+      "from_line": 37,
+      "to_line": 41,
+      "category": "Code Defect",
+      "note": "Missing null safety checks when accessing nested API response properties. If the API response structure is unexpected, accessing `exportResponse.data.response.status` or `exportResponse.data.result.url` could throw errors. Consider adding optional chaining or explicit null checks.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "throw new Error(`Failed to get export URL for ${language} language: ${JSON.stringify(exportResponse.data)}`);",
+        "if (exportResponse.data.response.status !== 'success') {"
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "API",
+        "exportResponse",
+        "exportResponse.data",
+        "exportResponse.data.response.status",
+        "exportResponse.data.result.url",
+        "response.status",
+        "result.url"
+      ],
+      "targeted_tokens": [
+        "API"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 1897,
+      "ref_index": 5,
+      "path": ".github/workflows/poeditor-sync.yml",
+      "from_line": 60,
+      "to_line": 61,
+      "category": "Code Defect",
+      "note": "Inconsistent default language codes: the workflow input defaults to 'tr,en' for manual runs, but the environment variable fallback uses 'tr,gb' for scheduled runs.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "EXPORT_FORMAT: ${{ github.event.inputs.format || 'key_value_json' }}",
+        "LANGUAGES: ${{ github.event.inputs.languages || 'tr,gb' }}"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 1897,
+      "ref_index": 6,
+      "path": ".github/workflows/poeditor-sync.yml",
+      "from_line": 76,
+      "to_line": 76,
+      "category": "Code Defect",
+      "note": "The workflow uses `jq` command to validate JSON format in the 'Verify translation files' step, but `jq` is not installed. The ubuntu-latest runner does not include `jq` by default. You need to add a step to install `jq` before using it, otherwise this step will fail.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "cat \"$file\" | jq . > /dev/null || { echo \"Error: $file is not valid JSON\"; exit 1; }"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "JSON"
+      ],
+      "targeted_tokens": [
+        "JSON"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 2,
+      "path": "client/src/Pages/Incidents/Components/IncidentTable/index.jsx",
+      "from_line": 61,
+      "to_line": 61,
+      "category": "Code Defect",
+      "note": "Potential stability issue: `Object.keys(phases)?.map(...)` assumes `phases` is a plain object. If `phases` can be null/array, mapping keys may be unexpected. Since you already guard with `phases &&`, consider ensuring it\u2019s an object (`typeof phases === 'object'`) or defaulting to `{}` to avoid runtime surprises.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "{Object.keys(phases)?.map((phaseKey) => ("
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "Object.keys",
+        "keys(",
+        "map("
+      ],
+      "targeted_tokens": [
+        "Object.keys",
+        "keys(",
+        "map("
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 3,
+      "path": "client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "from_line": 51,
+      "to_line": 51,
+      "category": "Code Defect",
+      "note": "The translation key `queuePage.jobTable.intervalHeader` is missing in `client/src/locales/en.json`. Please add it to the locale file to ensure the header displays correctly.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "content: t(\"queuePage.jobTable.intervalHeader\"),"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "en.json",
+        "intervalHeader",
+        "jobTable",
+        "queuePage",
+        "queuePage.jobTable",
+        "queuePage.jobTable.intervalHeader"
+      ],
+      "targeted_tokens": [
+        "en.json",
+        "intervalHeader",
+        "jobTable",
+        "queuePage"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 6,
+      "path": "client/src/Validation/validation.js",
+      "from_line": 145,
+      "to_line": 145,
+      "category": "Maintainability and Readability",
+      "note": "Code quality issue: Using `var` is prohibited. Please use `let` or `const` instead according to the coding standards.\n\n```suggestion\n    const urlRegex = new RegExp(\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "var urlRegex = new RegExp("
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "RegExp",
+        "RegExp(",
+        "urlRegex"
+      ],
+      "targeted_tokens": [
+        "RegExp",
+        "RegExp("
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 7,
+      "path": "server/src/controllers/statusPageController.js",
+      "from_line": 98,
+      "to_line": 98,
+      "category": "Code Defect",
+      "note": "Potential compatibility/runtime risk: this change assumes `this.db.statusPageModule` always exists and exposes `deleteStatusPage`. If `this.db` is sometimes a direct module (as before) or initialization differs across environments/tests, this will throw (cannot read property 'deleteStatusPage' of undefined). Consider adding a null-safe guard with a clear error, or keep backward compatibility by falling back to `this.db.deleteStatusPage` when `statusPageModule` is absent. Also consider validating `req.params.url` is present/expected format before passing to DB layer.\n\n```suggestion\n   const { url } = req.params;\n   if (!url) {\n     return res.badRequest({ msg: 'Missing status page url' });\n   }\n   const mod = this.db.statusPageModule ?? this.db;\n   if (typeof mod.deleteStatusPage !== 'function') {\n     throw new Error('deleteStatusPage is not available on db module');\n   }\n   await mod.deleteStatusPage(url);\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "await this.db.statusPageModule.deleteStatusPage(req.params.url);"
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "Error(",
+        "badRequest",
+        "badRequest(",
+        "deleteStatusPage",
+        "deleteStatusPage(",
+        "mod.deleteStatusPage",
+        "req.params",
+        "req.params.url",
+        "res.badRequest",
+        "statusPageModule",
+        "this.db",
+        "this.db.deleteStatusPage",
+        "this.db.statusPageModule"
+      ],
+      "targeted_tokens": [
+        "Error(",
+        "statusPageModule",
+        "this.db"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 8,
+      "path": "server/src/db/mongo/MongoDB.js",
+      "from_line": 63,
+      "to_line": 69,
+      "category": "Code Defect",
+      "note": "`runMigrations()` is executed *after* `logger.info('Connected...')`. If migrations fail, logs will still claim successful readiness, which can mislead operators and health checks. Consider running migrations before emitting the success log, or log a separate \"Migrations completed\" message after success (and/or \"Starting migrations\" before).\n\n```suggestion\n\t\t\tthis.logger.info({\n\t\t\t\tmessage: \"Connected to MongoDB, starting migrations\",\n\t\t\t\tservice: this.SERVICE_NAME,\n\t\t\t\tmethod: \"connect\",\n\t\t\t});\n\n\t\t\tawait runMigrations();\n\n\t\t\tthis.logger.info({\n\t\t\t\tmessage: \"MongoDB migrations completed\",\n\t\t\t\tservice: this.SERVICE_NAME,\n\t\t\t\tmethod: \"connect\",\n\t\t\t});\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "message: \"Connected to MongoDB\",",
+        "service: this.SERVICE_NAME,"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "Connected...",
+        "SERVICE_NAME",
+        "info(",
+        "logger.info",
+        "runMigrations",
+        "runMigrations()",
+        "this.SERVICE_NAME",
+        "this.logger"
+      ],
+      "targeted_tokens": [
+        "SERVICE_NAME",
+        "info(",
+        "logger.info",
+        "runMigrations",
+        "runMigrations()",
+        "this.SERVICE_NAME",
+        "this.logger"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 9,
+      "path": "server/src/db/mongo/MongoDB.js",
+      "from_line": 69,
+      "to_line": 69,
+      "category": "Performance",
+      "note": "Running migrations on every database connection may not be intended behavior. Consider moving this to application startup or making it conditional to prevent unnecessary executions.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "await runMigrations();"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 10,
+      "path": "server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js",
+      "from_line": 5,
+      "to_line": 9,
+      "category": "Performance",
+      "note": "For improved performance with larger datasets, consider collecting promises from monitor.save() calls then resolving them concurrently using Promise.all(). This avoids sequential awaits which can slow migrations significantly.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(`Migrated monitor ${monitor._id}: statusWindowThreshold set to ${monitor.statusWindowThreshold}`);",
+        "monitor.statusWindowThreshold = monitor.statusWindowThreshold * 100;"
+      ],
+      "same_read": false,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "Promise.all",
+        "all()",
+        "monitor.save",
+        "save()"
+      ],
+      "targeted_tokens": [
+        "monitor.save",
+        "save()"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 11,
+      "path": "server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js",
+      "from_line": 8,
+      "to_line": 8,
+      "category": "Maintainability and Readability",
+      "note": "**Issue: Using console.log in production code**\n\nReplace `console.log` with proper logging using the logger instance. Console logs are not ideal for production environments as they:\n- Cannot be controlled via log levels\n- Are harder to aggregate and monitor\n- Don't follow the application's logging standards\n\nConsider passing a logger instance to the migration function or importing the logger used elsewhere in the application.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(`Migrated monitor ${monitor._id}: statusWindowThreshold set to ${monitor.statusWindowThreshold}`);"
+      ],
+      "same_read": false,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 14,
+      "path": "server/src/service/infrastructure/SuperSimpleQueue/SuperSimpleQueue.js",
+      "from_line": 90,
+      "to_line": 92,
+      "category": "Code Defect",
+      "note": "`updateJob` is `async` but the scheduler call isn\u2019t awaited. If `scheduler.updateJob` is async (likely, if it persists job state), errors won\u2019t be caught/propagated and callers may proceed assuming the update is done. Suggest `await` and optionally a try/catch with logging to avoid silent schedule drift.\n\n```suggestion\n\tupdateJob = async (monitor) => {\n\t\tawait this.scheduler.updateJob(monitor._id.toString(), {\n\t\t\trepeat: monitor.interval,\n\t\t\tdata: monitor.toObject(),\n\t\t});\n\t};\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "this.scheduler.updateJob(monitor._id.toString(), { repeat: monitor.interval, data: monitor.toObject() });",
+        "updateJob = async (monitor) => {"
+      ],
+      "same_read": false,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "monitor._id",
+        "monitor.interval",
+        "monitor.toObject",
+        "scheduler.updateJob",
+        "this.scheduler",
+        "toObject",
+        "toObject()",
+        "toString",
+        "toString()",
+        "updateJob",
+        "updateJob("
+      ],
+      "targeted_tokens": [
+        "monitor._id",
+        "toString",
+        "toString()"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 15,
+      "path": "server/src/service/infrastructure/SuperSimpleQueue/SuperSimpleQueue.js",
+      "from_line": 91,
+      "to_line": 91,
+      "category": "Code Defect",
+      "note": "**Breaking change: API compatibility issue**\n\nThis change modifies the signature of `updateJob` to pass an object with `repeat` and `data` properties instead of just the interval. This suggests you've upgraded `super-simple-scheduler` from 1.3.0 to 1.4.0.\n\n**Concerns:**\n1. Ensure all callers of `updateJob` have been updated to work with the new API\n2. Verify that the library version 1.4.0 is backwards compatible or that you've tested all affected code paths\n3. Consider adding error handling in case the scheduler rejects the new format",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "this.scheduler.updateJob(monitor._id.toString(), { repeat: monitor.interval, data: monitor.toObject() });"
+      ],
+      "same_read": false,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "API",
+        "updateJob"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "no_same_file"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 16,
+      "path": "server/src/service/infrastructure/SuperSimpleQueue/SuperSimpleQueue.js",
+      "from_line": 91,
+      "to_line": 91,
+      "category": "Maintainability and Readability",
+      "note": "Passing the entire MongoDB document via `monitor.toObject()` creates tight coupling with schema structure and risks invalid historical job data if monitor fields change. Explicitly pass only required fields (url, type, interval) in the data object instead.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "this.scheduler.updateJob(monitor._id.toString(), { repeat: monitor.interval, data: monitor.toObject() });"
+      ],
+      "same_read": false,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "monitor.toObject",
+        "toObject",
+        "toObject()"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "no_same_file"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 19,
+      "path": "server/src/service/infrastructure/networkService.js",
+      "from_line": 156,
+      "to_line": 156,
+      "category": "Code Defect",
+      "note": "Matching failures overwrite non-200 HTTP status codes (e.g., 404) with 500, misclassifying client errors as server errors and triggering incorrect monitoring alerts.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if (expectedValue) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "HTTP",
+        "e.g"
+      ],
+      "targeted_tokens": [
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 23,
+      "path": "server/src/service/infrastructure/networkService.js",
+      "from_line": 305,
+      "to_line": 305,
+      "category": "Code Defect",
+      "note": "Duplicate assignment to `dockerResponse.status` overwrites the HTTP 404 response code with boolean false during ambiguous container matching, breaking the expected response structure for Docker monitoring.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if (matchTypes.length > 1) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "HTTP",
+        "dockerResponse",
+        "dockerResponse.status"
+      ],
+      "targeted_tokens": [
+        "dockerResponse",
+        "dockerResponse.status"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "repo": "bluewave-labs/Checkmate",
+      "pr": 2883,
+      "ref_index": 24,
+      "path": "server/src/service/infrastructure/statusService.js",
+      "from_line": 161,
+      "to_line": 161,
+      "category": "Code Defect",
+      "note": "The change to a strict inequality (`<`) in the recovery condition prevents monitors from recovering when failure rate exactly matches the threshold (e.g., 60% with 60% threshold), creating a \"sticky\" down state inconsistent with the incident triggering logic that uses `>=`.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "else if (failureRate < monitor.statusWindowThreshold && monitor.status === false) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "e.g"
+      ],
+      "targeted_tokens": [
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "repo": "browser-use/browser-use",
+      "pr": 1482,
+      "ref_index": 0,
+      "path": "browser_use/browser/browser.py",
+      "from_line": 290,
+      "to_line": 292,
+      "category": "Code Defect",
+      "note": "`self.config.chrome_remote_debugging_port` is typed as `int | None`. If it is `None`, `socket.connect_ex` will raise a `TypeError` because it expects an integer port. Suggest adding a check for `None` or ensuring it is a valid integer before using it here.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "chrome_args.remove(f'--remote-debugging-port={self.config.chrome_remote_debugging_port}')",
+        "if s.connect_ex(('localhost', self.config.chrome_remote_debugging_port)) == 0:"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "TypeError",
+        "chrome_remote_debugging_port",
+        "connect_ex",
+        "self.config",
+        "self.config.chrome_remote_debugging_port",
+        "socket.connect_ex"
+      ],
+      "targeted_tokens": [
+        "chrome_remote_debugging_port",
+        "connect_ex",
+        "self.config",
+        "self.config.chrome_remote_debugging_port"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "repo": "browser-use/browser-use",
+      "pr": 3172,
+      "ref_index": 1,
+      "path": "browser_use/llm/google/chat.py",
+      "from_line": 376,
+      "to_line": 376,
+      "category": "Code Defect",
+      "note": "**Critical Issue**: Removed retry logic without replacement\n\nThe manual retry loop was removed (lines with `for attempt in range(10):`), but the comment says \"Let Google client handle retries internally\". However:\n\n1. **No evidence the Google client has automatic retries** for all error types that were previously handled\n2. The old code had explicit retry logic for rate limits, server errors, and connection issues\n3. **Breaking change**: This could cause failures for users experiencing transient network issues or rate limits that would have previously been handled\n\n**Required verification**:\n- Does the Google Generative AI client (`google-genai`) actually retry on rate limits (429), server errors (500/502/503), and connection timeouts?\n- If not, this is a **regression** that will break existing functionality\n\n**Recommendation**: Either:\n1. Verify and document that the Google client handles these retries, OR\n2. Keep the retry logic but optimize the backoff strategy (which seems to be the actual performance issue)",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "elapsed = time.time() - start_time"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "range("
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "repo": "cline/cline",
+      "pr": 1808,
+      "ref_index": 0,
+      "path": "src/api/providers/openai.ts",
+      "from_line": 17,
+      "to_line": 17,
+      "category": "Code Defect",
+      "note": "The condition for Azure API shape detection was incorrectly modified to check the base URL for 'deepseek'; it should verify 'azure.com' in the base URL while excluding DeepSeek models via the model ID to prevent duplicated logic.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if (this.options.openAiBaseUrl?.toLowerCase().includes(\"deepseek\")) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "API",
+        "URL",
+        "azure.com"
+      ],
+      "targeted_tokens": [
+        "URL"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "repo": "cline/cline",
+      "pr": 1808,
+      "ref_index": 1,
+      "path": "src/api/providers/openai.ts",
+      "from_line": 39,
+      "to_line": 39,
+      "category": "Maintainability and Readability",
+      "note": "**Duplicate code**: The condition `modelId.includes(\"deepseek-reasoner\") || modelId.includes(\"deepseek-r1\")` is duplicated across multiple provider files (openai.ts, deepseek.ts, qwen.ts, together.ts, requesty.ts). Consider extracting this into a shared utility function to improve maintainability.\n\nExample:\n```typescript\n// In a shared utils file\nexport const isDeepSeekReasonerModel = (modelId: string): boolean => {\n  return modelId.includes(\"deepseek-reasoner\") || modelId.includes(\"deepseek-r1\");\n};\n```\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "const isDeepseekReasoner = modelId.includes(\"deepseek-reasoner\") || modelId.includes(\"deepseek-r1\")"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "deepseek.ts",
+        "includes(",
+        "isDeepSeekReasonerModel",
+        "modelId",
+        "modelId.includes",
+        "openai.ts",
+        "qwen.ts",
+        "requesty.ts",
+        "together.ts"
+      ],
+      "targeted_tokens": [
+        "deepseek.ts",
+        "includes(",
+        "modelId",
+        "modelId.includes",
+        "openai.ts",
+        "qwen.ts",
+        "requesty.ts",
+        "together.ts"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "repo": "cline/cline",
+      "pr": 2347,
+      "ref_index": 2,
+      "path": "src/integrations/editor/DiffViewProvider.ts",
+      "from_line": 239,
+      "to_line": 239,
+      "category": "Maintainability and Readability",
+      "note": "Remove the unnecessary double type cast (`as unknown as Uint8Array`) in the `fs.writeFile` call since `iconv.encode` returns a Buffer which is natively supported by the function.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "await fs.writeFile(absolutePath, encodedBuffer as unknown as Uint8Array)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "Uint8Array",
+        "fs.writeFile",
+        "iconv.encode",
+        "writeFile"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "repo": "cline/cline",
+      "pr": 2347,
+      "ref_index": 3,
+      "path": "src/integrations/misc/extract-text.ts",
+      "from_line": 7,
+      "to_line": 7,
+      "category": "Performance",
+      "note": "`getFileSizeInKB` is imported but no longer used in the code. It is recommended to use it to check the file size before `fs.readFile` to avoid reading large files into memory.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "import { getFileSizeInKB } from \"../../utils/fs\""
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "fs.readFile",
+        "getFileSizeInKB",
+        "readFile"
+      ],
+      "targeted_tokens": [
+        "fs.readFile",
+        "getFileSizeInKB",
+        "readFile"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "repo": "cline/cline",
+      "pr": 2347,
+      "ref_index": 6,
+      "path": "src/integrations/misc/extract-text.ts",
+      "from_line": 61,
+      "to_line": 62,
+      "category": "Maintainability and Readability",
+      "note": "This nested ternary expression is difficult to read and violates the coding standard. Refactor to use if-else statements for better readability.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "typeof detected === \"string\" ? detected : detected && (detected as any).encoding ? (detected as any).encoding : \"utf8\"",
+        "const encoding ="
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "repo": "cline/cline",
+      "pr": 2347,
+      "ref_index": 7,
+      "path": "src/integrations/misc/extract-text.ts",
+      "from_line": 61,
+      "to_line": 62,
+      "category": "Code Defect",
+      "note": "Using 'as any' weakens type safety. Prefer validating existence of '.encoding' before accessing it, e.g., 'if (detected && typeof detected === 'object' && 'encoding' in detected)'\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "typeof detected === \"string\" ? detected : detected && (detected as any).encoding ? (detected as any).encoding : \"utf8\"",
+        "const encoding ="
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "e.g"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 1,
+      "path": "src/core/controller/models/updateApiConfigurationProto.ts",
+      "from_line": 28,
+      "to_line": 31,
+      "category": "Maintainability and Readability",
+      "note": "The performance logging pattern is repeated 5 times with the same structure. Consider extracting this into a reusable utility function to reduce code duplication and improve maintainability. For example:\n\n```typescript\nfunction measurePerformance<T>(name: string, fn: () => Promise<T>): Promise<T> {\n  const start = performance.now()\n  return fn().finally(() => {\n    const duration = performance.now() - start\n    console.log(`[PERF] ${name} took: ${duration}ms`)\n  })\n}\n```\n\nOr for synchronous operations:\n```typescript\nfunction measurePerformanceSync<T>(name: string, fn: () => T): T {\n  const start = performance.now()\n  const result = fn()\n  const duration = performance.now() - start\n  console.log(`[PERF] ${name} took: ${duration}ms`)\n  return result\n}\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "const appApiConfiguration = convertProtoToApiConfiguration(request.apiConfiguration)",
+        "console.log(`[PERF] Proto conversion took: ${conversionEnd - conversionStart}ms`)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "PERF",
+        "console.log",
+        "finally(",
+        "fn()",
+        "log(",
+        "measurePerformance",
+        "measurePerformanceSync",
+        "now()",
+        "performance.now"
+      ],
+      "targeted_tokens": [
+        "PERF",
+        "console.log",
+        "log(",
+        "now()",
+        "performance.now"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 3,
+      "path": "src/core/storage/state.ts",
+      "from_line": 79,
+      "to_line": 80,
+      "category": "Performance",
+      "note": "Consider using a conditional check or a dedicated logging utility instead of direct console.log for performance monitoring. This avoids unnecessary console output in production environments where verbose logging might not be desired.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(\"[PERF] getAllExtensionState: Starting state retrieval\")",
+        "const startTime = performance.now()"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 4,
+      "path": "src/core/storage/state.ts",
+      "from_line": 230,
+      "to_line": 231,
+      "category": "Performance",
+      "note": "Consider using a conditional check or a dedicated logging utility instead of direct console.log for performance monitoring. This avoids unnecessary console output in production environments where verbose logging might not be desired.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(`[PERF] First batch (66 state reads) took: ${firstBatchEnd - firstBatchStart}ms`)",
+        "const firstBatchEnd = performance.now()"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 5,
+      "path": "src/core/storage/state.ts",
+      "from_line": 302,
+      "to_line": 303,
+      "category": "Performance",
+      "note": "Consider using a conditional check or a dedicated logging utility instead of direct console.log for performance monitoring. This avoids unnecessary console output in production environments where verbose logging might not be desired.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(`[PERF] Second batch (30 state reads) took: ${secondBatchEnd - secondBatchStart}ms`)",
+        "const secondBatchEnd = performance.now()"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 6,
+      "path": "src/core/storage/state.ts",
+      "from_line": 341,
+      "to_line": 342,
+      "category": "Performance",
+      "note": "Consider using a conditional check or a dedicated logging utility instead of direct console.log for performance monitoring. This avoids unnecessary console output in production environments where verbose logging might not be desired.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(`[PERF] State processing took: ${processingEnd - processingStart}ms`)",
+        "const processingEnd = performance.now()"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 7,
+      "path": "src/core/storage/state.ts",
+      "from_line": 460,
+      "to_line": 461,
+      "category": "Performance",
+      "note": "Consider using a conditional check or a dedicated logging utility instead of direct console.log for performance monitoring. This avoids unnecessary console output in production environments where verbose logging might not be desired.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(\"[PERF] updateApiConfiguration: Starting OPTIMIZED storage updates\")",
+        "const startTime = performance.now()"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 9,
+      "path": "src/core/storage/state.ts",
+      "from_line": 625,
+      "to_line": 626,
+      "category": "Performance",
+      "note": "Consider using a conditional check or a dedicated logging utility instead of direct console.log for performance monitoring. This avoids unnecessary console output in production environments where verbose logging might not be desired.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "console.log(`[PERF] OPTIMIZED updateApiConfiguration took: ${totalTime}ms (was ~535ms, now should be <50ms)`)",
+        "const totalTime = performance.now() - startTime"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "console.log"
+      ],
+      "targeted_tokens": [
+        "console.log"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "repo": "cline/cline",
+      "pr": 4676,
+      "ref_index": 10,
+      "path": "webview-ui/src/components/history/HistoryPreview.tsx",
+      "from_line": 67,
+      "to_line": 68,
+      "category": "Performance",
+      "note": "`backdropFilter` can be expensive (triggers extra compositing) and is not supported in some environments/themes. Consider providing a fallback (e.g., keep existing translucent bg/border only), and avoid duplicating the same inline style in multiple places by extracting a shared style object / className.\n\nIf you keep it inline, consider adding `WebkitBackdropFilter` for Safari-based webviews, or validate VS Code webview support for `backdrop-filter` to prevent inconsistent rendering.\n\n```suggestion\n \t\t\t\t\t\t\t\t\t\tborder: \"1px solid color-mix(in srgb, var(--vscode-panel-border) 50%, transparent)\",\n \t\t\t\t\t\t\t\t\t\t// Optional: ensure webview support / add fallback\n \t\t\t\t\t\t\t\t\t\tbackdropFilter: \"blur(8px)\",\n \t\t\t\t\t\t\t\t\t\tWebkitBackdropFilter: \"blur(8px)\",\n```",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "border: \"1px solid color-mix(in srgb, var(--vscode-panel-border) 50%, transparent)\",",
+        "backdropFilter: \"blur(8px)\","
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": false,
+      "code_tokens": [
+        "WebkitBackdropFilter",
+        "backdropFilter",
+        "blur(",
+        "className",
+        "e.g",
+        "mix(",
+        "var("
+      ],
+      "targeted_tokens": [
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "repo": "cline/cline",
+      "pr": 4786,
+      "ref_index": 1,
+      "path": "src/core/controller/index.ts",
+      "from_line": 461,
+      "to_line": 461,
+      "category": "Security Vulnerability",
+      "note": "Potential security issue: Nonce is not being cleared after validation. This could allow reuse of the same state parameter (replay attack). Consider restoring the call to `this.authService.resetAuthNonce()` upon successful validation.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "return state === this.authService.authNonce"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "authService",
+        "resetAuthNonce",
+        "resetAuthNonce()",
+        "this.authService",
+        "this.authService.resetAuthNonce"
+      ],
+      "targeted_tokens": [
+        "authService",
+        "resetAuthNonce",
+        "this.authService"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "repo": "cline/cline",
+      "pr": 4786,
+      "ref_index": 2,
+      "path": "src/core/controller/index.ts",
+      "from_line": 461,
+      "to_line": 461,
+      "category": "Security Vulnerability",
+      "note": "Security issue: Nonce should be single-use to prevent replay attacks. The current implementation uses a static readonly nonce that never changes, making it vulnerable to replay attacks. Consider generating a new nonce for each authentication request.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "return state === this.authService.authNonce"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "repo": "cline/cline",
+      "pr": 4786,
+      "ref_index": 3,
+      "path": "src/extension.ts",
+      "from_line": 312,
+      "to_line": 312,
+      "category": "Maintainability and Readability",
+      "note": "State validation logic is duplicated in the activation function; delegate the `authService.authNonce !== state` check to `controller.validateAuthState` to maintain a single source of truth.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if (authService.authNonce !== state) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "authNonce",
+        "authService",
+        "authService.authNonce",
+        "controller.validateAuthState",
+        "validateAuthState"
+      ],
+      "targeted_tokens": [
+        "authNonce",
+        "authService",
+        "authService.authNonce",
+        "validateAuthState"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "repo": "cline/cline",
+      "pr": 4786,
+      "ref_index": 5,
+      "path": "src/services/auth/AuthService.ts",
+      "from_line": 173,
+      "to_line": 173,
+      "category": "Code Defect",
+      "note": "`createAuthRequest(): Promise<String>` uses the protobuf/SDK `String` type (from `@modelcontextprotocol/sdk/types`?) rather than native `string`. This is easy to confuse and can lead to wrong usage. Consider renaming the import (`import { String as RpcString } ...`) and/or changing the method return type to a native `string` if RPC wrapping is not required at this layer.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "async createAuthRequest(): Promise<String> {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "RPC",
+        "RpcString",
+        "SDK",
+        "createAuthRequest",
+        "createAuthRequest()"
+      ],
+      "targeted_tokens": [
+        "RPC",
+        "createAuthRequest",
+        "createAuthRequest()"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "repo": "cline/cline",
+      "pr": 4786,
+      "ref_index": 6,
+      "path": "src/services/auth/AuthService.ts",
+      "from_line": 179,
+      "to_line": 181,
+      "category": "Code Defect",
+      "note": "Throwing a raw Error here may surface as an unhandled exception depending on caller; checklist asks for user-friendly error handling in async flows. Consider catching at the boundary and showing `vscode.window.showErrorMessage(...)` or returning a structured error result for the controller layer to display.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "throw new Error(\"Authentication URI is not configured\")",
+        "if (!this._config.URI) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "showErrorMessage",
+        "showErrorMessage(",
+        "vscode.window",
+        "vscode.window.showErrorMessage"
+      ],
+      "targeted_tokens": [
+        "showErrorMessage",
+        "showErrorMessage(",
+        "vscode.window",
+        "vscode.window.showErrorMessage"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "repo": "cline/cline",
+      "pr": 5524,
+      "ref_index": 0,
+      "path": "src/core/controller/models/updateApiConfigurationProto.ts",
+      "from_line": 32,
+      "to_line": 32,
+      "category": "Code Defect",
+      "note": "`controller.task` is guarded, but this assumes `controller.task.ulid` is always initialized at this point. If there\u2019s any lifecycle where `ulid` could be empty/undefined, downstream telemetry/session IDs may become unstable. Consider enforcing `ulid` as non-optional on the task type, or defensively fallback (e.g., `controller.task.ulid ?? \"\"`) and/or assert with a clear error if missing.",
+      "side": "right",
+      "classification": "budget_failed",
+      "snippets": [
+        "controller.task.api = buildApiHandler({ ...appApiConfiguration, ulid: controller.task.ulid }, currentMode)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": false,
+      "code_tokens": [
+        "controller.task",
+        "controller.task.ulid",
+        "e.g"
+      ],
+      "targeted_tokens": [
+        "controller.task",
+        "controller.task.ulid",
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "repo": "cline/cline",
+      "pr": 5524,
+      "ref_index": 1,
+      "path": "src/core/controller/state/updateSettings.ts",
+      "from_line": 30,
+      "to_line": 30,
+      "category": "Code Defect",
+      "note": "`buildApiHandler` options now rely on `ulid` (per `ApiHandlerOptions.ulid`). Please ensure `controller.task.ulid` is always defined at this point; otherwise providers like Vertex/Gemini/Cline/LiteLLM that forward `ulid` may get `undefined` and break request correlation. If `ulid` can be missing (e.g., legacy tasks), consider a fallback or guard before rebuilding the handler.\n\n```suggestion\n    if (controller.task?.ulid) {\n    \tconst currentMode = await controller.getCurrentMode()\n    \tcontroller.task.api = buildApiHandler({ ...apiConfiguration, ulid: controller.task.ulid }, currentMode)\n    }\n```",
+      "side": "right",
+      "classification": "budget_failed",
+      "snippets": [
+        "controller.task.api = buildApiHandler({ ...apiConfiguration, ulid: controller.task.ulid }, currentMode)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "ApiHandlerOptions.ulid",
+        "apiConfiguration",
+        "buildApiHandler",
+        "buildApiHandler(",
+        "controller.getCurrentMode",
+        "controller.task",
+        "controller.task.ulid",
+        "currentMode",
+        "e.g",
+        "getCurrentMode",
+        "getCurrentMode()"
+      ],
+      "targeted_tokens": [
+        "apiConfiguration",
+        "buildApiHandler",
+        "buildApiHandler(",
+        "controller.task",
+        "controller.task.ulid",
+        "currentMode",
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "repo": "cline/cline",
+      "pr": 5524,
+      "ref_index": 2,
+      "path": "src/shared/proto-conversions/state/settings-conversion.ts",
+      "from_line": 12,
+      "to_line": 12,
+      "category": "Code Defect",
+      "note": "Field name inconsistency with protobuf schema. The protobuf definition in state.proto defines this field as 'task_id' (line 27), but the code is mapping to 'ulid'. This will break protobuf serialization/deserialization because field names must match the protobuf schema. Should maintain 'task_id' to match the protobuf field name.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "ulid: config.ulid,"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "state.proto",
+        "task_id"
+      ],
+      "targeted_tokens": [
+        "state.proto",
+        "task_id"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "repo": "cline/cline",
+      "pr": 5524,
+      "ref_index": 4,
+      "path": "src/shared/proto-conversions/state/settings-conversion.ts",
+      "from_line": 139,
+      "to_line": 139,
+      "category": "Code Defect",
+      "note": "Potential backward-compat break: previously persisted proto/settings may only have `taskId` populated. After this change, `ulid` will deserialize as undefined, potentially losing the identifier. Suggest either (1) add a fallback when reading (e.g. `ulid: protoConfig.ulid ?? /* legacy */ (protoConfig as unknown as {taskId?: string}).taskId`), or preferably (2) add a migration in the settings/proto updater to copy `taskId -> ulid` when loading older versions so this converter can stay type-safe.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "ulid: protoConfig.ulid,"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "e.g",
+        "protoConfig",
+        "protoConfig.ulid",
+        "taskId"
+      ],
+      "targeted_tokens": [
+        "e.g",
+        "protoConfig",
+        "taskId"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "repo": "cline/cline",
+      "pr": 5955,
+      "ref_index": 0,
+      "path": "src/core/task/index.ts",
+      "from_line": 1511,
+      "to_line": 1515,
+      "category": "Performance",
+      "note": "Potential timer leak: If flushBuffer() is called multiple times rapidly, a new bufferStuckTimer could be created before the previous one is cleared, leading to multiple timers running simultaneously. Consider clearing any existing timer before creating a new one:\n```typescript\nif (bufferStuckTimer) {\n    clearTimeout(bufferStuckTimer)\n}\nbufferStuckTimer = setTimeout(...)\n```\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "telemetryService.captureTerminalHang(TerminalHangStage.BUFFER_STUCK)",
+        "bufferStuckTimer = setTimeout(() => {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "bufferStuckTimer",
+        "clearTimeout",
+        "clearTimeout(",
+        "flushBuffer",
+        "flushBuffer()",
+        "setTimeout",
+        "setTimeout("
+      ],
+      "targeted_tokens": [
+        "clearTimeout",
+        "clearTimeout(",
+        "setTimeout",
+        "setTimeout("
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "repo": "cline/cline",
+      "pr": 5955,
+      "ref_index": 1,
+      "path": "src/core/task/index.ts",
+      "from_line": 1608,
+      "to_line": 1612,
+      "category": "Performance",
+      "note": "Consider using a more robust timer management pattern. The current approach sets timers in multiple places without centralized cleanup. This could lead to memory leaks if timers aren't properly cleared in all execution paths.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "clearTimeout(completionTimer)",
+        "if (completionTimer) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "repo": "cline/cline",
+      "pr": 5955,
+      "ref_index": 3,
+      "path": "src/services/telemetry/index.ts",
+      "from_line": 13,
+      "to_line": 17,
+      "category": "Maintainability and Readability",
+      "note": "Re-exporting enums from \"./TelemetryService\" couples the public telemetry index to a runtime module. If TelemetryService has side effects (singleton init, provider wiring) or imports back from this index, this can create circular deps and unexpected load-order issues. Consider moving these enums to a dedicated types/enums file (or exporting them from TelemetryProviderFactory if appropriate) and re-export from there. Also ensure these are `export enum`/`export const enum`/`export type` as intended to avoid bundling extra runtime code.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "TerminalUserInterventionAction,",
+        "TerminalOutputFailureReason,"
+      ],
+      "same_read": true,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 0,
+      "path": "packages/react-devtools-shared/src/backend/fiber/renderer.js",
+      "from_line": 149,
+      "to_line": 149,
+      "category": "Maintainability and Readability",
+      "note": "The added import of `ActivityComponent` from `react-reconciler/src/ReactWorkTags` violates React's public API boundary by accessing internal implementation details, risking instability and future breakage.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "import {ActivityComponent} from 'react-reconciler/src/ReactWorkTags';"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "API",
+        "ActivityComponent",
+        "ReactWorkTags"
+      ],
+      "targeted_tokens": [
+        "API",
+        "ActivityComponent",
+        "ReactWorkTags"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 1,
+      "path": "packages/react-devtools-shared/src/backend/fiber/renderer.js",
+      "from_line": 1491,
+      "to_line": 1491,
+      "category": "Code Defect",
+      "note": "ActivityComponent must be visible in React DevTools as it represents user-rendered content, not an internal implementation detail; adding it to the hidden components list is incorrect.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "case ActivityComponent:"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 2,
+      "path": "packages/react-reconciler/src/ReactFiber.js",
+      "from_line": 593,
+      "to_line": 593,
+      "category": "Maintainability and Readability",
+      "note": "The Offscreen case in the `createFiberFromTypeAndProps` type switch appears redundant with the new `REACT_ACTIVITY_TYPE` addition and should be removed.",
+      "side": "right",
+      "classification": "budget_failed",
+      "snippets": [
+        "} else if (supportsSingletons) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "REACT_ACTIVITY_TYPE",
+        "createFiberFromTypeAndProps"
+      ],
+      "targeted_tokens": [
+        "REACT_ACTIVITY_TYPE"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 3,
+      "path": "packages/react-reconciler/src/ReactFiber.js",
+      "from_line": 879,
+      "to_line": 879,
+      "category": "Code Defect",
+      "note": "Setting `fiber.elementType` to `REACT_ACTIVITY_TYPE` in `createFiberFromActivity` overrides the element's actual type (e.g., when wrapped in `React.lazy`), breaking reconciliation. Remove this assignment to preserve the original element type, as fixed for portals in PR #32640.",
+      "side": "right",
+      "classification": "budget_failed",
+      "snippets": [
+        "return fiber;"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "REACT_ACTIVITY_TYPE",
+        "React.lazy",
+        "createFiberFromActivity",
+        "e.g",
+        "elementType",
+        "fiber.elementType"
+      ],
+      "targeted_tokens": [
+        "REACT_ACTIVITY_TYPE",
+        "e.g",
+        "elementType",
+        "fiber.elementType"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 4,
+      "path": "packages/react-reconciler/src/ReactFiber.js",
+      "from_line": 881,
+      "to_line": 881,
+      "category": "Code Defect",
+      "note": "The `createFiberFromActivity` function doesn't initialize the `stateNode` property like `createFiberFromOffscreen` does (see line 878). \n\nShould this function also include:\n```javascript\nconst primaryChildInstance: OffscreenInstance = {\n  _visibility: OffscreenVisible,\n  _pendingVisibility: OffscreenVisible,\n  _pendingMarkers: null,\n  _retryCache: null,\n  _transitions: null,\n  _current: null,\n  detach: () => detachOffscreenInstance(primaryChildInstance),\n  attach: () => attachOffscreenInstance(primaryChildInstance),\n};\nfiber.stateNode = primaryChildInstance;\n```\n\nOr does Activity intentionally not need state management? If intentional, a comment explaining why would be helpful.",
+      "side": "right",
+      "classification": "budget_failed",
+      "snippets": [
+        "export function createFiberFromActivity("
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "attachOffscreenInstance",
+        "attachOffscreenInstance(",
+        "createFiberFromActivity",
+        "createFiberFromOffscreen",
+        "detachOffscreenInstance",
+        "detachOffscreenInstance(",
+        "fiber.stateNode",
+        "primaryChildInstance",
+        "stateNode"
+      ],
+      "targeted_tokens": [
+        "createFiberFromOffscreen",
+        "fiber.stateNode",
+        "stateNode"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 5,
+      "path": "packages/react-reconciler/src/ReactFiber.js",
+      "from_line": 881,
+      "to_line": 886,
+      "category": "Code Defect",
+      "note": "`createFiberFromActivity` currently types `pendingProps` as `OffscreenProps`. If Activity has different props (or a dedicated `ActivityProps` type), this will silently allow incorrect shapes and reduce type safety. Consider introducing/using a specific props type for Activity (and importing it) or, if it truly reuses Offscreen props, add a brief rationale and ensure the name reflects that reuse.\n",
+      "side": "right",
+      "classification": "budget_failed",
+      "snippets": [
+        "export function createFiberFromActivity(",
+        "pendingProps: OffscreenProps,"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "ActivityProps",
+        "OffscreenProps",
+        "createFiberFromActivity",
+        "pendingProps"
+      ],
+      "targeted_tokens": [
+        "OffscreenProps",
+        "pendingProps"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 6,
+      "path": "packages/react-reconciler/src/ReactFiberBeginWork.js",
+      "from_line": 871,
+      "to_line": 871,
+      "category": "Code Defect",
+      "note": "The `updateActivityComponent` function creates an Offscreen child fiber internally. A few questions:\n\n1. Should there be a feature flag check for Activity support, similar to how other experimental features are gated?\n2. The function always creates an Offscreen fiber as a child - is this the intended behavior? This seems to indicate Activity is a wrapper around Offscreen rather than a replacement.\n3. Consider adding a JSDoc comment explaining the relationship between Activity and Offscreen components, especially since this is a new abstraction separating hydration semantics.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "function updateActivityComponent("
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "updateActivityComponent"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 7,
+      "path": "packages/react-reconciler/src/ReactFiberBeginWork.js",
+      "from_line": 871,
+      "to_line": 883,
+      "category": "Maintainability and Readability",
+      "note": "This function largely duplicates the Offscreen/LegacyHidden mounting+updating pattern (creating/updating an Offscreen fiber, wiring `ref`, `child`, and `return`). Consider extracting a shared helper (or reusing `updateOffscreenComponent`/`updateLegacyHiddenComponent` if semantics match) to reduce divergence risk when Offscreen behavior changes (e.g. flags, lanes, ref handling). If semantics intentionally differ, add a short comment explaining why Activity needs its own fork.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "const nextProps = workInProgress.pendingProps;",
+        "const offscreenChildProps: OffscreenProps = {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "e.g",
+        "updateLegacyHiddenComponent",
+        "updateOffscreenComponent"
+      ],
+      "targeted_tokens": [
+        "e.g",
+        "updateOffscreenComponent"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 8,
+      "path": "packages/shared/ReactSymbols.js",
+      "from_line": 36,
+      "to_line": 36,
+      "category": "Maintainability and Readability",
+      "note": "REACT_OFFSCREEN_TYPE symbol is unnecessary and should be removed; Offscreen is handled internally by tag without requiring reconciliation via elementType.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "export const REACT_OFFSCREEN_TYPE: symbol = Symbol.for('react.offscreen');"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "REACT_OFFSCREEN_TYPE",
+        "elementType"
+      ],
+      "targeted_tokens": [
+        "REACT_OFFSCREEN_TYPE",
+        "elementType"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 9,
+      "path": "packages/shared/ReactSymbols.js",
+      "from_line": 37,
+      "to_line": 37,
+      "category": "Code Defect",
+      "note": "Adding a new well-known symbol is fine, but please double-check API surface consistency: this symbol string ('react.activity') must remain stable and unique (it becomes part of the public/DevTools contract). Also, since ReactClient switched unstable_Activity from REACT_OFFSCREEN_TYPE to REACT_ACTIVITY_TYPE, verify any other codepaths still expecting Offscreen for Activity semantics won\u2019t break (e.g., reconciler/server/DevTools symbol/type checks). Consider adding/adjusting tests that validate unstable_Activity maps to the intended tag/type and is accepted by isValidElementType.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "export const REACT_ACTIVITY_TYPE: symbol = Symbol.for('react.activity');"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "API",
+        "REACT_ACTIVITY_TYPE",
+        "REACT_OFFSCREEN_TYPE",
+        "e.g",
+        "isValidElementType",
+        "react.activity"
+      ],
+      "targeted_tokens": [
+        "API",
+        "REACT_ACTIVITY_TYPE",
+        "REACT_OFFSCREEN_TYPE",
+        "e.g",
+        "isValidElementType",
+        "react.activity"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "repo": "facebook/react",
+      "pr": 32499,
+      "ref_index": 10,
+      "path": "packages/shared/isValidElementType.js",
+      "from_line": 54,
+      "to_line": 54,
+      "category": "Code Defect",
+      "note": "The REACT_ACTIVITY_TYPE check should be wrapped with the enableActivity feature flag for consistency with other experimental element types. Similar to how REACT_LEGACY_HIDDEN_TYPE uses enableLegacyHidden, REACT_SCOPE_TYPE uses enableScopeAPI, etc., this check should be: (enableActivity && type === REACT_ACTIVITY_TYPE). You'll also need to import enableActivity from './ReactFeatureFlags'.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "type === REACT_ACTIVITY_TYPE ||"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "REACT_ACTIVITY_TYPE",
+        "REACT_LEGACY_HIDDEN_TYPE",
+        "REACT_SCOPE_TYPE",
+        "enableActivity",
+        "enableLegacyHidden"
+      ],
+      "targeted_tokens": [
+        "REACT_ACTIVITY_TYPE",
+        "REACT_LEGACY_HIDDEN_TYPE",
+        "REACT_SCOPE_TYPE",
+        "enableActivity",
+        "enableLegacyHidden"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "repo": "facebook/react",
+      "pr": 33059,
+      "ref_index": 0,
+      "path": "packages/react-reconciler/src/ReactFiberHooks.js",
+      "from_line": 3264,
+      "to_line": 3264,
+      "category": "Code Defect",
+      "note": "The added condition requiring `existingStateHook.next !== null` may cause the memoized state to be ignored for form components with a single state hook.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if (existingStateHook !== null && existingStateHook.next !== null) {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "existingStateHook",
+        "existingStateHook.next"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "same_file_only"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "repo": "gofr-dev/gofr",
+      "pr": 1355,
+      "ref_index": 0,
+      "path": "pkg/gofr/datasource/mongo/mongo.go",
+      "from_line": 98,
+      "to_line": 98,
+      "category": "Code Defect",
+      "note": "When config.URI is provided (not empty), c.config.Host will be empty since it wasn't set. The debug log message will print an empty string instead of the actual host. Use the `host` variable returned from generateMongoURI() instead.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "c.logger.Debugf(\"connecting to MongoDB at %v to database %v\", c.config.Host, c.config.Database)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "URI",
+        "c.config",
+        "config.URI",
+        "generateMongoURI()"
+      ],
+      "targeted_tokens": [
+        "URI",
+        "c.config",
+        "config.URI"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "repo": "gofr-dev/gofr",
+      "pr": 1395,
+      "ref_index": 0,
+      "path": "go.mod",
+      "from_line": 3,
+      "to_line": 5,
+      "category": "Code Defect",
+      "note": "Using toolchain go1.23.4 with go 1.22.7 is technically supported, but this is an unusual configuration. Using a toolchain from a newer minor version (1.23.x) with an older Go version (1.22.x) may lead to unexpected behavior or compatibility issues. Consider either:\n1. Using toolchain go1.22.x (matching the Go version)\n2. Or upgrading the Go version to 1.23.x to match the toolchain\n\nThis mismatch can cause issues with:\n- Standard library behavior differences\n- Compiler optimizations that may not be tested with the older Go version\n- Potential breaking changes in toolchain behavior\n\n```suggestion\ngo 1.23.4\n\ntoolchain go1.23.4\n```",
+      "side": "right",
+      "classification": "excluded",
+      "snippets": [
+        "toolchain go1.23.4"
+      ],
+      "same_read": false,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "go1.23.4"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "no_same_file"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "repo": "gofr-dev/gofr",
+      "pr": 1395,
+      "ref_index": 1,
+      "path": "pkg/gofr/datasource/file/ftp/go.mod",
+      "from_line": 3,
+      "to_line": 5,
+      "category": "Maintainability and Readability",
+      "note": "Adding `toolchain go1.23.4` makes builds use Go 1.23 when available, which can be surprising if the repo (or other submodules) targets Go 1.22.x. Please confirm this is intended and consistent across all datasource submodules; otherwise consider omitting `toolchain` or aligning it with the repo\u2019s chosen toolchain version.\n\nAlso note: `go 1.22.7` is fine, but the `go` directive usually tracks the minimum language version, not patch level; many projects use `go 1.22` to avoid unnecessary churn across patch updates. Align with the root `go.mod` convention if one exists.",
+      "side": "right",
+      "classification": "excluded",
+      "snippets": [
+        "toolchain go1.23.4"
+      ],
+      "same_read": false,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "go.mod",
+        "go1.23.4"
+      ],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "no_same_file"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "repo": "gofr-dev/gofr",
+      "pr": 1395,
+      "ref_index": 2,
+      "path": "pkg/gofr/datasource/file/s3/go.mod",
+      "from_line": 3,
+      "to_line": 3,
+      "category": "Maintainability and Readability",
+      "note": "Bumping the `go` directive from 1.22.4 to 1.22.7 can change module semantics/tool behavior (e.g., minimal version selection details, stdlib changes) and may require CI/build image updates. Please ensure the root module and all submodules are aligned on the intended Go minor/patch level, and that this version is available in all supported environments.",
+      "side": "right",
+      "classification": "excluded",
+      "snippets": [],
+      "same_read": false,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [
+        "e.g"
+      ],
+      "targeted_tokens": [
+        "e.g"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "repo": "gofr-dev/gofr",
+      "pr": 1395,
+      "ref_index": 3,
+      "path": "pkg/gofr/datasource/file/s3/go.mod",
+      "from_line": 5,
+      "to_line": 5,
+      "category": "Maintainability and Readability",
+      "note": "Adding a `toolchain` directive forces/requests a specific Go toolchain (here 1.23.4). This can break consumers or CI that build with older Go versions or without toolchain auto-download enabled, especially for a nested submodule. Confirm this repository intends to require Go 1.23.4 to build/test, and consider aligning toolchain directives across modules (root + all submodules) or omitting it if you only want to declare minimum language version via `go`.",
+      "side": "right",
+      "classification": "excluded",
+      "snippets": [
+        "toolchain go1.23.4"
+      ],
+      "same_read": false,
+      "same_search": false,
+      "test_read": true,
+      "code_tokens": [],
+      "targeted_tokens": [],
+      "targeted_retrieval": false,
+      "context_class": "no_same_file"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "repo": "gofr-dev/gofr",
+      "pr": 1395,
+      "ref_index": 5,
+      "path": "pkg/gofr/testutil/port.go",
+      "from_line": 51,
+      "to_line": 58,
+      "category": "Maintainability and Readability",
+      "note": "Hosts are returned in mixed formats: HTTP/Metrics include scheme (`http://...`) while gRPC returns `host:port` without scheme. This inconsistency can cause subtle misuse by callers. Consider either returning just host:port for all, or separate fields like `HTTPAddr` vs `HTTPURL` to make intent explicit.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "MetricsHost: fmt.Sprintf(\"http://localhost:%d\", metricsPort),",
+        "HTTPHost:    fmt.Sprintf(\"http://localhost:%d\", httpPort),"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "HTTP",
+        "HTTPURL"
+      ],
+      "targeted_tokens": [
+        "HTTP"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "repo": "gofr-dev/gofr",
+      "pr": 1617,
+      "ref_index": 0,
+      "path": "pkg/gofr/datasource/pubsub/nats/client.go",
+      "from_line": 75,
+      "to_line": 75,
+      "category": "Maintainability and Readability",
+      "note": "Code duplication between Connect and retryConnect methods; retryConnect duplicates server logging and connection manager initialization logic from Connect.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "connManager := NewConnectionManager(c.Config, c.logger, c.natsConnector, c.jetStreamCreator)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "retryConnect"
+      ],
+      "targeted_tokens": [
+        "retryConnect"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "repo": "gofr-dev/gofr",
+      "pr": 1617,
+      "ref_index": 2,
+      "path": "pkg/gofr/datasource/pubsub/nats/client.go",
+      "from_line": 83,
+      "to_line": 94,
+      "category": "Code Defect",
+      "note": "Critical concurrency issue: The retryConnect() method runs in a goroutine and modifies shared fields (c.connManager, c.streamManager, c.subManager) without any synchronization mechanism. Meanwhile, other methods (Publish, Subscribe, CreateTopic, etc.) are reading these same fields concurrently. This creates race conditions that could lead to data races, nil pointer dereferences, or inconsistent state. Consider using the existing sync.Mutex to protect access to these shared fields, or use atomic operations to safely update and read the connection manager.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "c.logger.Debugf(\"Failed to create jStream context: %v\", err)",
+        "c.streamManager = newStreamManager(js, c.logger)"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "c.connManager",
+        "c.streamManager",
+        "c.subManager",
+        "connManager",
+        "retryConnect",
+        "retryConnect()",
+        "streamManager",
+        "subManager",
+        "sync.Mutex"
+      ],
+      "targeted_tokens": [
+        "c.connManager",
+        "connManager",
+        "retryConnect",
+        "retryConnect()",
+        "streamManager",
+        "subManager",
+        "sync.Mutex"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "repo": "gofr-dev/gofr",
+      "pr": 1617,
+      "ref_index": 3,
+      "path": "pkg/gofr/datasource/pubsub/nats/client.go",
+      "from_line": 150,
+      "to_line": 154,
+      "category": "Code Defect",
+      "note": "Serious logical issue: The Subscribe method calls checkClient() but ignores its actual error and always returns errClientNotConnected. This prevents proper error handling and debugging. Also, it sleeps and returns error without actually retrying the subscription.\n",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if err := checkClient(c); err != nil {",
+        "return nil, errClientNotConnected"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "checkClient",
+        "checkClient()",
+        "errClientNotConnected"
+      ],
+      "targeted_tokens": [
+        "checkClient",
+        "errClientNotConnected"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    },
+    {
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "repo": "gofr-dev/gofr",
+      "pr": 1617,
+      "ref_index": 4,
+      "path": "pkg/gofr/datasource/pubsub/nats/client.go",
+      "from_line": 358,
+      "to_line": 358,
+      "category": "Code Defect",
+      "note": "**Race Condition: Unsynchronized read from c.connManager**\n\nThe `checkClient()` function reads from `c.connManager` without synchronization, while `retryConnect()` writes to it in a separate goroutine.\n\nThis needs to be protected with the same mutex that guards writes in `retryConnect()`.\n\nSee comment on line 68 for the complete fix.",
+      "side": "right",
+      "classification": "code_seen_with_extra_retrieval",
+      "snippets": [
+        "if c.connManager == nil {"
+      ],
+      "same_read": true,
+      "same_search": true,
+      "test_read": true,
+      "code_tokens": [
+        "c.connManager",
+        "checkClient",
+        "checkClient()",
+        "connManager",
+        "retryConnect",
+        "retryConnect()"
+      ],
+      "targeted_tokens": [
+        "c.connManager",
+        "checkClient",
+        "connManager",
+        "retryConnect",
+        "retryConnect()"
+      ],
+      "targeted_retrieval": true,
+      "context_class": "targeted_retrieval"
+    }
+  ]
+}

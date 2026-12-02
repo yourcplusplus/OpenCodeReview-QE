@@ -1,0 +1,31 @@
+{
+  "schema": "ocr.w6-phase1-p1b-endpoint-gate/v1",
+  "generated_at": "2026-12-02",
+  "gate": "endpoint_safety",
+  "result": "PASS",
+  "method": {
+    "cli_command": "ocr llm test",
+    "isolated_home": true,
+    "provider": "custom fake-gate",
+    "fake_endpoint": "loopback httptest",
+    "real_deepseek_allowed": false
+  },
+  "observations": {
+    "cli_exit": 0,
+    "fake_endpoint_hits": 2,
+    "deepseek_in_output": false,
+    "fail_closed_on_zero_hits": true
+  },
+  "proved": [
+    "real CLI itself used the loopback fake OpenAI endpoint",
+    "temporary HOME isolated the user's real config and credentials",
+    "tool-call round trip completed against the fake endpoint",
+    "zero hits fails the gate"
+  ],
+  "not_proved": [
+    "ocr review / --resume requests are all captured by the fake endpoint",
+    "independent fake MCP side-effect counter",
+    "failed item resume re-executes tool calls"
+  ],
+  "next": "Stage 2A: fake OpenAI review responses + independent fake MCP + clean partial failed-item resume"
+}
