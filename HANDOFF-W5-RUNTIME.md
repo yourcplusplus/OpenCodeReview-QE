@@ -152,13 +152,14 @@
 ### 0.14 2026-12-02 更新：Harness 产品化入口 / Phase 1 收口
 
 - 新增 `scripts/w6-harness.sh`：一条命令构建 CLI、跑单测、Endpoint Safety Gate、Stage 2A 回归，并输出统一摘要；`make harness` / `make harness-stability` 为可选入口（本机无 make，未验证）。
-- 新增 `.github/workflows/harness.yml`：PR/push 运行 `scripts/w6-harness.sh`；未在 GitHub runner 实际执行。
+- 新增 `.github/workflows/harness.yml`：PR/push 运行 `scripts/w6-harness.sh`，并 `if: always()` 上传 `eval-results/harness/` 与 Stage 2A JSON；未在 GitHub runner 实际执行。
 - Stage 2A 请求硬上限从 300 收紧到 **10**（正常 4），Fake OpenAI/CLI 均加超时。
 - Endpoint Gate：2 hits、零真实 API、零命中 fail-closed。
 - Stage 2A 硬化后：Fake OpenAI requests **4**（`main_first=2, main_after_tool=2, non_mcp=0`，硬上限 10）；Fake MCP 1→2；E=1→2；checkpoint failed→done；real API 0。
 - 早期 154 hits 是空响应 `len(calls)==0` 重试循环，不是 grace/retry；已修正并固化为回归断言。
 - `-count=3` stability 通过（Endpoint Gate + Stage 2A）。
 - 决策：Stage 2A 收口、Phase 1 实验主线结束、Capability Model 不实现、Phase 2 不启动；下一阶段只做 Harness 产品化（CI/稳定性/报告）。
+- Harness 产品化：统一摘要、请求硬上限 10、CLI 超时、报告归档 `eval-results/harness/` 已完成；干净 clone + 隔离 HOME 复现 PASS；Gate A 仍需实际 GitHub PR/push 验证。
 - 证据：`docs/w6-harness.md`、`docs/w6-phase1-p1b-stage2a.md`、`eval-results/w6-phase1-p1b-stage2a.json`。
 
 ## 1. 已确认的结论
