@@ -42,3 +42,14 @@ jobs:
 
       - name: Run agent harness
         run: bash scripts/w6-harness.sh
+
+      - name: Upload harness report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ocr-harness-report
+          path: |
+            eval-results/harness/
+            eval-results/w6-phase1-p1b-stage2a.json
+          if-no-files-found: warn
+          retention-days: 14
