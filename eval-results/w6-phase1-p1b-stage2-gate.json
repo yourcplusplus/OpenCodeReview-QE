@@ -1,0 +1,36 @@
+{
+  "schema": "ocr.w6-phase1-p1b-stage2-gate/v1",
+  "generated_at": "2026-12-02",
+  "resume_scope": "cli",
+  "stage2_status": "blocked_by_upstream_resume_contract",
+  "interrupted_session": {
+    "input": "real completed session truncated before session_end (no manifest)",
+    "cli_exit": 1,
+    "error": "resume session was interrupted before it closed, so it never recorded a run manifest and its input identity cannot be verified; start a new review instead of resuming",
+    "entered_apply_resume": false,
+    "group_reexecuted": false
+  },
+  "clean_partial_session": {
+    "source_session_id": "34268b89-2743-4ac6-9777-16abb739558d",
+    "instance_id": "cline__cline-pr5524@ca7f02b",
+    "new_session_id": "5b003645-5604-4000-a765-da9dcdb591c6",
+    "new_session_resumed_from": "34268b89-2743-4ac6-9777-16abb739558d",
+    "admission_passed": true,
+    "note": "fake LLM endpoint unreachable; process waited at LLM request and was terminated by timeout",
+    "re_execution_observed": false
+  },
+  "conclusion": [
+    "Interrupted sessions without session_end/manifest are rejected at resume admission.",
+    "A2 R0_C0/R1_C0 kill sessions cannot be used for CLI Stage 2.",
+    "Only cleanly closed sessions with a run manifest enter applyResume.",
+    "Crash recovery is not a current product capability; it would require an upstream/product design change.",
+    "Phase 2 remains not approved; this is a resume-contract boundary, not a demonstrated repair target."
+  ],
+  "not_tested": [
+    "R0_C0 crash session resume",
+    "R1_C0 crash session resume",
+    "fake OpenAI controlled re-execution",
+    "independent fake MCP non-idempotent tool",
+    "duplicate side-effect count"
+  ]
+}

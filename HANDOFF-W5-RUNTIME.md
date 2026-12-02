@@ -102,6 +102,17 @@
 - 证据：`docs/w6-phase1-p1b-spike.md`、`eval-results/w6-phase1-p1b-spike.json`。
 - 下一步：fake OpenAI + 独立 fake MCP + 用 A2 的 R=0/C=absent、R=1/C=absent Session 做 Resume 重跑对照。Phase 2 未批准。
 
+### 0.10 2026-12-02 更新：W6 P1-B Stage 2 Gate（中断 Session 不可 Resume）
+
+- Stage 2 原计划用 A2 的 kill 后 Session 做 Resume；真实 CLI admission 直接拒绝：
+  `resume session ... was interrupted before it closed, so it never recorded a run manifest and its input identity cannot be verified`
+- 对照：cleanly closed partial Session（有 session_end/manifest）可以通过 admission，新 Session `resumedFrom` 旧 ID；随后因 fake endpoint 不可达在 LLM 请求处等待。
+- 结论：`--resume` 只支持干净关闭且 manifest 可验证的 Session；**crash recovery 不是当前产品能力**，A2 的 R0_C0/R1_C0 不能进入 applyResume。
+- 这是 upstream resume contract，不是测试 Harness 缺口；不修改生产语义，不伪造 manifest。
+- 若继续 Stage 2，必须改成 **clean partial/failed resume**（失败项重跑），而不是 crash session resume；若目标是 crash recovery，应先做产品设计变更评估。
+- 证据：`docs/w6-phase1-p1b-stage2-gate.md`、`eval-results/w6-phase1-p1b-stage2-gate.json`。
+- Phase 2 仍未批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
