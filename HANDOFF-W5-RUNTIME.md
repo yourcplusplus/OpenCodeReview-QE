@@ -6,7 +6,8 @@
 ## 0. 一句话状态
 
 - **Memory 的 20 PR 正收益已被真负样本离线 replay 推翻**，简历不能再把“误报 39→19 / F1 +6.2pp”当真实增益。
-- 下一步不是写 `internal/toolruntime`，而是：**修成功工具耗时遥测 → 用 20 PR 历史轨迹离线回放 serial/2/4 → Go/No-Go → 只有 Go 才写最小并行 batch 路径。**
+- **Runtime 主线已冻结**：Step 1/2 完成，工具级并行在工程上 GO（P50 +36.6%），但只读工具只占 review 总耗时 0.27%，端到端理论收益 +0.08%；不实施 Step 4，不写 `internal/toolruntime`。
+- 本轮最后一个零 API 探针是 Risk Router 分层扫描，结论 **INCONCLUSIVE**：高风险分层有弱信号，但不稳健、主要受 PR 规模驱动，低风险层仍有 4 条 Code Defect；不立项 Router。
 
 ### 0.1 2026-12-02 更新：Step 1/2 已完成
 
@@ -19,7 +20,26 @@
 - **关键结论：`R = 只读工具关键路径 / review 总耗时 = 0.27%`（逐 PR 中位数 0.17%，最大 1.90%）。即使工具部分加速 41%，理论端到端上限只有 +0.08%。**
 - 预登记工程门槛为 **GO**（选择并发 2），但**价值判断不建议把 Runtime 作为端到端提速或简历主成果**；建议停在 Step 2，保留遥测 + replay 工具。若继续，只能定位为“工具级并发调度”，简历写“工具执行延迟 −32%”，不能写“PR review 提速”。
 - 证据：`docs/w5-runtime-replay.md`、`eval-results/w5-runtime-replay.json`、`eval-results/w5-runtime-replay-pilot.json`。
-- Step 4 尚未批准，未写 `internal/toolruntime`。
+- **Runtime 冻结**：不实施 Step 4，不写 `internal/toolruntime`；保留 `AddToolResultWithDuration`、`ocr eval tool-replay`、探针和报告。
+
+### 0.2 2026-12-02 更新：Risk Router 零 API 扫描
+
+- 数据：20 PR、110 条 AACR v2 专家正样本；风险规则只用 diff 路径/文件类型/变更规模，标注在分层后 join。
+- 主规则（敏感源码路径 OR ≥500 行 OR ≥15 文件）：高风险 7/20 PR（35%）覆盖 64/110 条（58.2%）；高 vs 其余均值 9.14 vs 3.54，精确置换 p=0.016。
+- 但信号不稳健：
+  - 去掉 Checkmate pr2883 后，高风险覆盖降到 39/85（45.9%），p=0.069；
+  - 按行数归一化后，高风险 observed/expected 只有 1.13；每文件评论密度 0.853 vs 0.837，几乎无差异；
+  - 低风险层只有 3/20 PR，却有 5 条专家评论（4 条 Code Defect，含 React hooks 和 checkpoint 错误处理 bug），不能简单降级跳过；
+  - 阈值扫描没有拐点：要覆盖 80% 评论需要 80% PR 进入高风险；high+medium 覆盖 95.5% 评论需要 85% PR。
+- 结论：**INCONCLUSIVE**，不立项 Risk Router，也不写分层 Router 代码。证据：`docs/w5-risk-router-scan.md`、`eval-results/w5-risk-router-scan.json`。
+- Review Convergence / Outcome Ledger 仍不立项：缺多轮 ground truth 与真实开发者反馈；不要再为“项目完整”新增 Judge/Memory/Policy 组件。
+
+### 0.3 Review Convergence 数据核验（2026-12-02）
+
+- 20 PR 中 **11 个单 commit**，9 个多 commit。
+- 9 个多 commit PR 的相邻 commit diff 大量失败：例如 browser-use pr857 37/37 失败、gofr pr1395 16/16、gofr pr1617 11/11、browser-use pr3172 5/5；只有 Checkmate pr2883（7/21）和 cline pr4676（2/3）部分可取。
+- AACR ground truth 只对应最终 PR，没有逐轮 commit 的 Finding 标签；因此无法可信测量重复 Finding 率、Rounds to Pass、增量审核新 bug recall。
+- 结论：Review Convergence 是新的多轮 Review 产品功能，不是当前离线评测能验证的小模块；继续不立项。
 
 ## 1. 已确认的结论
 
