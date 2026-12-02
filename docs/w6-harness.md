@@ -36,6 +36,34 @@ OCR_W6_BIN=<ocr> OCR_W6_STAGE2A_GATE1=1 go test ./internal/agentreplay -run Test
 
 本地已跑 `-count=3`：Endpoint Gate 与 Stage 2A 均通过。
 
+## 2.1 报告归档
+
+每次运行写入：
+
+```text
+eval-results/harness/
+  summary.txt
+  summary.json
+  cli-build.log
+  replay.log
+  endpoint-safety.log
+  stage2a.log
+```
+
+`summary.json` 包含阶段状态、Fake OpenAI 请求数/分类、Fake MCP 调用数、checkpoint、real API 0；不写 token/认证信息。CI 用 `if: always()` 上传该目录和 Stage 2A JSON，失败时也保留证据。
+
+### Gate B：干净环境复现
+
+已用 `git clone` 到临时目录、隔离 HOME、不依赖本机 `~/.opencodereview` / Session / 预构建 CLI 运行：
+
+```bash
+git clone --branch feat/w1-eval-skeleton <repo> /tmp/clean/repo
+cd /tmp/clean/repo
+HOME=$(mktemp -d) ./scripts/w6-harness.sh
+```
+
+结果 PASS，输出与主工作区一致：Fake OpenAI 4、Fake MCP 2、real API 0。
+
 ## 3. 产物
 
 | 产物 | 路径 |
@@ -62,7 +90,7 @@ OCR_W6_BIN=<ocr> OCR_W6_STAGE2A_GATE1=1 go test ./internal/agentreplay -run Test
 
 - Fake MCP 是 Controller 进程内的 remote HTTP server，独立于 OCR 子进程，但不是独立 OS 进程 + 持久化调用日志；
 - Stage 2A 是 fixture repo + 固定响应，不代表真实模型/真实业务 MCP；
-- 新增 `.github/workflows/harness.yml`，PR/push 时运行 `scripts/w6-harness.sh`；本次未在 GitHub runner 上实际执行；
+- `.github/workflows/harness.yml`：PR/push 运行 `scripts/w6-harness.sh`，并 `if: always()` 上传 `eval-results/harness/` 与 Stage 2A JSON；**本机无法验证 GitHub runner，Gate A 仍待实际 PR/push**；
 - 没有 Capability Model、Tool Journal、生产幂等修复；
 - Crash Recovery 不支持，且不应伪造 manifest 绕过 admission。
 
