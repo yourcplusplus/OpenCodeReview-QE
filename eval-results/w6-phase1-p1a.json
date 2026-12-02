@@ -1,0 +1,57 @@
+{
+  "schema": "ocr.w6-phase1-p1a/v1",
+  "generated_at": "2026-12-02",
+  "evidence": "manual constructed session; not evidence that production execution produces these states",
+  "cases": [
+    {
+      "name": "R1_C1",
+      "persisted_result": true,
+      "checkpoint": "done",
+      "expected_results": 1,
+      "persisted_results": 1,
+      "resume_item_found": true,
+      "reusable_item_found": true,
+      "evidence_class": "A1_manual_constructed_session",
+      "note": "normal completed group"
+    },
+    {
+      "name": "R1_C0",
+      "persisted_result": true,
+      "checkpoint": "absent",
+      "expected_results": 1,
+      "persisted_results": 1,
+      "resume_item_found": false,
+      "reusable_item_found": false,
+      "evidence_class": "A1_manual_constructed_session",
+      "note": "result persisted, checkpoint missing; resume has no item"
+    },
+    {
+      "name": "R0_C1",
+      "persisted_result": false,
+      "checkpoint": "done",
+      "expected_results": 1,
+      "persisted_results": 0,
+      "missing_result_indices": [
+        0
+      ],
+      "resume_item_found": true,
+      "reusable_item_found": true,
+      "evidence_class": "A1_manual_constructed_session",
+      "note": "artificial: checkpoint claims done with no persisted result; not production-reachable"
+    },
+    {
+      "name": "R0_C0",
+      "persisted_result": false,
+      "checkpoint": "absent",
+      "expected_results": 1,
+      "persisted_results": 0,
+      "missing_result_indices": [
+        0
+      ],
+      "resume_item_found": false,
+      "reusable_item_found": false,
+      "evidence_class": "A1_manual_constructed_session",
+      "note": "neither result nor checkpoint"
+    }
+  ]
+}

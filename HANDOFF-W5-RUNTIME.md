@@ -73,6 +73,14 @@
 - 证据：`docs/w6-phase1-p0.md`、`eval-results/w6-phase1-p0.json`。
 - 下一步 P1：Tool Result/Checkpoint 边界矩阵、kill -9 + Resume；仍不改生产语义。
 
+### 0.7 2026-12-02 更新：W6 P1-A0/A1（E/M/R/C）
+
+- A0 完成：`internal/agentreplay/state.go` 从 JSONL 观察 R/C；`tool_call` 必须是含 `result` + `ok` 的结果记录，request-shaped 记录不算 R；M 不可 kill 后观察，E 需外部计数。
+- A1 手工四象限完成：R1C1 可复用；R1C0 不复用、Group 重跑；R0C1 人工状态仍被 `ReusableItem` 复用（checkpoint+manifest 门槛不检查 Tool Result 完整性）；R0C0 重跑。
+- A1 证据等级是 **manual_constructed_session**，不证明生产执行会自然产生 R0C1；R0C1 不得报告为生产故障。
+- 证据：`docs/w6-phase1-p1a.md`、`eval-results/w6-phase1-p1a.json`。
+- 下一步 A2：真实执行 + marker/SIGKILL（writer 前、结果 JSONL 可读/checkpoint 前）；P1-B 做 fake LLM + MCP 的真实 Resume spike。Phase 2 未批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
