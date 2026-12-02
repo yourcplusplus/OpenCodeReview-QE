@@ -170,7 +170,9 @@ func TestW6Stage2AGate1(t *testing.T) {
 			t.Fatalf("build ocr: %v\n%s", err, output)
 		}
 	}
-	cmd := exec.Command(bin, "review",
+	runCtx, runCancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer runCancel()
+	cmd := exec.CommandContext(runCtx, bin, "review",
 		"--repo", repoDir, "--from", base, "--to", head,
 		"--format", "json", "--audience", "agent")
 	cmd.Env = append(os.Environ(), "HOME="+home)
@@ -204,7 +206,9 @@ func TestW6Stage2AGate1(t *testing.T) {
 	// Stage 2A core: rerun the failed item through a controlled resume. The fake
 	// LLM first asks for the side effect again, then completes with task_done.
 	llmMode.Store(2)
-	resumeEffect := exec.Command(bin, "review",
+	resumeCtx, resumeCancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer resumeCancel()
+	resumeEffect := exec.CommandContext(resumeCtx, bin, "review",
 		"--repo", repoDir, "--from", base, "--to", head,
 		"--resume", sessionID, "--format", "json", "--audience", "agent")
 	resumeEffect.Env = append(os.Environ(), "HOME="+home)
@@ -232,7 +236,7 @@ func TestW6Stage2AGate1(t *testing.T) {
 	if resumedState.CheckpointSummary() != CheckpointDone {
 		t.Fatalf("Stage 2A resume did not produce a done checkpoint: %+v", resumedState)
 	}
-	const requestBudget = 300
+	const requestBudget = 10
 	totalRequests := llmHits.Load()
 	if totalRequests > requestBudget {
 		t.Fatalf("Fake OpenAI request budget exceeded: %d > %d", totalRequests, requestBudget)

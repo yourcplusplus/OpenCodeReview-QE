@@ -1,0 +1,44 @@
+name: Agent Harness
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'internal/agentreplay/**'
+      - 'scripts/w6-harness.sh'
+      - 'cmd/opencodereview/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/harness.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'internal/agentreplay/**'
+      - 'scripts/w6-harness.sh'
+      - 'cmd/opencodereview/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/harness.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay-and-resume:
+    runs-on: self-hosted
+    timeout-minutes: 10
+    container:
+      image: golang:1.26.11
+      options: --cpus=2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Trust workspace
+        run: git config --global --replace-all safe.directory '*'
+
+      - name: Run agent harness
+        run: bash scripts/w6-harness.sh

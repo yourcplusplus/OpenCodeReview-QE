@@ -4,6 +4,7 @@
 package agentreplay
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -14,6 +15,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 // TestW6EndpointSafetyGate is a fail-closed prerequisite for any Stage 2A
@@ -87,7 +89,9 @@ func TestW6EndpointSafetyGate(t *testing.T) {
 			t.Fatalf("build ocr: %v\n%s", err, output)
 		}
 	}
-	cmd := exec.Command(bin, "llm", "test")
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, bin, "llm", "test")
 	cmd.Env = append(os.Environ(), "HOME="+home)
 	output, err := cmd.CombinedOutput()
 	if err != nil {

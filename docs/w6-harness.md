@@ -2,7 +2,7 @@
 
 > 状态：Harness 产品化的最小交付；Phase 1 实验主线结束。
 > 入口：`./scripts/w6-harness.sh`
-> 可选：`make harness` / `make harness-stability`（需要 make）
+> 可选：`make harness` / `make harness-stability`（本机无 make，未实际验证；shell 脚本是主入口）
 
 ## 1. 一条命令跑什么
 
@@ -18,8 +18,10 @@
 4. **Stage 2A 回归**：真实 CLI review + Fake OpenAI + Fake MCP，验证：
    - first run：Fake MCP 1 次，E=1，`task_done FAILED`，`review_item_failed`，failed manifest；
    - Resume：failed Item 重试，Fake MCP 2 次，E 1→2，checkpoint done；
-   - Fake OpenAI 请求预算 300，分类 `main_first=2 / main_after_tool=2 / non_mcp=0`；
-   - real API 0。
+   - Fake OpenAI 请求硬上限 **10**（正常 4），分类 `main_first=2 / main_after_tool=2 / non_mcp=0`；
+   - Fake OpenAI/CLI 均有明确超时；
+   - real API 0；
+5. 输出统一摘要（CLI Build / Agent Replay / Endpoint Safety / Failed Item Resume / Side Effect Verification）。
 
 失败即非零退出；Endpoint Gate 零命中 fail-closed。
 
@@ -60,7 +62,7 @@ OCR_W6_BIN=<ocr> OCR_W6_STAGE2A_GATE1=1 go test ./internal/agentreplay -run Test
 
 - Fake MCP 是 Controller 进程内的 remote HTTP server，独立于 OCR 子进程，但不是独立 OS 进程 + 持久化调用日志；
 - Stage 2A 是 fixture repo + 固定响应，不代表真实模型/真实业务 MCP；
-- 没有 CI workflow 集成（下一步候选）；
+- 新增 `.github/workflows/harness.yml`，PR/push 时运行 `scripts/w6-harness.sh`；本次未在 GitHub runner 上实际执行；
 - 没有 Capability Model、Tool Journal、生产幂等修复；
 - Crash Recovery 不支持，且不应伪造 manifest 绕过 admission。
 
@@ -70,4 +72,4 @@ OCR_W6_BIN=<ocr> OCR_W6_STAGE2A_GATE1=1 go test ./internal/agentreplay -run Test
 - Phase 1 实验主线：结束；
 - Capability Model：不实现；
 - Phase 2 Runtime 改造：不启动；
-- 下一阶段：Harness 产品化（CI、稳定性、报告），不再扩展实验问题域。
+- 下一阶段：验证 CI workflow、报告归档与可复现性，不再扩展实验问题域。

@@ -28,7 +28,7 @@
 Gate 1 通过：失败来自真实 `task_done FAILED` / Fail 路径，不是手工伪造。
 
 **Harness 修正**：早期版本用空响应制造失败，触发了 `llmloop` 的 `len(calls)==0` 重试路径（154 次 Fake OpenAI hits），不是预期的 grace/retry。改成 `task_done FAILED` 后，请求数降到 4：
-`main_first=2, main_after_tool=2, non_mcp=0`，并有 300 次请求预算断言。
+`main_first=2, main_after_tool=2, non_mcp=0`，并有 **10 次**请求硬上限与 CLI 超时。
 
 ## 3. Stage 2A：Resume 重试与副作用
 
@@ -48,7 +48,7 @@ Gate 1 通过：失败来自真实 `task_done FAILED` / Fail 路径，不是手�
 | Real API requests | **0** |
 | LLM requests | **4**（`main_first=2, main_after_tool=2, non_mcp=0`） |
 | Tool calls | **2**（等于 Fake MCP 调用数） |
-| Request budget | 300（超过即 fail） |
+| Request budget | **10**（超过即 fail；正常为 4） |
 
 ## 4. 结论
 

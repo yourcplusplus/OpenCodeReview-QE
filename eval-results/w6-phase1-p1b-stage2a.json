@@ -13,7 +13,7 @@
   },
   "generated_at": "2026-12-02",
   "llm_requests": {
-    "budget": 300,
+    "budget": 10,
     "main_after_tool": 2,
     "main_first": 2,
     "non_mcp": 0,
