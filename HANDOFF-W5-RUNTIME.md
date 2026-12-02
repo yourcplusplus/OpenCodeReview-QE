@@ -123,6 +123,15 @@
 - 证据：`docs/w6-phase1-p1b-stage2a-gate0.md`、`eval-results/w6-phase1-p1b-stage2a-gate0.json`。
 - 下一步：先做 endpoint 安全 Gate（临时 HOME provider 指向 localhost + fake server 命中校验），再补 Fake OpenAI/MCP 与重复 E 实验。Phase 2 未批准。
 
+### 0.12 2026-12-02 更新：W6 Endpoint Safety Gate
+
+- `internal/agentreplay/endpoint_gate_test.go`：临时 HOME + custom provider 指向 loopback Fake OpenAI；真实 CLI `ocr llm test` 执行。
+- 结果：CLI exit 0、Fake endpoint **2 hits**、输出无 `deepseek`；未命中则 fail-closed。
+- 证明：真实 CLI 自己使用本地 fake endpoint，临时 HOME 隔离真实配置和凭据；零 API 前置成立。
+- 尚未证明：`review`/`--resume` 的每次请求都被 fake 接管；Fake MCP 独立进程；failed item 重跑是否重复 E。
+- 证据：`docs/w6-phase1-p1b-endpoint-gate.md`、`eval-results/w6-phase1-p1b-endpoint-gate.json`。
+- 下一步 Stage 2A：Fake OpenAI review 响应 + 独立 Fake MCP + clean partial failed-item resume。Phase 2 未批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
