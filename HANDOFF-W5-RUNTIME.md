@@ -162,6 +162,15 @@
 - Harness 产品化：统一摘要、请求硬上限 10、CLI 超时、报告归档 `eval-results/harness/` 已完成；干净 clone + 隔离 HOME 复现 PASS；Gate A 仍需实际 GitHub PR/push 验证。
 - 证据：`docs/w6-harness.md`、`docs/w6-phase1-p1b-stage2a.md`、`eval-results/w6-phase1-p1b-stage2a.json`。
 
+### 0.15 2026-12-02 最终决策基线
+
+- **Phase 2 / Tool Journal / 通用幂等 / Capability Model：不做**。证据只到合成非幂等工具 E=1→2，没有真实业务 MCP 或用户可见副作用证据。
+- **Diff-aware Context & Coverage Harness：不重启**。Phase 0 NO_GO：76 条漏检中 64 条关键代码已在模型上下文，明确跨文件缺口仅 2 条/1 PR，未达 ≥5/3 门槛。
+- **Context Manifest：暂不立项**。若未来做，只能叫 **Session-based Context Observability**，不是完整 Context Provenance；`llm_request.messages` 不等于模型实际收到的完整 wire request，tool definitions/model 参数不完整，分段 token 只能估算。
+- **当前优先级**：Gate A（GitHub Runner 实际 PR/push 验收）→ 简历定稿 → 上游 Context/Plan/Tool/Finding 架构学习 → Google AI Mode 岗位调研 → 可选 Context 数据探针。每一步有停止条件，不并行开新方向。
+- **简历定位**：OpenCodeReview-QE — Go Agent Harness & Code Review Quality Engineering；三条主线 = Evaluation / Trace Replay / Integration & Reliability。Gate A 未过前不写 CI 已完成，不写生产副作用修复。
+- **项目主要开发阶段**在 Gate A 通过后结束；之后只做面试准备与岗位匹配，不再增加模块。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
