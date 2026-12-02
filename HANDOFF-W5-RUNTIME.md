@@ -132,6 +132,21 @@
 - 证据：`docs/w6-phase1-p1b-endpoint-gate.md`、`eval-results/w6-phase1-p1b-endpoint-gate.json`。
 - 下一步 Stage 2A：Fake OpenAI review 响应 + 独立 Fake MCP + clean partial failed-item resume。Phase 2 未批准。
 
+### 0.13 2026-12-02 更新：W6 Stage 2A（failed item resume → E=2）
+
+- 用真实 CLI `ocr review --max-tools 1` + Fake OpenAI + 远程 Fake MCP（`test_side_effect`）构造自然失败：
+  - Fake MCP calls = 1；Tool Result persisted 1/1；
+  - `review_item_failed`：`main_task did not complete before stopping (round 1/2)`；
+  - session_end + manifest，terminal failed；真实 CLI Resume admission 通过。
+- 在该 failed Session 上执行真实 CLI Resume：
+  - Fake MCP 第二次执行，E 从 1 变 **2**；side-effect delta +1；
+  - Resume 后 checkpoint 变 **done**；
+  - real API requests = **0**，Fake OpenAI hits 154（全部本地）。
+- 结论：clean partial/failed resume 会重试 failed Item，并再次执行已执行过的非幂等 Tool Call；Runtime 没有为合成测试工具提供跨进程去重保证。
+- **不是生产事故**：合成工具、无重复用户可见 comments、真实 MCP 未测；不能写成线上重复副作用。
+- 证据：`docs/w6-phase1-p1b-stage2a.md`、`eval-results/w6-phase1-p1b-stage2a.json`。
+- Phase 2 未批准；下一步只能在“停止 / Capability Model / 最小保守重试修复”中选，且需另行批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
