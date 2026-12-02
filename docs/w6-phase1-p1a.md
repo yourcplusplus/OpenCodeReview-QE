@@ -11,6 +11,7 @@
 |---|---|---|
 | **E** | 工具副作用已经发生（外部计数/文件 marker） | 只能由进程外观察；Session 文件不含 E |
 | **M** | `ToolResult` 已 append 到进程内 `TaskRecord` | 只在进程存活时存在；kill 后不可作为恢复状态 |
+| **W** | `ToolResult` 已进入 `bufio.Writer` 用户态 buffer，但尚未 Flush | 进程内状态；kill 后不可观察；**W 不等于 R** |
 | **R** | `tool_call` **结果记录**已被新进程从 JSONL 读取 | 读文件可确认；记录必须含 result/ok |
 | **C** | `review_item_done` / `review_item_failed` checkpoint 已被新进程读取 | `ResumeState` / manifest 可确认 |
 

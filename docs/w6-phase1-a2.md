@@ -24,7 +24,7 @@
 | B | 大结果强制 flush 后、checkpoint 前 kill | 1 | 1 | absent | PASS |
 | C | 正常完成，harness 调用 `RecordReviewItemDone` | 1 | 1 | done | PASS |
 
-### 关键发现：R 不只是 fsync 问题
+### 关键发现：W 不等于 R，R 不只是 fsync 问题
 
 `jsonlWriter` 的 `WriteToolCall` 和 `WriteLLMResponse` 不主动 `Flush`；当前 flush 边界是：
 
@@ -36,7 +36,7 @@
 因此 B0 中：
 
 - 工具已经执行并产生 E=1；
-- Tool Result 已 append 到内存 TaskRecord（M）并写入 writer 的用户态 buffer；
+- Tool Result 已 append 到内存 TaskRecord（M）并进入 writer 的用户态 buffer（W）；
 - 进程被 kill，未到 checkpoint；
 - 新进程读不到 `tool_call`，也读不到此前的 `llm_response`（`response_observed=false`）；
 - **R=0、C=absent**。
