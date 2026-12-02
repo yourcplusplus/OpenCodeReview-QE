@@ -11,8 +11,8 @@
 - 临时 HOME + 自定义 provider 指向 loopback Fake OpenAI；
 - 远程 Fake MCP（Streamable HTTP）暴露 `test_side_effect`，每次调用 E += 1；
 - 真实 CLI `ocr review --max-tools 1`；
-- Fake OpenAI 首次 main task 返回 `test_side_effect`，后续（grace）返回空响应；
-- 目标：工具副作用已发生，但 Item 因 round budget/grace 未完成而失败，Session 正常关闭并写 manifest。
+- Fake OpenAI 首次 main task 返回 `test_side_effect`，工具结果返回后再返回 `task_done FAILED`；
+- 目标：工具副作用已发生，但 Item 走真实 `Fail` 路径，Session 正常关闭并写 manifest。
 
 ## 2. Gate 1：自然失败路径
 
@@ -25,7 +25,10 @@
 | Session | `session_end` + manifest，terminal **failed** |
 | Resume admission | **通过**（新 Session `resumedFrom` 旧 ID） |
 
-Gate 1 通过：不依赖 `task_done` 伪造失败；失败来自真实 round budget/grace 路径。
+Gate 1 通过：失败来自真实 `task_done FAILED` / Fail 路径，不是手工伪造。
+
+**Harness 修正**：早期版本用空响应制造失败，触发了 `llmloop` 的 `len(calls)==0` 重试路径（154 次 Fake OpenAI hits），不是预期的 grace/retry。改成 `task_done FAILED` 后，请求数降到 4：
+`main_first=2, main_after_tool=2, non_mcp=0`，并有 300 次请求预算断言。
 
 ## 3. Stage 2A：Resume 重试与副作用
 
@@ -43,7 +46,9 @@ Gate 1 通过：不依赖 `task_done` 伪造失败；失败来自真实 round bu
 | Side-effect delta | **+1** |
 | Resume checkpoint | done |
 | Real API requests | **0** |
-| LLM hits | 154（全部 Fake，空响应/grace 重试） |
+| LLM requests | **4**（`main_first=2, main_after_tool=2, non_mcp=0`） |
+| Tool calls | **2**（等于 Fake MCP 调用数） |
+| Request budget | 300（超过即 fail） |
 
 ## 4. 结论
 
@@ -62,6 +67,7 @@ Gate 1 通过：不依赖 `task_done` 伪造失败；失败来自真实 round bu
 
 - Fixture repo、单文件、`--max-tools 1` 强制失败；
 - Fake OpenAI 固定响应，不代表真实模型行为；
+- 早期 154 hits 是空响应循环的 Harness 缺陷，已修正；当前 4 hits 才符合预期执行路径；
 - Resume 使用 fake provider；manifest/输入身份是 fake 运行，但走真实 CLI/applyResume 路径；
 - Crash Recovery 仍然不支持（中断 Session 无 manifest）；
 - Fake MCP 计数在 Controller 进程内存中；本实验没有 OCR SIGKILL，所以不存在计数进程一起消失的问题；

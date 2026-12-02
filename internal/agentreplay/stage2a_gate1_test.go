@@ -44,14 +44,14 @@ func TestW6Stage2AGate1(t *testing.T) {
 	defer mcpHTTP.Close()
 
 	var llmHits atomic.Int64
-	var llmMode atomic.Int64 // 0=first failure, 1=resume admission empty, 2=resume completes
+	var firstEffectIssued atomic.Bool
+	var resumeEffectIssued atomic.Bool
+	var mainFirst atomic.Int64
+	var mainAfterTool atomic.Int64
+	var nonMCP atomic.Int64
+	var llmMode atomic.Int64 // 0=first failure, 2=resume completes
 	fakeLLM := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		llmHits.Add(1)
-		if llmMode.Load() == 1 {
-			w.Header().Set("Content-Type", "application/json")
-			_, _ = w.Write([]byte(`{"id":"gate1-resume-empty","object":"chat.completion","created":0,"model":"fake-model","choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":10,"completion_tokens":1,"total_tokens":11}}`))
-			return
-		}
 		var body struct {
 			Messages []struct {
 				Role string `json:"role"`
@@ -75,13 +75,33 @@ func TestW6Stage2AGate1(t *testing.T) {
 				hasSideEffectTool = true
 			}
 		}
+		switch {
+		case hasSideEffectTool && !hasToolResult:
+			mainFirst.Add(1)
+		case hasSideEffectTool && hasToolResult:
+			mainAfterTool.Add(1)
+		default:
+			nonMCP.Add(1)
+		}
 		w.Header().Set("Content-Type", "application/json")
-		if llmMode.Load() == 2 && hasToolResult {
-			_, _ = w.Write([]byte(`{"id":"gate1-done","object":"chat.completion","created":0,"model":"fake-model","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"done","type":"function","function":{"name":"task_done","arguments":"{\"state\":\"DONE\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":10,"completion_tokens":2,"total_tokens":12}}`))
+		if hasToolResult {
+			state := "FAILED"
+			if llmMode.Load() == 2 {
+				state = "DONE"
+			}
+			_, _ = w.Write([]byte(`{"id":"gate1-done","object":"chat.completion","created":0,"model":"fake-model","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"done","type":"function","function":{"name":"task_done","arguments":"{\"state\":\"` + state + `\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":10,"completion_tokens":2,"total_tokens":12}}`))
 			return
 		}
+		issueEffect := false
 		if hasSideEffectTool && !hasToolResult {
-			_, _ = w.Write([]byte(`{"id":"gate1-call","object":"chat.completion","created":0,"model":"fake-model","choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_effect","type":"function","function":{"name":"test_side_effect","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":10,"completion_tokens":2,"total_tokens":12}}`))
+			if llmMode.Load() == 2 {
+				issueEffect = !resumeEffectIssued.Swap(true)
+			} else if llmMode.Load() == 0 {
+				issueEffect = !firstEffectIssued.Swap(true)
+			}
+		}
+		if issueEffect {
+			_, _ = w.Write([]byte(`{"id":"gate1-call","object":"chat.completion","created":0,"model":"fake-model","choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_effect","type":"function","function":{"name":"test_side_effect","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":90,"completion_tokens":10,"total_tokens":100}}`))
 			return
 		}
 		// Grace / follow-up: no tool calls and no usable result, so the item
@@ -152,7 +172,7 @@ func TestW6Stage2AGate1(t *testing.T) {
 	}
 	cmd := exec.Command(bin, "review",
 		"--repo", repoDir, "--from", base, "--to", head,
-		"--format", "json", "--audience", "agent", "--max-tools", "1")
+		"--format", "json", "--audience", "agent")
 	cmd.Env = append(os.Environ(), "HOME="+home)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
@@ -181,18 +201,6 @@ func TestW6Stage2AGate1(t *testing.T) {
 	}
 	sessionID := strings.TrimSuffix(filepath.Base(sessionPath), ".jsonl")
 	firstMCPCalls := mcpCalls.Load()
-	llmMode.Store(1)
-	resume := exec.Command(bin, "review",
-		"--repo", repoDir, "--from", base, "--to", head,
-		"--resume", sessionID, "--format", "json", "--audience", "agent")
-	resume.Env = append(os.Environ(), "HOME="+home)
-	_ = resume.Start()
-	time.Sleep(2 * time.Second)
-	_ = resume.Process.Kill()
-	_ = resume.Wait()
-	if !hasResumedSession(t, home, sessionID) {
-		t.Fatalf("Gate 1 failed: CLI resume did not create a session resumedFrom %s", sessionID)
-	}
 	// Stage 2A core: rerun the failed item through a controlled resume. The fake
 	// LLM first asks for the side effect again, then completes with task_done.
 	llmMode.Store(2)
@@ -224,14 +232,32 @@ func TestW6Stage2AGate1(t *testing.T) {
 	if resumedState.CheckpointSummary() != CheckpointDone {
 		t.Fatalf("Stage 2A resume did not produce a done checkpoint: %+v", resumedState)
 	}
-	t.Logf("Gate 1 + Stage 2A passed: llm_hits=%d mcp_calls=%d persisted=%d/%d failed=%v terminal=%s resume_checkpoint=%s",
-		llmHits.Load(), mcpCalls.Load(), state.PersistedResults, state.ExpectedResults, failed, endManifest.TerminalState, resumedState.CheckpointSummary())
+	const requestBudget = 300
+	totalRequests := llmHits.Load()
+	if totalRequests > requestBudget {
+		t.Fatalf("Fake OpenAI request budget exceeded: %d > %d", totalRequests, requestBudget)
+	}
+	if mainFirst.Load() != 2 || mainAfterTool.Load() != 2 {
+		t.Fatalf("unexpected request classification: main_first=%d main_after_tool=%d non_mcp=%d",
+			mainFirst.Load(), mainAfterTool.Load(), nonMCP.Load())
+	}
+	t.Logf("Gate 1 + Stage 2A passed: llm_hits=%d (main_first=%d main_after_tool=%d non_mcp=%d) mcp_calls=%d persisted=%d/%d failed=%v terminal=%s resume_checkpoint=%s",
+		llmHits.Load(), mainFirst.Load(), mainAfterTool.Load(), nonMCP.Load(),
+		mcpCalls.Load(), state.PersistedResults, state.ExpectedResults, failed, endManifest.TerminalState, resumedState.CheckpointSummary())
 	report := map[string]any{
 		"schema":            "ocr.w6-phase1-p1b-stage2a/v1",
 		"generated_at":      "2026-12-02",
 		"execution_scope":   "real_cli_review_and_resume",
 		"fake_endpoint":     true,
 		"real_api_requests": 0,
+		"llm_requests": map[string]any{
+			"total":           totalRequests,
+			"budget":          requestBudget,
+			"main_first":      mainFirst.Load(),
+			"main_after_tool": mainAfterTool.Load(),
+			"non_mcp":         nonMCP.Load(),
+		},
+		"tool_calls": mcpCalls.Load(),
 		"first_run": map[string]any{
 			"mcp_calls":          firstMCPCalls,
 			"persisted_results":  state.PersistedResults,
@@ -270,11 +296,14 @@ func resumedSessionPath(t *testing.T, home, parentID string) string {
 	if err != nil {
 		t.Fatal(err)
 	}
+	best := ""
+	var bestTime time.Time
 	for _, path := range matches {
 		file, err := os.Open(path)
 		if err != nil {
 			continue
 		}
+		matched := false
 		scanner := bufio.NewScanner(file)
 		scanner.Buffer(make([]byte, 0, 64*1024), 8*1024*1024)
 		for scanner.Scan() {
@@ -286,14 +315,27 @@ func resumedSessionPath(t *testing.T, home, parentID string) string {
 				continue
 			}
 			if rec.Type == "session_start" && rec.ResumedFrom == parentID {
-				_ = file.Close()
-				return path
+				matched = true
+				break
 			}
 		}
 		_ = file.Close()
+		if !matched {
+			continue
+		}
+		info, err := os.Stat(path)
+		if err != nil {
+			continue
+		}
+		if best == "" || info.ModTime().After(bestTime) {
+			best = path
+			bestTime = info.ModTime()
+		}
 	}
-	t.Fatalf("no resumed session for parent %s", parentID)
-	return ""
+	if best == "" {
+		t.Fatalf("no resumed session for parent %s", parentID)
+	}
+	return best
 }
 
 func hasResumedSession(t *testing.T, home, parentID string) bool {

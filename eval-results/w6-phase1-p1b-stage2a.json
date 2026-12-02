@@ -7,11 +7,18 @@
     "mcp_calls": 1,
     "persisted_results": 1,
     "review_item_failed": [
-      "a.go a.go main_task did not complete before stopping (round 1/2)"
+      "a.go a.go task failed: task_done reported FAILED"
     ],
     "terminal_state": "failed"
   },
   "generated_at": "2026-12-02",
+  "llm_requests": {
+    "budget": 300,
+    "main_after_tool": 2,
+    "main_first": 2,
+    "non_mcp": 0,
+    "total": 4
+  },
   "real_api_requests": 0,
   "resume": {
     "admission_passed": true,
@@ -19,5 +26,6 @@
     "mcp_calls_after": 2,
     "side_effect_delta": 1
   },
-  "schema": "ocr.w6-phase1-p1b-stage2a/v1"
+  "schema": "ocr.w6-phase1-p1b-stage2a/v1",
+  "tool_calls": 2
 }
