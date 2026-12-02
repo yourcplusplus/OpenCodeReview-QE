@@ -1,0 +1,32 @@
+{
+  "schema": "ocr.w6-phase1-p1b-spike/v1",
+  "generated_at": "2026-12-02",
+  "resume_scope": "cli",
+  "tool_scope": "builtin_none",
+  "scenario": "C_done_reuse",
+  "source_session_id": "c54e913c-d993-4a54-b824-72902a1b7d99",
+  "resume_session_id": "a91ff690-e2b6-4467-81a6-80ffb5c0e223",
+  "repo_dir": "/tmp/ocr-eval-3314756612/instance-955770570",
+  "fake_endpoint": "http://127.0.0.1:1/v1",
+  "llm_requests": 0,
+  "terminal_state": "complete",
+  "selected": 3,
+  "reused": 3,
+  "completed": 0,
+  "parent_run_id": "c54e913c-d993-4a54-b824-72902a1b7d99",
+  "elapsed_ms": 19,
+  "evidence": [
+    "session_start.resumedFrom = c54e913c-d993-4a54-b824-72902a1b7d99",
+    "3 review_item_reused records with sourceSessionId = c54e913c-d993-4a54-b824-72902a1b7d99",
+    "manifest coverage reused = 3, completed = 0",
+    "fake LLM endpoint unreachable; command still exited 0"
+  ],
+  "not_tested": [
+    "R=0/C=absent resume re-execution",
+    "R=1/C=absent resume re-execution",
+    "fake OpenAI controlled responses",
+    "independent fake MCP non-idempotent tool",
+    "duplicate side-effect count",
+    "comments/manifest consistency after re-execution"
+  ]
+}

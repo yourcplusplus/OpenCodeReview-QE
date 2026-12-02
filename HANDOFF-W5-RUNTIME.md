@@ -93,6 +93,15 @@
 - 证据：`docs/w6-phase1-a2.md`、`eval-results/w6-phase1-a2.json`。
 - 下一步 P1-B：fake OpenAI endpoint + 测试 MCP + 真实 `ocr review --resume`；跑不通则降级 `resume_scope: reviewtask`。Phase 2 未批准。
 
+### 0.9 2026-12-02 更新：W6 P1-B Spike（CLI reuse 控制组）
+
+- 用真实 `ocr review --resume c54e913c-...` 在重建的原 checkout 上运行；fake LLM endpoint 指向不可达 `127.0.0.1:1`。
+- 结果：exit 0、terminal complete、selected 3、**reused 3**、completed 0、elapsed 19ms；新 session 有 3 条 `review_item_reused`（sourceSessionId 旧 session）和 `session_start.resumedFrom`；无 LLM 请求。
+- 证明：CLI 入口、Session 加载、真实 `applyResume`、C=done 复用控制组。
+- 未证明：R=0/C=absent 与 R=1/C=absent 重跑、fake OpenAI 控制、独立 fake MCP、重复 E、comments/manifest 一致性。
+- 证据：`docs/w6-phase1-p1b-spike.md`、`eval-results/w6-phase1-p1b-spike.json`。
+- 下一步：fake OpenAI + 独立 fake MCP + 用 A2 的 R=0/C=absent、R=1/C=absent Session 做 Resume 重跑对照。Phase 2 未批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
