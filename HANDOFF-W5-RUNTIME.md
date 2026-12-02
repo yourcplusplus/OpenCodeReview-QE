@@ -1,0 +1,138 @@
+# HANDOFF — W5 Runtime（2026-12-02）
+
+> 新对话先读本文件，再读 `HANDOFF.md` 的 W1–W4 背景。本文件只覆盖当前下一步。
+> 不要重新讨论职业方向；不要重跑已证伪的实验；不要先写 Runtime 再找数据。
+
+## 0. 一句话状态
+
+- **Memory 的 20 PR 正收益已被真负样本离线 replay 推翻**，简历不能再把“误报 39→19 / F1 +6.2pp”当真实增益。
+- 下一步不是写 `internal/toolruntime`，而是：**修成功工具耗时遥测 → 用 20 PR 历史轨迹离线回放 serial/2/4 → Go/No-Go → 只有 Go 才写最小并行 batch 路径。**
+
+## 1. 已确认的结论
+
+### 1.1 Memory 构念效度（必须先看）
+
+- `internal/eval/rescore.go` 的 `MemorySeed` seed 的是**全部 `UnmatchedPredictions`**，不是 39 条 FP：20 PR 上是 77 条 = 39 FP + 23 定位错 + 15 类别错；store 154 条 = 77×2。
+- 定位错/类别错很多是**有效评论但行号/类别没对上**，把它们当“开发者驳回”喂 memory，等于把正确评论学成负样本。
+- 离线 replay（18 个有预测的 run，111 条预测、34 匹配、108 参考）：
+
+| Seed | 抑制 TP | 抑制 FP | P | R | F1 |
+|---|---:|---:|---:|---:|---:|
+| 无 | 0 | 0 | 0.3063 | 0.3148 | 0.3105 |
+| 当前 seed（77 unmatched） | 5 | 77 | 1.0000 | 0.2685 | 0.4234 |
+| 真负样本 v1（56 条专家驳回，14/20 PR） | 7 | 19 | 0.3176 | 0.2500 | **0.2798** |
+
+- 结论：当前 memory 的 precision 提升主要来自“seed 把所有 unmatched 都标成负样本”，不是真实误报抑制；换真负样本后 F1 下降。
+- 证据：`docs/w5-fp-attribution.md`、`eval-results/w5-fp-attribution.json`。
+- 下一步若要确认，用 Go 调生产 `memory.Filter` 做一次离线 replay；**先不要花 ¥3.2 跑 online memory-on 臂**。
+
+### 1.2 39 条 FP 的离线归因
+
+- 0 条路径不存在/行号越界；1 条不在 diff 内；7 个“缺失符号”全是 `Promise.all`/`AxiosError` 等库/API 名。
+- 20 条（51%）是真实但未被 ground truth 标注的 bug/security；17 条（44%）是有效但低价值 style/maintainability；1 重复、1 越界、0 编造。
+- 结论：**Evidence-Grounded Review 不做**；确定性校验最多命中 1/39。
+- 注意：AACR v2 是正样本子集，30.6% precision 不等于“69% 评论是错的”。
+
+### 1.3 Runtime Phase 0
+
+- 探针 `internal/session/concurrency_probe_test.go`（默认 skip）：500 goroutine 并发 `TaskRecord.AddToolResult`，实测 329/338/314 条丢失（want 500）。
+- `TaskRecord.ToolResults` 无锁 append；`FileSession`/`CommentCollector`/`jsonlWriter` 有锁；`jsonlWriter` 并发顺序非确定；成功工具耗时恒为 0（`AddToolResult` 传 0）。
+- 20 PR trace：247 个多工具轮次，245 个全只读（99%），510 次调用（占 664 的 76.8%），多工具轮次占 51.4%；43/664 完全重复（6.5%）；3/664 失败（0.45%）。
+- 契约与依赖：`docs/w5-runtime-phase0.md`。
+- 结论：不能把 `executeToolCall` 直接并发；必须先拆 **execute / record**。Runtime 可以 session-free，但 `llmloop` 保留 session，不要整体去 session 化。
+
+### 1.4 Medium Verify
+
+- 2026-12-02 跑 `eval verify --min-severity medium`（87 条），21 分 34 秒仍挂在 DeepSeek socket（`futex_do_wait`），无逐条进度，已 kill；**没有结果**。
+- 不要直接重跑；若要再跑，先加 `--concurrency`（4 路）+ 逐条进度 + per-call timeout，并先跑 10–20 条小样本。
+- 该实验优先级低于 Runtime 和 Memory 口径修正。
+
+## 2. 下一步（严格顺序）
+
+### Step 1 — 修成功工具耗时遥测（生产代码，小改）
+
+- `internal/session/history.go`：`AddToolResult` 调 `addToolResult(..., true, 0)`；加 `AddToolResultWithDuration` 或统一接口。
+- `internal/reviewtask/tools.go`：成功路径传真实 `time.Since(startTime)`；失败路径已有 duration。
+- 保持 JSONL 格式兼容；补测试。**这一步不改变执行行为。**
+
+### Step 2 — 离线回放（零 API，Go/No-Go 核心）
+
+- 从 20 PR session JSONL 提取 245 个纯只读批次 / 510 次调用；重建 20 个 checkout（repo cache，必要时 `--snapshot-dir`）。
+- 用**真实 Tool Provider**（file_read / code_search / file_find / file_read_diff）重放；不用 `time.Sleep` 模拟。
+- 对照 Serial(1) / Candidate A(2) / Candidate B(4)；同一批次配对；预热 + 重复 3–5 次取中位数；区分排队等待 vs 实际执行；固定外层 group 并发。
+- 校验每次回放的 Call ID、Content、错误状态、最终顺序与串行一致；统计无法重建的批次覆盖率。
+- 产出：`docs/w5-runtime-replay.md` + `eval-results/w5-runtime-replay.json`。
+- 如果覆盖不了大部分批次，先报告覆盖率，不要硬跑。
+
+### Step 3 — Go/No-Go（先写死）
+
+| 维度 | Go 条件 |
+|---|---|
+| 正确性 | 510 个调用无丢失/重复/内容不一致 |
+| 顺序 | 模型可见结果与 session 记录顺序与串行一致 |
+| 延迟 | 纯只读批次 P50 至少改善 20%，P90 不明显退化 |
+| 汇总 | 纯只读批次累计关键路径耗时至少下降 15% |
+| 稳定性 | `-race` 通过、无 goroutine 泄漏、工具失败率不增加 |
+| 资源 | Git 子进程不突破现有 limiter |
+
+- 20%/15% 是立项门槛，不是结果预测；达不到就停。
+- 若批次延迟改善但完整 PR 审查时间改善很小：定位为“Tool Batch 延迟优化”，不要包装成端到端提速。
+- 若批次本身都没改善：保留 telemetry + replay 工具，不建 Runtime。
+
+### Step 4 — 最小实现（只有 Go 才做）
+
+- 只允许确认过的四种只读工具进 Batch；含 `code_comment`/`task_done` 的轮次整轮串行。
+- 结果按原 Call 顺序回填；session 记录仍由主协程单写者完成；failure streak 按 recorder 顺序更新。
+- 先支持并发度 2；不做缓存/自动重试/动态调度。
+- 全局并发要受外层 group 并发 + 全局 tool semaphore + git limiter 约束，不能只看单批次。
+- feature flag：`--parallel-tools off|on`，默认 off；现有行为不变。
+- 若拆 `executeToolCall` 超过 ~300 行/5 文件或改变 session 语义：停下报告，不强行上。
+
+### Step 5 — 集成 smoke 与简历
+
+- 2–3 个代表性 PR 端到端 smoke：输出/session 语义、git 资源、失败/取消/超时、端到端耗时。
+- 可选 20 PR 延迟臂（约 ¥3），但性能结论优先以离线配对回放为准。
+- 简历 Runtime bullet 只在 Go 后写；数据先留空，合成基准不要写成真实 PR 收益。
+- **Memory bullet 必须同步修正**：不能继续写“误报 39→19 / F1 +6.2pp”作为真实增益。
+
+## 3. 文件与命令
+
+- OCR 仓库：`~/projects/opencodereview-quality`
+- Runtime 证据：`docs/w5-runtime-phase0.md`、`internal/session/concurrency_probe_test.go`
+- Memory 证据：`docs/w5-fp-attribution.md`、`eval-results/w5-fp-attribution.json`
+- 数据集：`~/projects/ocr-data/v2-dataset.json`（sha256 `98ef74e4…`）
+- repo cache：`~/.cache/opencodereview/eval/repos`
+- 简历：
+  - `~/projects/go-feed-platform/resume-preview/01-resume-go.tex`（Go 后端版）
+  - `~/projects/go-feed-platform/resume-preview/01-resume.tex`（Agent 版）
+  - `~/projects/job-search/resume-bullets.md`
+
+```bash
+cd ~/projects/opencodereview-quality
+git status --short
+go test ./...
+OCR_RUNTIME_PROBE=1 go test ./internal/session -run TestConcurrentAddToolResultProbe -count=20
+```
+
+## 4. 约束 / 禁止
+
+- 不重跑 Medium Verify 全量；不先写 `internal/toolruntime` 框架。
+- 不改 prompt、不增加 LLM 调用；离线回放不花 API。
+- 不把 `executeToolCall` 直接并发；不整体重构 `llmloop` 去 session 化。
+- 不把 Memory 的 benchmark 增益写成真实质量提升；不把合成基准写成真实 PR 延迟。
+- 保持 `go test ./...` 绿；探针默认 skip。
+
+## 5. 未决设计问题（Step 1/2 评审）
+
+1. `Effect` 放 `tool.Provider` 接口还是 `reviewtask` 的 map；`task_done` 不是 Provider，必须特殊处理。
+2. `toolruntime.Action` 与 `llmloop.ToolOutcome.Action` 如何映射，避免 runtime 依赖 loop。
+3. `failureStreak` 在 batch 内如何定义“连续”：recorder 顺序，还是 batch 结束统一更新。
+4. 成功 duration 的 JSONL 兼容性。
+5. 并行 `code_search` 与全局 `gitcmd` limiter / 外层 group 并发的竞争。
+6. 如果 `executeToolCall` 拆分成本过高，是否接受“reviewtask 内并行 provider、session 主协程记录”的 fallback（牺牲通用性，先报告）。
+
+## 6. 简历当前状态
+
+- 两版 TeX 已插入照片、仓库链接（GoVideoFeed / OpenCodeReview-QE），技术栈已去掉“基座”和 DeepSeek。
+- **Memory bullet 仍是旧的“误报 39→19 / Precision 30.6→50.8 / F1 +6.2pp”**，在真负样本 replay 后不能再用；投递前必须改成“未匹配专家标注的评论”口径或删除正收益表述。
+- Runtime 标题/技术栈（`Go Agent Runtime` 等）只在 Step 4 Go 后改，不能先写。
