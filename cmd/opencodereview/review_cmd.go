@@ -725,16 +725,7 @@ func buildToolRegistry(collector *tool.CommentCollector, fr *tool.FileReader) *t
 
 func buildToolRegistryWithCodeAccess(collector *tool.CommentCollector, fr *tool.FileReader, access *tool.CodeAccess) *tool.Registry {
 	reg := tool.NewRegistry()
-	reader := tool.NewFileRead(fr)
-	reader.Access = access
-	finder := tool.NewFileFind(fr)
-	finder.Access = access
-	search := tool.NewCodeSearch(fr)
-	search.Access = access
-	reg.Register(reader)
-	reg.Register(finder)
-	reg.Register(tool.NewFileReadDiff(tool.DiffMap{}))
-	reg.Register(search)
+	tool.RegisterReadOnlyProviders(reg, fr, access, tool.DiffMap{})
 	reg.Register(&tool.CodeCommentProvider{Collector: collector})
 	return reg
 }

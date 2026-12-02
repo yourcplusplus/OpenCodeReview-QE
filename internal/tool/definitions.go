@@ -80,6 +80,24 @@ type Provider interface {
 	Execute(ctx context.Context, args map[string]any) (string, error)
 }
 
+// RegisterReadOnlyProviders registers the four read-only review providers with
+// the same reader/access/diff configuration used by the review command. It is
+// the single construction path for review and offline tool replay, so a replay
+// cannot silently drift from production wiring. Side-effecting providers
+// (code_comment) and terminal tools (task_done) are intentionally excluded.
+func RegisterReadOnlyProviders(reg *Registry, reader *FileReader, access *CodeAccess, diffMap DiffMap) {
+	fileRead := NewFileRead(reader)
+	fileRead.Access = access
+	fileFind := NewFileFind(reader)
+	fileFind.Access = access
+	codeSearch := NewCodeSearch(reader)
+	codeSearch.Access = access
+	reg.Register(fileRead)
+	reg.Register(fileFind)
+	reg.Register(NewFileReadDiff(diffMap))
+	reg.Register(codeSearch)
+}
+
 // Registry holds tool providers. It is safe for concurrent reads after Freeze.
 type Registry struct {
 	providers map[string]Provider

@@ -8,6 +8,19 @@
 - **Memory 的 20 PR 正收益已被真负样本离线 replay 推翻**，简历不能再把“误报 39→19 / F1 +6.2pp”当真实增益。
 - 下一步不是写 `internal/toolruntime`，而是：**修成功工具耗时遥测 → 用 20 PR 历史轨迹离线回放 serial/2/4 → Go/No-Go → 只有 Go 才写最小并行 batch 路径。**
 
+### 0.1 2026-12-02 更新：Step 1/2 已完成
+
+- Step 1 已完成并通过测试：`TaskRecord.AddToolResultWithDuration`，同步成功的 `file_read/code_search/file_find/file_read_diff/code_comment` 写入真实 duration；async `code_comment` 的 `(async)` 占位保持 0。提交 `bf20172`。
+- Step 2 已完成：`ocr eval tool-replay` 从 20 个 session 提取并重放，真实 checkout + 生产 Provider 构造路径（`tool.RegisterReadOnlyProviders`），无 LLM 调用。
+- 数据：247 个多工具轮次/510 调用；**245 个纯只读批次/506 调用**；2 个混合轮次/4 调用；另有 117 个单工具只读轮次/117 调用（用于 envelope/R）。
+- 正确性：506/506 批次调用、623/623 只读调用逐字节一致；0 丢失、0 重复、0 内容/顺序差异；3 个预期失败原样复现。
+- 延迟：serial vs 2 的 P50 **+36.56%**、P90 ratio **0.9304**、累计 **−31.91%**；serial vs 4 的 P50 +37.17%、P90 0.9394、累计 −33.17%。选择并发 **2**。
+- Envelope：工具关键路径 5.043s → 3.566s（1.414×）；git 峰值 11/16；goroutine delta 0；race 包级检查通过（本机无系统 gcc，使用本地提取的 gcc 13.3 工具链）。
+- **关键结论：`R = 只读工具关键路径 / review 总耗时 = 0.27%`（逐 PR 中位数 0.17%，最大 1.90%）。即使工具部分加速 41%，理论端到端上限只有 +0.08%。**
+- 预登记工程门槛为 **GO**（选择并发 2），但**价值判断不建议把 Runtime 作为端到端提速或简历主成果**；建议停在 Step 2，保留遥测 + replay 工具。若继续，只能定位为“工具级并发调度”，简历写“工具执行延迟 −32%”，不能写“PR review 提速”。
+- 证据：`docs/w5-runtime-replay.md`、`eval-results/w5-runtime-replay.json`、`eval-results/w5-runtime-replay-pilot.json`。
+- Step 4 尚未批准，未写 `internal/toolruntime`。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）

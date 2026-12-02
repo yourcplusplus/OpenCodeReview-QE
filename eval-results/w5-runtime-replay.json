@@ -1,0 +1,5517 @@
+{
+  "schema": "ocr.eval-tool-replay/v1",
+  "generated_at": "2026-12-02T11:06:19.655675889Z",
+  "config": {
+    "trace_path": "eval-results/w4-runtime-trace.json",
+    "repo_cache_dir": "/home/haoliang26/.cache/opencodereview/eval/repos",
+    "repeat": 5,
+    "warmup": 1,
+    "envelope_repeat": 3,
+    "batch_concurrencies": [
+      1,
+      2,
+      4
+    ],
+    "outer_concurrency": 4,
+    "max_git_procs": 16,
+    "seed": 42,
+    "envelope": true,
+    "go_version": "go1.27.4",
+    "git_version": "git version 2.43.0",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "race_tested": true,
+    "race_note": "CGO_ENABLED=1 CC=/tmp/ocr-toolchain/cc; go test -race ./internal/session ./internal/reviewtask ./internal/eval passed 2026-12-02"
+  },
+  "coverage": {
+    "sessions": 20,
+    "sessions_with_turns": 20,
+    "multi_tool_turns": 247,
+    "multi_tool_calls": 510,
+    "mixed_turns": 2,
+    "mixed_calls": 4,
+    "pure_readonly_turns": 362,
+    "pure_readonly_calls": 623,
+    "replayable_pure_calls": 623,
+    "pure_readonly_batches": 245,
+    "pure_readonly_batch_calls": 506,
+    "single_readonly_turns": 117,
+    "single_readonly_calls": 117,
+    "expected_failures": 3,
+    "excluded_batches": 0,
+    "missing_results": 0,
+    "pairing_errors": 0,
+    "orphan_tool_calls": 0
+  },
+  "correctness": {
+    "batch_calls_expected": 506,
+    "batch_calls_observed": 506,
+    "batch_calls_matched": 506,
+    "readonly_calls_expected": 623,
+    "readonly_calls_observed": 623,
+    "readonly_calls_matched": 623,
+    "expected_failures": 3,
+    "missing": 0,
+    "extra": 0,
+    "content_mismatches": 0,
+    "order_mismatches": 0,
+    "unexpected_errors": 0,
+    "executions": 14715
+  },
+  "batches": [
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#2",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.991,
+      "parallel_ms": {
+        "2": 2.696,
+        "4": 1.788
+      },
+      "ratios": {
+        "2": 0.6755199198195941,
+        "4": 0.4480080180405913
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#3",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 36.137,
+      "parallel_ms": {
+        "2": 30.745,
+        "4": 30.92
+      },
+      "ratios": {
+        "2": 0.8507900489802696,
+        "4": 0.8556327309959322
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#4",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.299,
+      "parallel_ms": {
+        "2": 3.053,
+        "4": 2.911
+      },
+      "ratios": {
+        "2": 0.7101651546871365,
+        "4": 0.6771342172598278
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#5",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 69.508,
+      "parallel_ms": {
+        "2": 44.875,
+        "4": 44.871
+      },
+      "ratios": {
+        "2": 0.6456091385164298,
+        "4": 0.6455515911837487
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#6",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 42.165,
+      "parallel_ms": {
+        "2": 39.672,
+        "4": 39.022
+      },
+      "ratios": {
+        "2": 0.9408751334044824,
+        "4": 0.9254595043282343
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#7",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 41.02,
+      "parallel_ms": {
+        "2": 39.085,
+        "4": 39.099
+      },
+      "ratios": {
+        "2": 0.9528278888347147,
+        "4": 0.9531691857630422
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#8",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.769,
+      "parallel_ms": {
+        "2": 3.735,
+        "4": 3.843
+      },
+      "ratios": {
+        "2": 0.5517801743241246,
+        "4": 0.5677352637021716
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#11",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.946,
+      "parallel_ms": {
+        "2": 3.559,
+        "4": 3.789
+      },
+      "ratios": {
+        "2": 0.5123812266052404,
+        "4": 0.5454938093866974
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#13",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 60.953,
+      "parallel_ms": {
+        "2": 36.613,
+        "4": 34.278
+      },
+      "ratios": {
+        "2": 0.6006759306350794,
+        "4": 0.5623677259527833
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c54e913c-d993-4a54-b824-72902a1b7d99#15",
+      "instance_id": "astral-sh__uv-pr11088@ed57db2",
+      "file_path": "crates/uv-cache-key/Cargo.toml,crates/uv-cache-key/src/canonical_url.rs,crates/uv-distribution-types/src/any.rs",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.612,
+      "parallel_ms": {
+        "2": 1.415,
+        "4": 1.407
+      },
+      "ratios": {
+        "2": 0.5417304747320061,
+        "4": 0.538667687595712
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "3e5e14d4-31ec-4db7-afb5-1ba171de6474#1",
+      "instance_id": "astral-sh__uv-pr12941@61b521f",
+      "file_path": "crates/uv/Cargo.toml",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 9.317,
+      "parallel_ms": {
+        "2": 8.131,
+        "4": 7.717
+      },
+      "ratios": {
+        "2": 0.8727058065901041,
+        "4": 0.8282709026510678
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "3e5e14d4-31ec-4db7-afb5-1ba171de6474#2",
+      "instance_id": "astral-sh__uv-pr12941@61b521f",
+      "file_path": "crates/uv/Cargo.toml",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 18.288,
+      "parallel_ms": {
+        "2": 15.213,
+        "4": 14.908
+      },
+      "ratios": {
+        "2": 0.8318569553805774,
+        "4": 0.8151793525809273
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c03363a7-fa04-4d0a-9a3b-51bf889f0aa2#2",
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "file_path": ".github/scripts/download-translations.js,.github/workflows/poeditor-sync.yml",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.5,
+      "parallel_ms": {
+        "2": 1.303,
+        "4": 1.458
+      },
+      "ratios": {
+        "2": 0.5212,
+        "4": 0.5831999999999999
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c03363a7-fa04-4d0a-9a3b-51bf889f0aa2#3",
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "file_path": ".github/scripts/download-translations.js,.github/workflows/poeditor-sync.yml",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 17.709,
+      "parallel_ms": {
+        "2": 15.838,
+        "4": 16.243
+      },
+      "ratios": {
+        "2": 0.8943475069173866,
+        "4": 0.9172172341747133
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c03363a7-fa04-4d0a-9a3b-51bf889f0aa2#5",
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "file_path": ".github/scripts/download-translations.js,.github/workflows/poeditor-sync.yml",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "file_read"
+      ],
+      "serial_ms": 2.864,
+      "parallel_ms": {
+        "2": 1.817,
+        "4": 1.704
+      },
+      "ratios": {
+        "2": 0.634427374301676,
+        "4": 0.5949720670391061
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c03363a7-fa04-4d0a-9a3b-51bf889f0aa2#10",
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "file_path": ".github/scripts/download-translations.js,.github/workflows/poeditor-sync.yml",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 18.167,
+      "parallel_ms": {
+        "2": 16.288,
+        "4": 15.954
+      },
+      "ratios": {
+        "2": 0.8965707051246765,
+        "4": 0.8781857213629107
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c03363a7-fa04-4d0a-9a3b-51bf889f0aa2#11",
+      "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+      "file_path": ".github/scripts/download-translations.js,.github/workflows/poeditor-sync.yml",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.577,
+      "parallel_ms": {
+        "2": 1.508,
+        "4": 1.443
+      },
+      "ratios": {
+        "2": 0.5851765618936748,
+        "4": 0.559953434225844
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#2",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Hooks/logHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.879,
+      "parallel_ms": {
+        "2": 23.499,
+        "4": 23.732
+      },
+      "ratios": {
+        "2": 0.9445315326178704,
+        "4": 0.9538968608063024
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#3",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "server/src/controllers/statusPageController.js,server/src/db/models/Monitor.js,server/src/db/mongo/MongoDB.js,server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js,server/src/db/mongo/migration/index.js,server/src/service/infrastructure/statusService.js",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.802,
+      "parallel_ms": {
+        "2": 2.614,
+        "4": 1.514
+      },
+      "ratios": {
+        "2": 0.68753287743293,
+        "4": 0.398211467648606
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#4",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read_diff"
+      ],
+      "serial_ms": 1.281,
+      "parallel_ms": {
+        "2": 1.353,
+        "4": 1.362
+      },
+      "ratios": {
+        "2": 1.0562060889929743,
+        "4": 1.063231850117096
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#6",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 4.598,
+      "parallel_ms": {
+        "2": 3.588,
+        "4": 3.422
+      },
+      "ratios": {
+        "2": 0.7803392779469335,
+        "4": 0.7442366246193998
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#9",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.289,
+      "parallel_ms": {
+        "2": 16.214,
+        "4": 16.396
+      },
+      "ratios": {
+        "2": 0.8405827155373528,
+        "4": 0.8500181450567681
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#10",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "server/src/controllers/statusPageController.js,server/src/db/models/Monitor.js,server/src/db/mongo/MongoDB.js,server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js,server/src/db/mongo/migration/index.js,server/src/service/infrastructure/statusService.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 26.989,
+      "parallel_ms": {
+        "2": 23.885,
+        "4": 23.507
+      },
+      "ratios": {
+        "2": 0.8849901811849272,
+        "4": 0.8709844751565453
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#13",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Hooks/logHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.49,
+      "parallel_ms": {
+        "2": 23.303,
+        "4": 22.839
+      },
+      "ratios": {
+        "2": 0.9515312372396898,
+        "4": 0.9325847284605961
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#14",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Hooks/logHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read_diff",
+        "file_find"
+      ],
+      "serial_ms": 1.78,
+      "parallel_ms": {
+        "2": 1.788,
+        "4": 1.884
+      },
+      "ratios": {
+        "2": 1.0044943820224719,
+        "4": 1.0584269662921348
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#16",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.587,
+      "parallel_ms": {
+        "2": 3.02,
+        "4": 3.005
+      },
+      "ratios": {
+        "2": 0.65838238500109,
+        "4": 0.6551122738173099
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#17",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "server/src/controllers/statusPageController.js,server/src/db/models/Monitor.js,server/src/db/mongo/MongoDB.js,server/src/db/mongo/migration/0001_migrateStatusWindowThreshold.js,server/src/db/mongo/migration/index.js,server/src/service/infrastructure/statusService.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.859,
+      "parallel_ms": {
+        "2": 23.724,
+        "4": 23.049
+      },
+      "ratios": {
+        "2": 0.9543424916529224,
+        "4": 0.9271893479222816
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#21",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.628,
+      "parallel_ms": {
+        "2": 1.369,
+        "4": 1.362
+      },
+      "ratios": {
+        "2": 0.5209284627092846,
+        "4": 0.5182648401826484
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#22",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 33.387,
+      "parallel_ms": {
+        "2": 18.098,
+        "4": 18.458
+      },
+      "ratios": {
+        "2": 0.542067271692575,
+        "4": 0.5528499116422559
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#24",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.043,
+      "parallel_ms": {
+        "2": 2.766,
+        "4": 2.691
+      },
+      "ratios": {
+        "2": 0.6841454365570121,
+        "4": 0.6655948553054661
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#26",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read_diff"
+      ],
+      "serial_ms": 3.363,
+      "parallel_ms": {
+        "2": 3.223,
+        "4": 3.197
+      },
+      "ratios": {
+        "2": 0.9583705025275052,
+        "4": 0.9506393101397562
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#27",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 7.992,
+      "parallel_ms": {
+        "2": 5.887,
+        "4": 6.016
+      },
+      "ratios": {
+        "2": 0.7366116116116116,
+        "4": 0.7527527527527528
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#29",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.21,
+      "parallel_ms": {
+        "2": 16.175,
+        "4": 15.833
+      },
+      "ratios": {
+        "2": 0.8420093701197293,
+        "4": 0.8242061426340448
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#30",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 25.602,
+      "parallel_ms": {
+        "2": 23.031,
+        "4": 23.009
+      },
+      "ratios": {
+        "2": 0.8995781579564096,
+        "4": 0.8987188500898368
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#31",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Validation/validation.js,client/src/locales/en.json",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.003,
+      "parallel_ms": {
+        "2": 12.957,
+        "4": 13.056
+      },
+      "ratios": {
+        "2": 0.6818397095195495,
+        "4": 0.6870494132505394
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#33",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read_diff"
+      ],
+      "serial_ms": 18.762,
+      "parallel_ms": {
+        "2": 18.794,
+        "4": 18.849
+      },
+      "ratios": {
+        "2": 1.0017055750986035,
+        "4": 1.0046370322993283
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "02ad706a-0d64-4739-bed4-771add2797f0#36",
+      "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+      "file_path": "client/src/Components/Table/index.jsx,client/src/Pages/Incidents/Components/IncidentTable/index.jsx,client/src/Pages/Logs/Queue/components/JobTable/index.jsx",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 9.854,
+      "parallel_ms": {
+        "2": 6.467,
+        "4": 6.283
+      },
+      "ratios": {
+        "2": 0.6562817130099452,
+        "4": 0.6376090927542116
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#2",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/agent/service.py,examples/custom-functions/file_upload.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.543,
+      "parallel_ms": {
+        "2": 2.383,
+        "4": 2.385
+      },
+      "ratios": {
+        "2": 0.5245432533568126,
+        "4": 0.5249834910851859
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#5",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 4,
+      "tools": [
+        "file_read",
+        "file_read",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 17.476,
+      "parallel_ms": {
+        "2": 9.426,
+        "4": 7.864
+      },
+      "ratios": {
+        "2": 0.5393682764934769,
+        "4": 0.4499885557335775
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#6",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 10.909,
+      "parallel_ms": {
+        "2": 7.708,
+        "4": 7.569
+      },
+      "ratios": {
+        "2": 0.7065725547712898,
+        "4": 0.6938307819231826
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#7",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.703,
+      "parallel_ms": {
+        "2": 1.416,
+        "4": 1.536
+      },
+      "ratios": {
+        "2": 0.5238623751387348,
+        "4": 0.5682574916759157
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#17",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.622,
+      "parallel_ms": {
+        "2": 1.453,
+        "4": 1.408
+      },
+      "ratios": {
+        "2": 0.5541571319603357,
+        "4": 0.5369946605644547
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#18",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.197,
+      "parallel_ms": {
+        "2": 10.623,
+        "4": 10.547
+      },
+      "ratios": {
+        "2": 0.5259692033470317,
+        "4": 0.522206268257662
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#19",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 11.611,
+      "parallel_ms": {
+        "2": 9.921,
+        "4": 10.009
+      },
+      "ratios": {
+        "2": 0.8544483679269657,
+        "4": 0.862027387821893
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#20",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "file_read_diff",
+        "file_read"
+      ],
+      "serial_ms": 1.218,
+      "parallel_ms": {
+        "2": 1.307,
+        "4": 1.284
+      },
+      "ratios": {
+        "2": 1.0730706075533663,
+        "4": 1.0541871921182266
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#21",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.032,
+      "parallel_ms": {
+        "2": 11.263,
+        "4": 10.673
+      },
+      "ratios": {
+        "2": 0.5622503993610224,
+        "4": 0.5327975239616614
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "722a697b-f4ee-4743-93c2-4309d897237b#22",
+      "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/chrome.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.402,
+      "parallel_ms": {
+        "2": 2.953,
+        "4": 2.995
+      },
+      "ratios": {
+        "2": 0.6708314402544298,
+        "4": 0.6803725579282145
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#2",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.596,
+      "parallel_ms": {
+        "2": 1.384,
+        "4": 1.338
+      },
+      "ratios": {
+        "2": 0.5331278890600923,
+        "4": 0.5154083204930663
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#3",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 7.904,
+      "parallel_ms": {
+        "2": 6.625,
+        "4": 6.637
+      },
+      "ratios": {
+        "2": 0.8381831983805668,
+        "4": 0.8397014170040485
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#4",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.152,
+      "parallel_ms": {
+        "2": 2.83,
+        "4": 3.005
+      },
+      "ratios": {
+        "2": 0.6815992292870906,
+        "4": 0.723747591522158
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#5",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.454,
+      "parallel_ms": {
+        "2": 2.963,
+        "4": 3.119
+      },
+      "ratios": {
+        "2": 0.665244723843736,
+        "4": 0.7002694207453974
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#11",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.543,
+      "parallel_ms": {
+        "2": 1.369,
+        "4": 1.349
+      },
+      "ratios": {
+        "2": 0.5383405426661423,
+        "4": 0.5304758159653952
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#12",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 14.455,
+      "parallel_ms": {
+        "2": 10.851,
+        "4": 10.509
+      },
+      "ratios": {
+        "2": 0.750674507090972,
+        "4": 0.7270148737461086
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#13",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 18.69,
+      "parallel_ms": {
+        "2": 16.94,
+        "4": 16.762
+      },
+      "ratios": {
+        "2": 0.9063670411985019,
+        "4": 0.8968432316746923
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#15",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 33.681,
+      "parallel_ms": {
+        "2": 18.115,
+        "4": 18.584
+      },
+      "ratios": {
+        "2": 0.5378403254060152,
+        "4": 0.5517650901101512
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#17",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 23.034,
+      "parallel_ms": {
+        "2": 17.234,
+        "4": 17.036
+      },
+      "ratios": {
+        "2": 0.7481983155335592,
+        "4": 0.7396023269948773
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "6b22bced-4bf5-4bd9-a6a0-8dd1ec9fdd70#19",
+      "instance_id": "browser-use__browser-use-pr3172@72f1585",
+      "file_path": "browser_use/llm/google/chat.py",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "file_find"
+      ],
+      "serial_ms": 2.964,
+      "parallel_ms": {
+        "2": 1.715,
+        "4": 1.626
+      },
+      "ratios": {
+        "2": 0.5786099865047234,
+        "4": 0.548582995951417
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#2",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "pyproject.toml",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 12.119,
+      "parallel_ms": {
+        "2": 10.169,
+        "4": 10.457
+      },
+      "ratios": {
+        "2": 0.839095634953379,
+        "4": 0.8628599719448801
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#3",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/controller/registry/views.py,browser_use/controller/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read_diff",
+        "code_search"
+      ],
+      "serial_ms": 10.005,
+      "parallel_ms": {
+        "2": 10.058,
+        "4": 9.995
+      },
+      "ratios": {
+        "2": 1.0052973513243377,
+        "4": 0.9990004997501247
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#4",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 11.787,
+      "parallel_ms": {
+        "2": 10.189,
+        "4": 10.057
+      },
+      "ratios": {
+        "2": 0.864426911003648,
+        "4": 0.8532281326885551
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#6",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.732,
+      "parallel_ms": {
+        "2": 1.587,
+        "4": 1.489
+      },
+      "ratios": {
+        "2": 0.5808931185944363,
+        "4": 0.5450219619326501
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#7",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/controller/registry/views.py,browser_use/controller/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 13.207,
+      "parallel_ms": {
+        "2": 10.664,
+        "4": 10.805
+      },
+      "ratios": {
+        "2": 0.8074505943817671,
+        "4": 0.8181267509653971
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#10",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/controller/registry/views.py,browser_use/controller/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.6,
+      "parallel_ms": {
+        "2": 3.464,
+        "4": 3.191
+      },
+      "ratios": {
+        "2": 0.7530434782608696,
+        "4": 0.693695652173913
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#12",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 12.442,
+      "parallel_ms": {
+        "2": 11.247,
+        "4": 11.8
+      },
+      "ratios": {
+        "2": 0.9039543481755344,
+        "4": 0.9484005786850989
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#15",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 11.311,
+      "parallel_ms": {
+        "2": 9.993,
+        "4": 9.914
+      },
+      "ratios": {
+        "2": 0.8834762620457962,
+        "4": 0.876491910529573
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#18",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "pyproject.toml",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 11.967,
+      "parallel_ms": {
+        "2": 10.509,
+        "4": 10.514
+      },
+      "ratios": {
+        "2": 0.8781649536224617,
+        "4": 0.8785827692821926
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#19",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "pyproject.toml",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read_diff"
+      ],
+      "serial_ms": 13.479,
+      "parallel_ms": {
+        "2": 13.392,
+        "4": 13.114
+      },
+      "ratios": {
+        "2": 0.9935455152459381,
+        "4": 0.972920839824913
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#20",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 9.229,
+      "parallel_ms": {
+        "2": 5.933,
+        "4": 6.024
+      },
+      "ratios": {
+        "2": 0.6428648824358002,
+        "4": 0.6527251056452488
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#22",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 12.388,
+      "parallel_ms": {
+        "2": 10.483,
+        "4": 10.105
+      },
+      "ratios": {
+        "2": 0.846222150468195,
+        "4": 0.8157087504036165
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#24",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.926,
+      "parallel_ms": {
+        "2": 4.629,
+        "4": 4.741
+      },
+      "ratios": {
+        "2": 0.5185973560385391,
+        "4": 0.5311449697512883
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#25",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.139,
+      "parallel_ms": {
+        "2": 1.974,
+        "4": 1.634
+      },
+      "ratios": {
+        "2": 0.6288626951258363,
+        "4": 0.5205479452054794
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#26",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/agent/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 3.953,
+      "parallel_ms": {
+        "2": 2.722,
+        "4": 2.813
+      },
+      "ratios": {
+        "2": 0.688590943587149,
+        "4": 0.7116114343536555
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#28",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 6.09,
+      "parallel_ms": {
+        "2": 4.474,
+        "4": 4.441
+      },
+      "ratios": {
+        "2": 0.7346469622331692,
+        "4": 0.7292282430213465
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#32",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.376,
+      "parallel_ms": {
+        "2": 10.67,
+        "4": 11.445
+      },
+      "ratios": {
+        "2": 0.5236552807224185,
+        "4": 0.5616902237926973
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#34",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 13.297,
+      "parallel_ms": {
+        "2": 9.037,
+        "4": 9.178
+      },
+      "ratios": {
+        "2": 0.6796269835301196,
+        "4": 0.6902308791456719
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#36",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 6.055,
+      "parallel_ms": {
+        "2": 4.71,
+        "4": 4.422
+      },
+      "ratios": {
+        "2": 0.7778695293146161,
+        "4": 0.7303055326176713
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "65451a71-7359-4d42-a40c-8349a1c1bec6#39",
+      "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+      "file_path": "browser_use/browser/browser.py,browser_use/browser/context.py,browser_use/browser/dolphin_service.py,browser_use/dom/service.py",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.864,
+      "parallel_ms": {
+        "2": 4.792,
+        "4": 4.753
+      },
+      "ratios": {
+        "2": 0.5406137184115523,
+        "4": 0.5362138989169675
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "8847e989-b38e-45c9-bac7-9794914cf295#1",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "file_path": "src/api/providers/deepseek.ts,src/api/providers/openai.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.86,
+      "parallel_ms": {
+        "2": 1.588,
+        "4": 1.41
+      },
+      "ratios": {
+        "2": 0.5552447552447553,
+        "4": 0.493006993006993
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "8847e989-b38e-45c9-bac7-9794914cf295#2",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "file_path": "src/api/providers/deepseek.ts,src/api/providers/openai.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 30.862,
+      "parallel_ms": {
+        "2": 16.042,
+        "4": 15.993
+      },
+      "ratios": {
+        "2": 0.5197978096040439,
+        "4": 0.5182100965588751
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "8847e989-b38e-45c9-bac7-9794914cf295#8",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "file_path": "src/api/providers/deepseek.ts,src/api/providers/openai.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.538,
+      "parallel_ms": {
+        "2": 1.367,
+        "4": 1.34
+      },
+      "ratios": {
+        "2": 0.5386130811662727,
+        "4": 0.5279747832939323
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "8847e989-b38e-45c9-bac7-9794914cf295#9",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "file_path": "src/api/providers/deepseek.ts,src/api/providers/openai.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 30.209,
+      "parallel_ms": {
+        "2": 16.553,
+        "4": 15.971
+      },
+      "ratios": {
+        "2": 0.5479492866364328,
+        "4": 0.5286835049157536
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "8847e989-b38e-45c9-bac7-9794914cf295#10",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "file_path": "src/api/providers/deepseek.ts,src/api/providers/openai.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.785,
+      "parallel_ms": {
+        "2": 1.577,
+        "4": 1.809
+      },
+      "ratios": {
+        "2": 0.5662477558348294,
+        "4": 0.6495511669658887
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "8847e989-b38e-45c9-bac7-9794914cf295#11",
+      "instance_id": "cline__cline-pr1808@cb4d5c9",
+      "file_path": "src/api/providers/deepseek.ts,src/api/providers/openai.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 11.277,
+      "parallel_ms": {
+        "2": 9.16,
+        "4": 9.329
+      },
+      "ratios": {
+        "2": 0.8122727675800302,
+        "4": 0.8272590227897492
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#1",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.687,
+      "parallel_ms": {
+        "2": 1.614,
+        "4": 1.549
+      },
+      "ratios": {
+        "2": 0.6006698920729439,
+        "4": 0.5764793449944176
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#2",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 14.823,
+      "parallel_ms": {
+        "2": 13.018,
+        "4": 13.075
+      },
+      "ratios": {
+        "2": 0.8782297780476287,
+        "4": 0.8820751534777035
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#3",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 26.601,
+      "parallel_ms": {
+        "2": 14.832,
+        "4": 14.524
+      },
+      "ratios": {
+        "2": 0.5575730235705425,
+        "4": 0.5459945114845306
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#6",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "file_read"
+      ],
+      "serial_ms": 2.694,
+      "parallel_ms": {
+        "2": 1.443,
+        "4": 1.557
+      },
+      "ratios": {
+        "2": 0.5356347438752784,
+        "4": 0.5779510022271714
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#7",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 14.364,
+      "parallel_ms": {
+        "2": 12.694,
+        "4": 12.735
+      },
+      "ratios": {
+        "2": 0.8837371205792258,
+        "4": 0.8865914786967418
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#11",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.599,
+      "parallel_ms": {
+        "2": 1.365,
+        "4": 1.467
+      },
+      "ratios": {
+        "2": 0.5252020007695267,
+        "4": 0.5644478645632935
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#14",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 7.533,
+      "parallel_ms": {
+        "2": 4.88,
+        "4": 4.795
+      },
+      "ratios": {
+        "2": 0.6478162750564184,
+        "4": 0.6365325899376079
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#15",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 4.645,
+      "parallel_ms": {
+        "2": 2.951,
+        "4": 2.853
+      },
+      "ratios": {
+        "2": 0.6353067814854683,
+        "4": 0.6142088266953715
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#16",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 23.181,
+      "parallel_ms": {
+        "2": 13.93,
+        "4": 13.697
+      },
+      "ratios": {
+        "2": 0.6009231698373668,
+        "4": 0.5908718346922047
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#17",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.437,
+      "parallel_ms": {
+        "2": 3.56,
+        "4": 3.486
+      },
+      "ratios": {
+        "2": 0.5530526642846046,
+        "4": 0.5415566257573404
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "0429ffe2-570f-4fb4-ae27-0fad6d1bb51c#20",
+      "instance_id": "cline__cline-pr2347@7d18fb9",
+      "file_path": "package.json,src/integrations/editor/DiffViewProvider.ts,src/integrations/misc/extract-text.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 4.279,
+      "parallel_ms": {
+        "2": 3.109,
+        "4": 2.925
+      },
+      "ratios": {
+        "2": 0.7265716288852536,
+        "4": 0.683570927786866
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#5",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.703,
+      "parallel_ms": {
+        "2": 3.133,
+        "4": 3.308
+      },
+      "ratios": {
+        "2": 0.6661705294492877,
+        "4": 0.7033808207527109
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#6",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.748,
+      "parallel_ms": {
+        "2": 1.49,
+        "4": 1.597
+      },
+      "ratios": {
+        "2": 0.5422125181950509,
+        "4": 0.5811499272197962
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#7",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.747,
+      "parallel_ms": {
+        "2": 1.433,
+        "4": 1.45
+      },
+      "ratios": {
+        "2": 0.5216599927193302,
+        "4": 0.5278485620677102
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#8",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 37.842,
+      "parallel_ms": {
+        "2": 20.794,
+        "4": 21.585
+      },
+      "ratios": {
+        "2": 0.5494952698060357,
+        "4": 0.5703979705089584
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#9",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 30.938,
+      "parallel_ms": {
+        "2": 29.628,
+        "4": 29.896
+      },
+      "ratios": {
+        "2": 0.9576572499838387,
+        "4": 0.966319736246687
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#11",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.29,
+      "parallel_ms": {
+        "2": 1.396,
+        "4": 2.016
+      },
+      "ratios": {
+        "2": 0.3254079254079254,
+        "4": 0.4699300699300699
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#15",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.147,
+      "parallel_ms": {
+        "2": 1.833,
+        "4": 1.53
+      },
+      "ratios": {
+        "2": 0.5824594852240229,
+        "4": 0.48617731172545287
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#16",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.534,
+      "parallel_ms": {
+        "2": 1.345,
+        "4": 1.381
+      },
+      "ratios": {
+        "2": 0.5307813733228098,
+        "4": 0.5449881610102605
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#17",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 38.2,
+      "parallel_ms": {
+        "2": 29.141,
+        "4": 28.229
+      },
+      "ratios": {
+        "2": 0.7628534031413612,
+        "4": 0.738979057591623
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#18",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 5.051,
+      "parallel_ms": {
+        "2": 3.017,
+        "4": 2.973
+      },
+      "ratios": {
+        "2": 0.5973074638685408,
+        "4": 0.5885963175608789
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#19",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.659,
+      "parallel_ms": {
+        "2": 1.39,
+        "4": 1.333
+      },
+      "ratios": {
+        "2": 0.52275291462956,
+        "4": 0.5013162843174126
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#20",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 12.897,
+      "parallel_ms": {
+        "2": 7.034,
+        "4": 7.169
+      },
+      "ratios": {
+        "2": 0.5453981546095991,
+        "4": 0.5558657052027602
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#21",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 5.909,
+      "parallel_ms": {
+        "2": 3,
+        "4": 3.011
+      },
+      "ratios": {
+        "2": 0.5077001184633609,
+        "4": 0.5095616855643933
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#22",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 28.476,
+      "parallel_ms": {
+        "2": 27.509,
+        "4": 27.416
+      },
+      "ratios": {
+        "2": 0.9660415788734373,
+        "4": 0.9627756707402726
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "130fba91-fde6-451f-9d73-20a10239eff6#23",
+      "instance_id": "cline__cline-pr4676@d0a8db8",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/storage/state.ts,webview-ui/src/components/settings/utils/useApiConfigurationHandlers.ts",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 29.205,
+      "parallel_ms": {
+        "2": 27.199,
+        "4": 27.694
+      },
+      "ratios": {
+        "2": 0.9313131313131314,
+        "4": 0.9482622838555043
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#1",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.766,
+      "parallel_ms": {
+        "2": 1.638,
+        "4": 1.527
+      },
+      "ratios": {
+        "2": 0.5921908893709327,
+        "4": 0.5520607375271149
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#2",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 32.463,
+      "parallel_ms": {
+        "2": 30.468,
+        "4": 29.89
+      },
+      "ratios": {
+        "2": 0.9385454209407633,
+        "4": 0.9207405353787389
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#3",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 29.187,
+      "parallel_ms": {
+        "2": 27.484,
+        "4": 27.987
+      },
+      "ratios": {
+        "2": 0.9416521053893857,
+        "4": 0.9588858053242881
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#4",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 29.37,
+      "parallel_ms": {
+        "2": 27.769,
+        "4": 27.78
+      },
+      "ratios": {
+        "2": 0.9454885938032005,
+        "4": 0.9458631256384066
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#8",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.881,
+      "parallel_ms": {
+        "2": 1.56,
+        "4": 1.635
+      },
+      "ratios": {
+        "2": 0.541478653245401,
+        "4": 0.567511280805276
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#9",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 57.216,
+      "parallel_ms": {
+        "2": 30.77,
+        "4": 31.804
+      },
+      "ratios": {
+        "2": 0.5377866331096197,
+        "4": 0.5558585011185682
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#10",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 29.051,
+      "parallel_ms": {
+        "2": 27.35,
+        "4": 27.402
+      },
+      "ratios": {
+        "2": 0.9414477986988401,
+        "4": 0.9432377542941724
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#11",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 55.129,
+      "parallel_ms": {
+        "2": 31.276,
+        "4": 32.347
+      },
+      "ratios": {
+        "2": 0.567323913004045,
+        "4": 0.5867510747519454
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#12",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 14.437,
+      "parallel_ms": {
+        "2": 10.546,
+        "4": 10.058
+      },
+      "ratios": {
+        "2": 0.7304841726120385,
+        "4": 0.6966821361778763
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c8189543-ecd0-4129-853b-3b56f0b21a02#14",
+      "instance_id": "cline__cline-pr4786@2195a68",
+      "file_path": "src/core/controller/index.ts,src/extension.ts,src/services/auth/AuthService.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.739,
+      "parallel_ms": {
+        "2": 1.404,
+        "4": 1.398
+      },
+      "ratios": {
+        "2": 0.5125958378970427,
+        "4": 0.5104052573932092
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#1",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 17.883,
+      "parallel_ms": {
+        "2": 14.85,
+        "4": 15.308
+      },
+      "ratios": {
+        "2": 0.8303975842979366,
+        "4": 0.8560084996924454
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#2",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.174,
+      "parallel_ms": {
+        "2": 15.277,
+        "4": 14.974
+      },
+      "ratios": {
+        "2": 0.796756023782205,
+        "4": 0.780953374361114
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#3",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.931,
+      "parallel_ms": {
+        "2": 2.62,
+        "4": 2.689
+      },
+      "ratios": {
+        "2": 0.6664970745357416,
+        "4": 0.684049860086492
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#7",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 5.088,
+      "parallel_ms": {
+        "2": 2.684,
+        "4": 2.782
+      },
+      "ratios": {
+        "2": 0.5275157232704403,
+        "4": 0.5467767295597484
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#11",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 18.018,
+      "parallel_ms": {
+        "2": 15.578,
+        "4": 15.241
+      },
+      "ratios": {
+        "2": 0.8645798645798645,
+        "4": 0.8458763458763459
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#12",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 16.842,
+      "parallel_ms": {
+        "2": 15.086,
+        "4": 14.772
+      },
+      "ratios": {
+        "2": 0.8957368483553023,
+        "4": 0.8770929818311365
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#13",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.175,
+      "parallel_ms": {
+        "2": 2.879,
+        "4": 2.971
+      },
+      "ratios": {
+        "2": 0.6895808383233534,
+        "4": 0.711616766467066
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#14",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.999,
+      "parallel_ms": {
+        "2": 2.7,
+        "4": 2.6
+      },
+      "ratios": {
+        "2": 0.6751687921980495,
+        "4": 0.6501625406351588
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#15",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 5.3,
+      "parallel_ms": {
+        "2": 2.843,
+        "4": 2.874
+      },
+      "ratios": {
+        "2": 0.5364150943396226,
+        "4": 0.5422641509433963
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#17",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.493,
+      "parallel_ms": {
+        "2": 14.934,
+        "4": 15.218
+      },
+      "ratios": {
+        "2": 0.7287366417801201,
+        "4": 0.7425950324501049
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#19",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.939,
+      "parallel_ms": {
+        "2": 11.079,
+        "4": 11.114
+      },
+      "ratios": {
+        "2": 0.5556447163849741,
+        "4": 0.5574000702141532
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#21",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 16.865,
+      "parallel_ms": {
+        "2": 10.584,
+        "4": 10.639
+      },
+      "ratios": {
+        "2": 0.6275718944559739,
+        "4": 0.6308330862733472
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#23",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 17.785,
+      "parallel_ms": {
+        "2": 9.67,
+        "4": 9.607
+      },
+      "ratios": {
+        "2": 0.5437166151251054,
+        "4": 0.5401743041889232
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "47d34930-a170-4bb2-b646-64c858b4b04a#25",
+      "instance_id": "cline__cline-pr5177@419534c",
+      "file_path": "src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.966,
+      "parallel_ms": {
+        "2": 2.637,
+        "4": 2.644
+      },
+      "ratios": {
+        "2": 0.6649016641452344,
+        "4": 0.6666666666666666
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#2",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 3,
+      "tools": [
+        "code_search",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 67.615,
+      "parallel_ms": {
+        "2": 38.435,
+        "4": 35.215
+      },
+      "ratios": {
+        "2": 0.5684389558529913,
+        "4": 0.5208163868963989
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#3",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/api/index.ts,src/api/providers/cline.ts,src/api/providers/gemini.ts,src/api/providers/litellm.ts,src/api/providers/vertex.ts,src/shared/api.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.265,
+      "parallel_ms": {
+        "2": 4.659,
+        "4": 4.406
+      },
+      "ratios": {
+        "2": 0.5637023593466424,
+        "4": 0.5330913490623109
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#4",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.362,
+      "parallel_ms": {
+        "2": 4.439,
+        "4": 4.504
+      },
+      "ratios": {
+        "2": 0.5308538627122698,
+        "4": 0.5386271226979191
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#5",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 4,
+      "tools": [
+        "code_search",
+        "code_search",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 128.829,
+      "parallel_ms": {
+        "2": 73.01,
+        "4": 44.946
+      },
+      "ratios": {
+        "2": 0.5667202260360633,
+        "4": 0.3488810749132571
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#6",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/api/index.ts,src/api/providers/cline.ts,src/api/providers/gemini.ts,src/api/providers/litellm.ts,src/api/providers/vertex.ts,src/shared/api.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 31.984,
+      "parallel_ms": {
+        "2": 17.442,
+        "4": 17.784
+      },
+      "ratios": {
+        "2": 0.5453351675837919,
+        "4": 0.5560280140070034
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#7",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 64.864,
+      "parallel_ms": {
+        "2": 36.634,
+        "4": 35.702
+      },
+      "ratios": {
+        "2": 0.5647816970892945,
+        "4": 0.5504131721756289
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#8",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.448,
+      "parallel_ms": {
+        "2": 1.876,
+        "4": 1.93
+      },
+      "ratios": {
+        "2": 0.5440835266821346,
+        "4": 0.5597447795823666
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#9",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 7.817,
+      "parallel_ms": {
+        "2": 4.555,
+        "4": 3.422
+      },
+      "ratios": {
+        "2": 0.5827043622873225,
+        "4": 0.43776384802353846
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#10",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 6.691,
+      "parallel_ms": {
+        "2": 4.657,
+        "4": 4.586
+      },
+      "ratios": {
+        "2": 0.696009565087431,
+        "4": 0.6853982962188014
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#11",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 6.36,
+      "parallel_ms": {
+        "2": 3.617,
+        "4": 3.689
+      },
+      "ratios": {
+        "2": 0.5687106918238993,
+        "4": 0.5800314465408805
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#12",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.272,
+      "parallel_ms": {
+        "2": 3.59,
+        "4": 3.587
+      },
+      "ratios": {
+        "2": 0.5723852040816326,
+        "4": 0.571906887755102
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#13",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.099,
+      "parallel_ms": {
+        "2": 1.655,
+        "4": 1.937
+      },
+      "ratios": {
+        "2": 0.5340432397547595,
+        "4": 0.6250403355921265
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#14",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 3,
+      "tools": [
+        "code_search",
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 36.619,
+      "parallel_ms": {
+        "2": 33.587,
+        "4": 32.185
+      },
+      "ratios": {
+        "2": 0.917201452797728,
+        "4": 0.8789153171850679
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#15",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.496,
+      "parallel_ms": {
+        "2": 2.845,
+        "4": 2.83
+      },
+      "ratios": {
+        "2": 0.6327846975088968,
+        "4": 0.6294483985765124
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#16",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/api/index.ts,src/api/providers/cline.ts,src/api/providers/gemini.ts,src/api/providers/litellm.ts,src/api/providers/vertex.ts,src/shared/api.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.684,
+      "parallel_ms": {
+        "2": 1.461,
+        "4": 1.384
+      },
+      "ratios": {
+        "2": 0.5443368107302533,
+        "4": 0.5156482861400894
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#17",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.572,
+      "parallel_ms": {
+        "2": 4.484,
+        "4": 4.23
+      },
+      "ratios": {
+        "2": 0.5230984601026599,
+        "4": 0.49346710219318723
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#18",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.785,
+      "parallel_ms": {
+        "2": 2.947,
+        "4": 3.154
+      },
+      "ratios": {
+        "2": 0.6158829676071055,
+        "4": 0.6591431556948798
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#19",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 69.328,
+      "parallel_ms": {
+        "2": 38.023,
+        "4": 38.638
+      },
+      "ratios": {
+        "2": 0.5484508423724902,
+        "4": 0.557321717055158
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#20",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/api/index.ts,src/api/providers/cline.ts,src/api/providers/gemini.ts,src/api/providers/litellm.ts,src/api/providers/vertex.ts,src/shared/api.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.519,
+      "parallel_ms": {
+        "2": 2.966,
+        "4": 3.068
+      },
+      "ratios": {
+        "2": 0.6563398982075681,
+        "4": 0.6789112635538836
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#21",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.832,
+      "parallel_ms": {
+        "2": 2.917,
+        "4": 2.983
+      },
+      "ratios": {
+        "2": 0.603683774834437,
+        "4": 0.6173427152317881
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#22",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 5.925,
+      "parallel_ms": {
+        "2": 3.366,
+        "4": 3.026
+      },
+      "ratios": {
+        "2": 0.5681012658227849,
+        "4": 0.510717299578059
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#23",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/api/index.ts,src/api/providers/cline.ts,src/api/providers/gemini.ts,src/api/providers/litellm.ts,src/api/providers/vertex.ts,src/shared/api.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.634,
+      "parallel_ms": {
+        "2": 1.474,
+        "4": 1.446
+      },
+      "ratios": {
+        "2": 0.5596051632498101,
+        "4": 0.5489749430523918
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#24",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 4.945,
+      "parallel_ms": {
+        "2": 3.032,
+        "4": 2.892
+      },
+      "ratios": {
+        "2": 0.6131445904954499,
+        "4": 0.5848331648129423
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#25",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.716,
+      "parallel_ms": {
+        "2": 2.96,
+        "4": 3.168
+      },
+      "ratios": {
+        "2": 0.6276505513146734,
+        "4": 0.6717557251908397
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#26",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.11,
+      "parallel_ms": {
+        "2": 4.848,
+        "4": 4.797
+      },
+      "ratios": {
+        "2": 0.5977805178791615,
+        "4": 0.5914919852034526
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#27",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 36.777,
+      "parallel_ms": {
+        "2": 33.64,
+        "4": 35.351
+      },
+      "ratios": {
+        "2": 0.9147021236098648,
+        "4": 0.9612257661038148
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#28",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 8.975,
+      "parallel_ms": {
+        "2": 4.783,
+        "4": 4.667
+      },
+      "ratios": {
+        "2": 0.532924791086351,
+        "4": 0.52
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#30",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/api/index.ts,src/api/providers/cline.ts,src/api/providers/gemini.ts,src/api/providers/litellm.ts,src/api/providers/vertex.ts,src/shared/api.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 43.937,
+      "parallel_ms": {
+        "2": 27.196,
+        "4": 28.779
+      },
+      "ratios": {
+        "2": 0.6189771718597082,
+        "4": 0.6550060313630881
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#31",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 35.659,
+      "parallel_ms": {
+        "2": 33.124,
+        "4": 32.759
+      },
+      "ratios": {
+        "2": 0.9289099526066351,
+        "4": 0.9186741075184386
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#33",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/index.ts,src/core/controller/models/refreshGroqModels.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.209,
+      "parallel_ms": {
+        "2": 3.197,
+        "4": 3.192
+      },
+      "ratios": {
+        "2": 0.5148977291029152,
+        "4": 0.5140924464487036
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#34",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/models/updateApiConfigurationProto.ts,src/core/controller/state/updateSettings.ts,src/shared/proto-conversions/models/api-configuration-conversion.ts,src/shared/proto-conversions/state/settings-conversion.ts",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 5.326,
+      "parallel_ms": {
+        "2": 3.053,
+        "4": 3.011
+      },
+      "ratios": {
+        "2": 0.5732256853173113,
+        "4": 0.5653398422831394
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "34268b89-2743-4ac6-9777-16abb739558d#36",
+      "instance_id": "cline__cline-pr5524@ca7f02b",
+      "file_path": "src/core/controller/task/taskFeedback.ts,src/core/task/ToolExecutor.ts,src/core/task/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 6.122,
+      "parallel_ms": {
+        "2": 3.809,
+        "4": 3.701
+      },
+      "ratios": {
+        "2": 0.6221822933681803,
+        "4": 0.6045409996733094
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#3",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 37.105,
+      "parallel_ms": {
+        "2": 35.078,
+        "4": 36.077
+      },
+      "ratios": {
+        "2": 0.9453712437676864,
+        "4": 0.9722948389704892
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#4",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.658,
+      "parallel_ms": {
+        "2": 1.425,
+        "4": 1.432
+      },
+      "ratios": {
+        "2": 0.536117381489842,
+        "4": 0.5387509405568096
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#6",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.652,
+      "parallel_ms": {
+        "2": 3.528,
+        "4": 3.412
+      },
+      "ratios": {
+        "2": 0.5303668069753458,
+        "4": 0.512928442573662
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#7",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_find"
+      ],
+      "serial_ms": 3.667,
+      "parallel_ms": {
+        "2": 2.279,
+        "4": 2.283
+      },
+      "ratios": {
+        "2": 0.6214889555494955,
+        "4": 0.6225797654758658
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#10",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.298,
+      "parallel_ms": {
+        "2": 2.826,
+        "4": 2.915
+      },
+      "ratios": {
+        "2": 0.657515123313169,
+        "4": 0.6782224290367613
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#11",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 7.267,
+      "parallel_ms": {
+        "2": 3.784,
+        "4": 3.862
+      },
+      "ratios": {
+        "2": 0.5207100591715976,
+        "4": 0.5314435117655153
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#18",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.134,
+      "parallel_ms": {
+        "2": 2.514,
+        "4": 2.817
+      },
+      "ratios": {
+        "2": 0.6081277213352684,
+        "4": 0.681422351233672
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#19",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 27.822,
+      "parallel_ms": {
+        "2": 22.949,
+        "4": 23.134
+      },
+      "ratios": {
+        "2": 0.824850837466753,
+        "4": 0.8315002515994537
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#20",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 5.602,
+      "parallel_ms": {
+        "2": 4.291,
+        "4": 3.075
+      },
+      "ratios": {
+        "2": 0.7659764369867904,
+        "4": 0.5489111031774366
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#21",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 5.75,
+      "parallel_ms": {
+        "2": 3.134,
+        "4": 3.005
+      },
+      "ratios": {
+        "2": 0.5450434782608695,
+        "4": 0.5226086956521739
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "10a5f003-dda3-43ce-8aaa-e64cc5fad0f4#25",
+      "instance_id": "cline__cline-pr5955@f098af0",
+      "file_path": "src/core/task/index.ts,src/integrations/terminal/TerminalProcess.ts,src/services/telemetry/TelemetryService.ts,src/services/telemetry/index.ts",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 25.398,
+      "parallel_ms": {
+        "2": 13.972,
+        "4": 14.173
+      },
+      "ratios": {
+        "2": 0.5501220568548705,
+        "4": 0.5580360658319553
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#2",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 309.223,
+      "parallel_ms": {
+        "2": 165.363,
+        "4": 177.121
+      },
+      "ratios": {
+        "2": 0.5347694058980088,
+        "4": 0.5727937443204418
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#3",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-server/src/ReactFizzServer.js,packages/react/src/ReactClient.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.391,
+      "parallel_ms": {
+        "2": 3.511,
+        "4": 3.403
+      },
+      "ratios": {
+        "2": 0.5493662963542482,
+        "4": 0.5324675324675324
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#4",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-devtools-shared/src/backend/fiber/renderer.js,packages/react-devtools-shared/src/backend/types.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 5.347,
+      "parallel_ms": {
+        "2": 2.853,
+        "4": 3.144
+      },
+      "ratios": {
+        "2": 0.5335702262951187,
+        "4": 0.587993267252665
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#6",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-server/src/ReactFizzServer.js,packages/react/src/ReactClient.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.845,
+      "parallel_ms": {
+        "2": 2.554,
+        "4": 2.54
+      },
+      "ratios": {
+        "2": 0.6642392717815344,
+        "4": 0.6605981794538361
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#8",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "file_read_diff",
+        "code_search"
+      ],
+      "serial_ms": 152.281,
+      "parallel_ms": {
+        "2": 161.862,
+        "4": 152.861
+      },
+      "ratios": {
+        "2": 1.062916581845404,
+        "4": 1.0038087483008384
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#9",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.681,
+      "parallel_ms": {
+        "2": 1.508,
+        "4": 1.449
+      },
+      "ratios": {
+        "2": 0.5624766878030586,
+        "4": 0.5404699738903395
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#10",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-reconciler/src/ReactFiber.js,packages/react-reconciler/src/ReactFiberBeginWork.js,packages/react-reconciler/src/ReactFiberCompleteWork.js,packages/react-reconciler/src/ReactWorkTags.js,packages/react-reconciler/src/getComponentNameFromFiber.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.047,
+      "parallel_ms": {
+        "2": 2.34,
+        "4": 2.345
+      },
+      "ratios": {
+        "2": 0.5782060785767235,
+        "4": 0.5794415616506055
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#11",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-devtools-shared/src/backend/fiber/renderer.js,packages/react-devtools-shared/src/backend/types.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.26,
+      "parallel_ms": {
+        "2": 2.795,
+        "4": 2.698
+      },
+      "ratios": {
+        "2": 0.6561032863849765,
+        "4": 0.6333333333333333
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#12",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-server/src/ReactFizzServer.js,packages/react/src/ReactClient.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 162.576,
+      "parallel_ms": {
+        "2": 146.982,
+        "4": 159.658
+      },
+      "ratios": {
+        "2": 0.9040817832890464,
+        "4": 0.9820514713118788
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#13",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 165.399,
+      "parallel_ms": {
+        "2": 149.693,
+        "4": 162.926
+      },
+      "ratios": {
+        "2": 0.9050417475317264,
+        "4": 0.9850482771963553
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#14",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-reconciler/src/ReactFiber.js,packages/react-reconciler/src/ReactFiberBeginWork.js,packages/react-reconciler/src/ReactFiberCompleteWork.js,packages/react-reconciler/src/ReactWorkTags.js,packages/react-reconciler/src/getComponentNameFromFiber.js",
+      "calls": 3,
+      "tools": [
+        "code_search",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 11.164,
+      "parallel_ms": {
+        "2": 7.069,
+        "4": 4.072
+      },
+      "ratios": {
+        "2": 0.6331959871013974,
+        "4": 0.3647438194195629
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#16",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-reconciler/src/ReactFiber.js,packages/react-reconciler/src/ReactFiberBeginWork.js,packages/react-reconciler/src/ReactFiberCompleteWork.js,packages/react-reconciler/src/ReactWorkTags.js,packages/react-reconciler/src/getComponentNameFromFiber.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.659,
+      "parallel_ms": {
+        "2": 2.436,
+        "4": 2.497
+      },
+      "ratios": {
+        "2": 0.522858982614295,
+        "4": 0.535951921013093
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#17",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read_diff"
+      ],
+      "serial_ms": 4.135,
+      "parallel_ms": {
+        "2": 3.987,
+        "4": 4.302
+      },
+      "ratios": {
+        "2": 0.9642079806529625,
+        "4": 1.0403869407496977
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#20",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-devtools-shared/src/backend/fiber/renderer.js,packages/react-devtools-shared/src/backend/types.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 22.309,
+      "parallel_ms": {
+        "2": 18.743,
+        "4": 18.829
+      },
+      "ratios": {
+        "2": 0.8401541978573669,
+        "4": 0.8440091442915415
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#21",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 9.19,
+      "parallel_ms": {
+        "2": 5.584,
+        "4": 5.557
+      },
+      "ratios": {
+        "2": 0.6076169749727965,
+        "4": 0.6046789989118608
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#23",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-devtools-shared/src/backend/fiber/renderer.js,packages/react-devtools-shared/src/backend/types.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 7.772,
+      "parallel_ms": {
+        "2": 4.521,
+        "4": 4.428
+      },
+      "ratios": {
+        "2": 0.5817035512094698,
+        "4": 0.5697375193000515
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#26",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-server/src/ReactFizzServer.js,packages/react/src/ReactClient.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 320.218,
+      "parallel_ms": {
+        "2": 164.612,
+        "4": 167.472
+      },
+      "ratios": {
+        "2": 0.5140622950614893,
+        "4": 0.5229937105346982
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#30",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-server/src/ReactFizzServer.js,packages/react/src/ReactClient.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 13.283,
+      "parallel_ms": {
+        "2": 7.875,
+        "4": 8.051
+      },
+      "ratios": {
+        "2": 0.5928630580441165,
+        "4": 0.606113076865166
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#32",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/shared/ReactSymbols.js,packages/shared/isValidElementType.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.559,
+      "parallel_ms": {
+        "2": 3.032,
+        "4": 3.028
+      },
+      "ratios": {
+        "2": 0.665058126782189,
+        "4": 0.6641807413906559
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "135dc846-aa10-48bc-aaf1-313b2a3c02e3#36",
+      "instance_id": "facebook__react-pr32499@b045f18",
+      "file_path": "packages/react-devtools-shared/src/backend/fiber/renderer.js,packages/react-devtools-shared/src/backend/types.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 21.734,
+      "parallel_ms": {
+        "2": 19.258,
+        "4": 18.934
+      },
+      "ratios": {
+        "2": 0.8860771141989509,
+        "4": 0.8711695960246618
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "307157dd-9e48-4087-a6ee-2d3c6a68ce10#2",
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "file_path": "packages/react-reconciler/src/ReactFiberHooks.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 338.371,
+      "parallel_ms": {
+        "2": 190.747,
+        "4": 169.016
+      },
+      "ratios": {
+        "2": 0.5637214773133632,
+        "4": 0.4994990705468258
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "307157dd-9e48-4087-a6ee-2d3c6a68ce10#3",
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "file_path": "packages/react-reconciler/src/ReactFiberHooks.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 329.921,
+      "parallel_ms": {
+        "2": 180.594,
+        "4": 188.227
+      },
+      "ratios": {
+        "2": 0.5473855862464044,
+        "4": 0.5705214278569718
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "307157dd-9e48-4087-a6ee-2d3c6a68ce10#4",
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "file_path": "packages/react-reconciler/src/ReactFiberHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 5.112,
+      "parallel_ms": {
+        "2": 2.993,
+        "4": 3.11
+      },
+      "ratios": {
+        "2": 0.5854851330203442,
+        "4": 0.6083724569640062
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "307157dd-9e48-4087-a6ee-2d3c6a68ce10#5",
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "file_path": "packages/react-reconciler/src/ReactFiberHooks.js",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 336.67,
+      "parallel_ms": {
+        "2": 169.905,
+        "4": 178.09
+      },
+      "ratios": {
+        "2": 0.5046633201651468,
+        "4": 0.528974960643954
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "307157dd-9e48-4087-a6ee-2d3c6a68ce10#12",
+      "instance_id": "facebook__react-pr33059@be58f26",
+      "file_path": "packages/react-reconciler/src/ReactFiberHooks.js",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 7.126,
+      "parallel_ms": {
+        "2": 4.294,
+        "4": 4.477
+      },
+      "ratios": {
+        "2": 0.6025820937412292,
+        "4": 0.6282626999719337
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#1",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.989,
+      "parallel_ms": {
+        "2": 2.678,
+        "4": 1.496
+      },
+      "ratios": {
+        "2": 0.6713462020556531,
+        "4": 0.3750313361744798
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#2",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 31.434,
+      "parallel_ms": {
+        "2": 16.905,
+        "4": 17.659
+      },
+      "ratios": {
+        "2": 0.5377934720366482,
+        "4": 0.561780237958898
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#3",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.967,
+      "parallel_ms": {
+        "2": 1.704,
+        "4": 1.694
+      },
+      "ratios": {
+        "2": 0.5743174924165824,
+        "4": 0.5709470845972362
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#4",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 49.099,
+      "parallel_ms": {
+        "2": 26.598,
+        "4": 26.409
+      },
+      "ratios": {
+        "2": 0.5417218273284589,
+        "4": 0.5378724617609321
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#6",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.293,
+      "parallel_ms": {
+        "2": 15.521,
+        "4": 15.455
+      },
+      "ratios": {
+        "2": 0.8044886746488364,
+        "4": 0.8010677447778988
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#7",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 33.553,
+      "parallel_ms": {
+        "2": 17.226,
+        "4": 17.16
+      },
+      "ratios": {
+        "2": 0.5133967156439067,
+        "4": 0.5114296784192174
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#12",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 4.916,
+      "parallel_ms": {
+        "2": 3.068,
+        "4": 1.79
+      },
+      "ratios": {
+        "2": 0.6240846216436127,
+        "4": 0.36411716842961755
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "c3a2618b-1ff6-4473-ac25-c1a4ccc1e00e#13",
+      "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+      "file_path": "pkg/gofr/handler.go,pkg/gofr/http/responder.go,pkg/gofr/http/response/response.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 58.218,
+      "parallel_ms": {
+        "2": 33.369,
+        "4": 33.319
+      },
+      "ratios": {
+        "2": 0.5731732453880243,
+        "4": 0.5723144044797142
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#2",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 24.463,
+      "parallel_ms": {
+        "2": 22.993,
+        "4": 23.062
+      },
+      "ratios": {
+        "2": 0.9399092507051464,
+        "4": 0.9427298368965377
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#3",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 24.905,
+      "parallel_ms": {
+        "2": 22.927,
+        "4": 23.137
+      },
+      "ratios": {
+        "2": 0.9205781971491668,
+        "4": 0.9290102389078498
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#4",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.429,
+      "parallel_ms": {
+        "2": 3.022,
+        "4": 3.058
+      },
+      "ratios": {
+        "2": 0.682321065703319,
+        "4": 0.6904493113569654
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#8",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 17.714,
+      "parallel_ms": {
+        "2": 16.448,
+        "4": 16.554
+      },
+      "ratios": {
+        "2": 0.9285311053404088,
+        "4": 0.9345150728237552
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#10",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 15.247,
+      "parallel_ms": {
+        "2": 13.444,
+        "4": 13.541
+      },
+      "ratios": {
+        "2": 0.8817472289630748,
+        "4": 0.8881091362235194
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#11",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.778,
+      "parallel_ms": {
+        "2": 3.375,
+        "4": 3.31
+      },
+      "ratios": {
+        "2": 0.7063624947676853,
+        "4": 0.6927584763499373
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#12",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 6.002,
+      "parallel_ms": {
+        "2": 3.04,
+        "4": 3.077
+      },
+      "ratios": {
+        "2": 0.5064978340553149,
+        "4": 0.5126624458513829
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#13",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 28.719,
+      "parallel_ms": {
+        "2": 16.512,
+        "4": 15.888
+      },
+      "ratios": {
+        "2": 0.5749503812806852,
+        "4": 0.5532226052439152
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "5fa91963-082f-48ad-85b4-6cd162809796#16",
+      "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+      "file_path": "pkg/gofr/datasource/mongo/mongo.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 19.356,
+      "parallel_ms": {
+        "2": 15.086,
+        "4": 15.186
+      },
+      "ratios": {
+        "2": 0.7793965695391609,
+        "4": 0.7845629262244265
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#1",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 48.437,
+      "parallel_ms": {
+        "2": 26.736,
+        "4": 25.63
+      },
+      "ratios": {
+        "2": 0.5519747300617297,
+        "4": 0.5291409459710552
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#2",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 3,
+      "tools": [
+        "file_read",
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 3.73,
+      "parallel_ms": {
+        "2": 2.644,
+        "4": 1.441
+      },
+      "ratios": {
+        "2": 0.7088471849865952,
+        "4": 0.3863270777479893
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#3",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 3,
+      "tools": [
+        "code_search",
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 71.156,
+      "parallel_ms": {
+        "2": 49.174,
+        "4": 28.809
+      },
+      "ratios": {
+        "2": 0.6910731350834785,
+        "4": 0.4048709876890213
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#4",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_find"
+      ],
+      "serial_ms": 6.654,
+      "parallel_ms": {
+        "2": 3.958,
+        "4": 3.615
+      },
+      "ratios": {
+        "2": 0.5948301773369402,
+        "4": 0.543282236248873
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#5",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.75,
+      "parallel_ms": {
+        "2": 1.535,
+        "4": 1.579
+      },
+      "ratios": {
+        "2": 0.5581818181818181,
+        "4": 0.5741818181818181
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#6",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.803,
+      "parallel_ms": {
+        "2": 1.408,
+        "4": 1.449
+      },
+      "ratios": {
+        "2": 0.5023189439885837,
+        "4": 0.5169461291473422
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#7",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 48.36,
+      "parallel_ms": {
+        "2": 26.393,
+        "4": 27.021
+      },
+      "ratios": {
+        "2": 0.545760959470637,
+        "4": 0.5587468982630274
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#8",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 4.421,
+      "parallel_ms": {
+        "2": 3.117,
+        "4": 2.957
+      },
+      "ratios": {
+        "2": 0.7050441076679483,
+        "4": 0.6688532006333407
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#9",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 27.241,
+      "parallel_ms": {
+        "2": 23.432,
+        "4": 23.753
+      },
+      "ratios": {
+        "2": 0.8601740024228185,
+        "4": 0.8719577108035682
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#15",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 50.275,
+      "parallel_ms": {
+        "2": 26.788,
+        "4": 26.364
+      },
+      "ratios": {
+        "2": 0.5328294380905022,
+        "4": 0.524395822973645
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#16",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 37.288,
+      "parallel_ms": {
+        "2": 25.054,
+        "4": 25.317
+      },
+      "ratios": {
+        "2": 0.6719051705642566,
+        "4": 0.6789583780304657
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "899e84d0-2172-45dd-8a03-4678272e034d#21",
+      "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+      "file_path": "pkg/gofr/testutil/port.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 8.41,
+      "parallel_ms": {
+        "2": 7.083,
+        "4": 6.834
+      },
+      "ratios": {
+        "2": 0.8422116527942926,
+        "4": 0.812604042806183
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#2",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.633,
+      "parallel_ms": {
+        "2": 1.468,
+        "4": 1.525
+      },
+      "ratios": {
+        "2": 0.5575389289783517,
+        "4": 0.5791872388909989
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#3",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 43.45,
+      "parallel_ms": {
+        "2": 29.37,
+        "4": 28.684
+      },
+      "ratios": {
+        "2": 0.6759493670886075,
+        "4": 0.6601611047180668
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#4",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 5.472,
+      "parallel_ms": {
+        "2": 3.563,
+        "4": 3.848
+      },
+      "ratios": {
+        "2": 0.6511330409356725,
+        "4": 0.7032163742690057
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#5",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.122,
+      "parallel_ms": {
+        "2": 15.871,
+        "4": 16.572
+      },
+      "ratios": {
+        "2": 0.7887386939668025,
+        "4": 0.8235761852698539
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#6",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_find",
+        "code_search"
+      ],
+      "serial_ms": 5.132,
+      "parallel_ms": {
+        "2": 3.707,
+        "4": 3.771
+      },
+      "ratios": {
+        "2": 0.7223304754481684,
+        "4": 0.7348012470771629
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#7",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.962,
+      "parallel_ms": {
+        "2": 1.651,
+        "4": 1.636
+      },
+      "ratios": {
+        "2": 0.5573936529372046,
+        "4": 0.5523295070898041
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#8",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 20.572,
+      "parallel_ms": {
+        "2": 16.696,
+        "4": 16.094
+      },
+      "ratios": {
+        "2": 0.8115885669842505,
+        "4": 0.7823254909585846
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#9",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.571,
+      "parallel_ms": {
+        "2": 3.133,
+        "4": 3.314
+      },
+      "ratios": {
+        "2": 0.6854080070006564,
+        "4": 0.7250054692627435
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#14",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.723,
+      "parallel_ms": {
+        "2": 1.56,
+        "4": 1.656
+      },
+      "ratios": {
+        "2": 0.5728975394785164,
+        "4": 0.6081527726771943
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#15",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "code_search"
+      ],
+      "serial_ms": 30.712,
+      "parallel_ms": {
+        "2": 26.561,
+        "4": 26.083
+      },
+      "ratios": {
+        "2": 0.864841104454285,
+        "4": 0.8492771555092472
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#16",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 28.537,
+      "parallel_ms": {
+        "2": 27.759,
+        "4": 27.406
+      },
+      "ratios": {
+        "2": 0.9727371482636578,
+        "4": 0.9603672425272454
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#17",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 26.742,
+      "parallel_ms": {
+        "2": 26.432,
+        "4": 25.506
+      },
+      "ratios": {
+        "2": 0.9884077481115847,
+        "4": 0.9537805698900605
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#18",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "code_search"
+      ],
+      "serial_ms": 4.603,
+      "parallel_ms": {
+        "2": 3.061,
+        "4": 3.172
+      },
+      "ratios": {
+        "2": 0.6650010862480991,
+        "4": 0.6891157940473605
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#19",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "code_search",
+        "file_read"
+      ],
+      "serial_ms": 15.437,
+      "parallel_ms": {
+        "2": 13.855,
+        "4": 14.101
+      },
+      "ratios": {
+        "2": 0.897518947982121,
+        "4": 0.9134546867914751
+      },
+      "matched": true
+    },
+    {
+      "batch_id": "f3de4969-298d-4f6c-99da-0e6c5eeb8b9a#21",
+      "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+      "file_path": "pkg/gofr/datasource/pubsub/nats/client.go,pkg/gofr/datasource/pubsub/nats/connection_manager.go",
+      "calls": 2,
+      "tools": [
+        "file_read",
+        "file_read"
+      ],
+      "serial_ms": 2.528,
+      "parallel_ms": {
+        "2": 1.394,
+        "4": 1.371
+      },
+      "ratios": {
+        "2": 0.5514240506329113,
+        "4": 0.5423259493670886
+      },
+      "matched": true
+    }
+  ],
+  "modes": [
+    {
+      "mode": 2,
+      "batches": 245,
+      "p50_improvement": 0.36557262569832405,
+      "p90_ratio": 0.9303518598305329,
+      "mean_improvement": 0.3156573099635771,
+      "cumulative_improvement": 0.3191322291474915,
+      "serial_seconds": 5.784292000000001,
+      "parallel_seconds": 3.9383379999999986,
+      "regressed_batches": 6,
+      "max_ratio": 1.0730706075533663
+    },
+    {
+      "mode": 4,
+      "batches": 245,
+      "p50_improvement": 0.37173730002806626,
+      "p90_ratio": 0.9394439312674245,
+      "mean_improvement": 0.3255877383833759,
+      "cumulative_improvement": 0.3316540727888566,
+      "serial_seconds": 5.784292000000001,
+      "parallel_seconds": 3.8659079999999992,
+      "regressed_batches": 6,
+      "max_ratio": 1.063231850117096
+    }
+  ],
+  "envelope": {
+    "instances": 20,
+    "groups": 34,
+    "turns": 362,
+    "calls": 623,
+    "serial_seconds": 5.043185371,
+    "parallel_seconds": {
+      "2": 3.5656523669999998,
+      "4": 3.5946218610000003
+    },
+    "speedup": {
+      "2": 1.4143794324075227,
+      "4": 1.4029807768422737
+    },
+    "tool_share": 0.002708456784577611,
+    "median_tool_share": 0.001748936202254758,
+    "theoretical_overall_speedup": {
+      "2": 1.0007941433885008,
+      "4": 1.0007785607628796
+    },
+    "max_git_children": 11,
+    "max_git_procs": 16,
+    "git_sampler_ok": true,
+    "matched": true,
+    "per_instance": [
+      {
+        "instance_id": "astral-sh__uv-pr11088@ed57db2",
+        "groups": 1,
+        "turns": 15,
+        "calls": 26,
+        "run_elapsed_seconds": 165.512025189,
+        "serial_seconds": 0.28945054,
+        "parallel_seconds": {
+          "2": 0.216596765,
+          "4": 0.214164555
+        },
+        "speedup": {
+          "2": 1.336356708744011,
+          "4": 1.3515333571421282
+        },
+        "tool_share": 0.0017488187922869846,
+        "theoretical_overall_speedup": {
+          "2": 1.0004403659325498,
+          "4": 1.000455074159236
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "astral-sh__uv-pr12941@61b521f",
+        "groups": 1,
+        "turns": 2,
+        "calls": 4,
+        "run_elapsed_seconds": 3.832297108,
+        "serial_seconds": 0.02724284,
+        "parallel_seconds": {
+          "2": 0.022959273,
+          "4": 0.023175888
+        },
+        "speedup": {
+          "2": 1.1865724145533703,
+          "4": 1.1754820354672064
+        },
+        "tool_share": 0.007108749460768583,
+        "theoretical_overall_speedup": {
+          "2": 1.0011190051848355,
+          "4": 1.0010623582789624
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "bluewave-labs__Checkmate-pr1897@29e03a6",
+        "groups": 1,
+        "turns": 6,
+        "calls": 11,
+        "run_elapsed_seconds": 102.459749391,
+        "serial_seconds": 0.046176547,
+        "parallel_seconds": {
+          "2": 0.038034169,
+          "4": 0.038056091
+        },
+        "speedup": {
+          "2": 1.2140806073612387,
+          "4": 1.2133812429658106
+        },
+        "tool_share": 0.0004506798745308674,
+        "theoretical_overall_speedup": {
+          "2": 1.0000794753565843,
+          "4": 1.0000792613654308
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "bluewave-labs__Checkmate-pr2883@32b54dd",
+        "groups": 4,
+        "turns": 28,
+        "calls": 49,
+        "run_elapsed_seconds": 76.878536701,
+        "serial_seconds": 0.122945086,
+        "parallel_seconds": {
+          "2": 0.09681969,
+          "4": 0.103333017
+        },
+        "speedup": {
+          "2": 1.2698355675379667,
+          "4": 1.189794797146008
+        },
+        "tool_share": 0.0015992120984061444,
+        "theoretical_overall_speedup": {
+          "2": 1.0003399424371517,
+          "4": 1.0002551697033741
+        },
+        "max_git_children": 4,
+        "matched": true
+      },
+      {
+        "instance_id": "browser-use__browser-use-pr1482@0b21e50",
+        "groups": 2,
+        "turns": 19,
+        "calls": 31,
+        "run_elapsed_seconds": 117.554777223,
+        "serial_seconds": 0.113028407,
+        "parallel_seconds": {
+          "2": 0.084484457,
+          "4": 0.077613129
+        },
+        "speedup": {
+          "2": 1.337860371168628,
+          "4": 1.4563052470156177
+        },
+        "tool_share": 0.0009614956505390374,
+        "theoretical_overall_speedup": {
+          "2": 1.0002428730097535,
+          "4": 1.0003013569629196
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "browser-use__browser-use-pr3172@72f1585",
+        "groups": 1,
+        "turns": 16,
+        "calls": 26,
+        "run_elapsed_seconds": 98.535037932,
+        "serial_seconds": 0.129139438,
+        "parallel_seconds": {
+          "2": 0.093663254,
+          "4": 0.094063914
+        },
+        "speedup": {
+          "2": 1.3787630952902832,
+          "4": 1.3728903307170484
+        },
+        "tool_share": 0.0013105940862287017,
+        "theoretical_overall_speedup": {
+          "2": 1.0003601659070398,
+          "4": 1.0003560968262577
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "browser-use__browser-use-pr857@aab7b3b",
+        "groups": 4,
+        "turns": 26,
+        "calls": 46,
+        "run_elapsed_seconds": 53.461506336,
+        "serial_seconds": 0.087877352,
+        "parallel_seconds": {
+          "2": 0.078291096,
+          "4": 0.076711299
+        },
+        "speedup": {
+          "2": 1.1224437578444424,
+          "4": 1.145559430560549
+        },
+        "tool_share": 0.0016437500179605864,
+        "theoretical_overall_speedup": {
+          "2": 1.0001793435293933,
+          "4": 1.0002089051807879
+        },
+        "max_git_children": 4,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr1808@cb4d5c9",
+        "groups": 1,
+        "turns": 8,
+        "calls": 14,
+        "run_elapsed_seconds": 44.779814519,
+        "serial_seconds": 0.081995288,
+        "parallel_seconds": {
+          "2": 0.052578416,
+          "4": 0.050891259
+        },
+        "speedup": {
+          "2": 1.55948570226992,
+          "4": 1.6111860781435963
+        },
+        "tool_share": 0.0018310769903973037,
+        "theoretical_overall_speedup": {
+          "2": 1.000657354426927,
+          "4": 1.000695082129952
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr2347@7d18fb9",
+        "groups": 1,
+        "turns": 21,
+        "calls": 32,
+        "run_elapsed_seconds": 156.552090451,
+        "serial_seconds": 0.149447703,
+        "parallel_seconds": {
+          "2": 0.111921238,
+          "4": 0.109039174
+        },
+        "speedup": {
+          "2": 1.3352935123894893,
+          "4": 1.3705872625190647
+        },
+        "tool_share": 0.0009546196577092425,
+        "theoretical_overall_speedup": {
+          "2": 1.0002397634063203,
+          "4": 1.000258182191283
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr4676@d0a8db8",
+        "groups": 2,
+        "turns": 17,
+        "calls": 32,
+        "run_elapsed_seconds": 159.674763945,
+        "serial_seconds": 0.211024733,
+        "parallel_seconds": {
+          "2": 0.162953309,
+          "4": 0.160144878
+        },
+        "speedup": {
+          "2": 1.2950012141207885,
+          "4": 1.317711410039602
+        },
+        "tool_share": 0.0013215910127957822,
+        "theoretical_overall_speedup": {
+          "2": 1.0003011490324132,
+          "4": 1.0003187483833642
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr4786@2195a68",
+        "groups": 1,
+        "turns": 12,
+        "calls": 22,
+        "run_elapsed_seconds": 83.236305263,
+        "serial_seconds": 0.297368589,
+        "parallel_seconds": {
+          "2": 0.231089786,
+          "4": 0.232397455
+        },
+        "speedup": {
+          "2": 1.2868097467535844,
+          "4": 1.2795690426127946
+        },
+        "tool_share": 0.0035725827577330676,
+        "theoretical_overall_speedup": {
+          "2": 1.0007969073213159,
+          "4": 1.000781172199297
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr5177@419534c",
+        "groups": 1,
+        "turns": 23,
+        "calls": 37,
+        "run_elapsed_seconds": 66.083111593,
+        "serial_seconds": 0.216917044,
+        "parallel_seconds": {
+          "2": 0.175617594,
+          "4": 0.172784724
+        },
+        "speedup": {
+          "2": 1.2351669275232184,
+          "4": 1.2554179500266471
+        },
+        "tool_share": 0.003282488350971921,
+        "theoretical_overall_speedup": {
+          "2": 1.000625353070424,
+          "4": 1.0006682768341641
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr5524@ca7f02b",
+        "groups": 4,
+        "turns": 35,
+        "calls": 72,
+        "run_elapsed_seconds": 32.599704861,
+        "serial_seconds": 0.269248525,
+        "parallel_seconds": {
+          "2": 0.197247913,
+          "4": 0.198377789
+        },
+        "speedup": {
+          "2": 1.3650259762190742,
+          "4": 1.3572513654741862
+        },
+        "tool_share": 0.008259231982253621,
+        "theoretical_overall_speedup": {
+          "2": 1.0022135165595714,
+          "4": 1.0021787050752469
+        },
+        "max_git_children": 4,
+        "matched": true
+      },
+      {
+        "instance_id": "cline__cline-pr5955@f098af0",
+        "groups": 1,
+        "turns": 19,
+        "calls": 31,
+        "run_elapsed_seconds": 104.582615794,
+        "serial_seconds": 0.168586915,
+        "parallel_seconds": {
+          "2": 0.13327718,
+          "4": 0.130977834
+        },
+        "speedup": {
+          "2": 1.2649345897024533,
+          "4": 1.2871408073521815
+        },
+        "tool_share": 0.001611997498055236,
+        "theoretical_overall_speedup": {
+          "2": 1.0003377393098973,
+          "4": 1.0003597405766422
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "facebook__react-pr32499@b045f18",
+        "groups": 4,
+        "turns": 38,
+        "calls": 59,
+        "run_elapsed_seconds": 51.086894287,
+        "serial_seconds": 0.714858603,
+        "parallel_seconds": {
+          "2": 0.458640661,
+          "4": 0.474839123
+        },
+        "speedup": {
+          "2": 1.558646373484099,
+          "4": 1.5054753670750085
+        },
+        "tool_share": 0.013992993956219198,
+        "theoretical_overall_speedup": {
+          "2": 1.0050406164234564,
+          "4": 1.004720437212927
+        },
+        "max_git_children": 4,
+        "matched": true
+      },
+      {
+        "instance_id": "facebook__react-pr33059@be58f26",
+        "groups": 1,
+        "turns": 12,
+        "calls": 17,
+        "run_elapsed_seconds": 56.945513741,
+        "serial_seconds": 1.081186943,
+        "parallel_seconds": {
+          "2": 0.632410213,
+          "4": 0.682722605
+        },
+        "speedup": {
+          "2": 1.709629162804175,
+          "4": 1.5836401711058037
+        },
+        "tool_share": 0.018986341012172836,
+        "theoretical_overall_speedup": {
+          "2": 1.0079434097213902,
+          "4": 1.007046598225846
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "gofr-dev__gofr-pr1325@b9cdcbb",
+        "groups": 1,
+        "turns": 9,
+        "calls": 19,
+        "run_elapsed_seconds": 93.229089309,
+        "serial_seconds": 0.208128524,
+        "parallel_seconds": {
+          "2": 0.13187501,
+          "4": 0.126122867
+        },
+        "speedup": {
+          "2": 1.5782256547317042,
+          "4": 1.6502045104953094
+        },
+        "tool_share": 0.0022324418863534693,
+        "theoretical_overall_speedup": {
+          "2": 1.0008185849990419,
+          "4": 1.0008803888837399
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "gofr-dev__gofr-pr1355@dc0b3e6",
+        "groups": 1,
+        "turns": 15,
+        "calls": 24,
+        "run_elapsed_seconds": 167.416572347,
+        "serial_seconds": 0.194153609,
+        "parallel_seconds": {
+          "2": 0.163066473,
+          "4": 0.160860646
+        },
+        "speedup": {
+          "2": 1.1906408805444637,
+          "4": 1.2069677315606455
+        },
+        "tool_share": 0.0011597036438996185,
+        "theoretical_overall_speedup": {
+          "2": 1.0001857218142949,
+          "4": 1.0001989025613702
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "gofr-dev__gofr-pr1395@2c0c099",
+        "groups": 1,
+        "turns": 24,
+        "calls": 39,
+        "run_elapsed_seconds": 102.755163935,
+        "serial_seconds": 0.416058984,
+        "parallel_seconds": {
+          "2": 0.304961211,
+          "4": 0.292357843
+        },
+        "speedup": {
+          "2": 1.3643013242100486,
+          "4": 1.4231155207968886
+        },
+        "tool_share": 0.0040490323606820105,
+        "theoretical_overall_speedup": {
+          "2": 1.0010823594305458,
+          "4": 1.001205294532811
+        },
+        "max_git_children": 1,
+        "matched": true
+      },
+      {
+        "instance_id": "gofr-dev__gofr-pr1617@49ab394",
+        "groups": 1,
+        "turns": 17,
+        "calls": 32,
+        "run_elapsed_seconds": 124.838769649,
+        "serial_seconds": 0.218349701,
+        "parallel_seconds": {
+          "2": 0.179164659,
+          "4": 0.175987771
+        },
+        "speedup": {
+          "2": 1.2187096619317095,
+          "4": 1.2407095092988025
+        },
+        "tool_share": 0.0017490536122225318,
+        "theoretical_overall_speedup": {
+          "2": 1.0003139837534187,
+          "4": 1.0003394483124497
+        },
+        "max_git_children": 1,
+        "matched": true
+      }
+    ]
+  },
+  "goroutine_delta": 0,
+  "verdict": {
+    "decision": "GO",
+    "chosen_concurrency": 2,
+    "gates": {
+      "correctness": true,
+      "coverage": true,
+      "git_resources": true,
+      "goroutines": true,
+      "mode_2_cumulative": true,
+      "mode_2_envelope": true,
+      "mode_2_p50": true,
+      "mode_2_p90": true,
+      "race": true
+    },
+    "reasons": [
+      "all pre-registered gates passed; chosen concurrency 2"
+    ],
+    "thresholds": {
+      "cumulative_improvement": 0.15,
+      "envelope_regression": 0.05,
+      "goroutine_tolerance": 2,
+      "p50_improvement": 0.2,
+      "p90_ratio": 1.05
+    }
+  }
+}
