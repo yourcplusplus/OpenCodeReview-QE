@@ -63,7 +63,15 @@
 - Token budget 是 run 级聚合，单独 replay 一个 group 时用“grace 前 token - 1”作为 fixture 才能进入同一 grace round；这是回放装置，不是生产预算建议。
 - Phase 0 边界：group 级、非 `agent.Run` 端到端、非进程崩溃/断电验证；轮间 review filter 仅支持 `approve_all_comments`。
 - 证据：`docs/w6-agent-replay.md`、`eval-results/w6-agent-replay.json`。
-- Phase 1（Cancel / Crash / Resume 故障注入）尚未批准、尚未开始。
+- Phase 1 已批准为**诊断性故障注入**，Phase 2 修复未批准。
+
+### 0.6 2026-12-02 更新：W6 Phase 1 P0（Cancel + async drain）
+
+- P0-A 工具执行中 cancel：Provider 收到 cancel，`RunMainTask` 约 65ms 返回 `context canceled`，goroutine delta 0。
+- P0-B async code_comment：cancel 后 re-location worker **不观察 cancel**（`context.WithoutCancel`），`CollectPendingComments` 阻塞到 worker release；release 后产生 1 条评论，goroutine delta 0。
+- 当前判断：取消路径本身正常；async code_comment 的 drain 延迟上界取决于 worker 的 LLM/client 超时，不是 caller context。尚未证明是用户可见严重问题，不进入修复 Gate。
+- 证据：`docs/w6-phase1-p0.md`、`eval-results/w6-phase1-p0.json`。
+- 下一步 P1：Tool Result/Checkpoint 边界矩阵、kill -9 + Resume；仍不改生产语义。
 
 ## 1. 已确认的结论
 

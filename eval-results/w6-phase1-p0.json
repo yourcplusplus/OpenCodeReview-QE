@@ -1,0 +1,25 @@
+{
+  "schema": "ocr.w6-phase1-p0/v1",
+  "generated_at": "2026-12-02T12:09:43.284794149Z",
+  "cancel_in_tool": {
+    "provider_observed_cancel": true,
+    "run_returned": true,
+    "run_completed": false,
+    "run_error": "context canceled",
+    "duration_ms": 63.182,
+    "goroutines_before": 2,
+    "goroutines_after": 2,
+    "goroutine_delta": 0
+  },
+  "async_drain": {
+    "relocation_started": true,
+    "run_completed_before_cancel": true,
+    "await_blocked_after_cancel": true,
+    "worker_saw_cancel": false,
+    "comments_after_cancel": 1,
+    "await_duration_ms": 103.371,
+    "goroutines_before": 2,
+    "goroutines_after": 2,
+    "goroutine_delta": 0
+  }
+}
