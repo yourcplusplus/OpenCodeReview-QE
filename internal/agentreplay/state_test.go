@@ -5,7 +5,6 @@ package agentreplay
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -226,5 +225,4 @@ func TestObserveGroupStateRequiresResultRecord(t *testing.T) {
 	if state.MemoryObservable {
 		t.Fatal("persisted-only probe must not claim memory observability")
 	}
-	fmt.Sprint(state)
 }
