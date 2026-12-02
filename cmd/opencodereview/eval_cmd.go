@@ -122,8 +122,10 @@ func parseVerifySeverity(raw string) (int, error) {
 		return 2, nil
 	case "critical":
 		return 3, nil
+	case "medium":
+		return 1, nil
 	default:
-		return 0, fmt.Errorf("--min-severity: must be high or critical")
+		return 0, fmt.Errorf("--min-severity: must be medium, high or critical")
 	}
 }
 
@@ -326,7 +328,7 @@ func init() {
 	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.workDir, "work-dir", "", "scratch directory for per-instance checkouts (default: temp dir)")
 	evalVerifyCmd.Flags().BoolVar(&evalVerifyOpts.keepWork, "keep-work", false, "keep scratch checkouts after the replay")
 	evalVerifyCmd.Flags().StringVarP(&evalVerifyOpts.outputPath, "output", "o", "-", "replayed report output path ('-' = stdout)")
-	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.minSeverity, "min-severity", "high", "lowest severity to judge: high | critical")
+	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.minSeverity, "min-severity", "high", "lowest severity to judge: medium | high | critical")
 	evalVerifyCmd.Flags().IntVar(&evalVerifyOpts.budget, "verify-budget", 50000, "total judge token budget for the replay (0 = disabled)")
 	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.provider, "provider", "", "override the judge provider")
 	evalVerifyCmd.Flags().StringVar(&evalVerifyOpts.model, "model", "", "override the judge model")
