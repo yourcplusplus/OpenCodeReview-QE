@@ -40,6 +40,17 @@
 
 ---
 
+## What this fork adds
+
+This repository is a fork of [alibaba/open-code-review](https://github.com/alibaba/open-code-review) (Apache-2.0). It keeps the upstream review agent and adds a quality-engineering layer around its output:
+
+- **Eval harness** — AACR-Bench PR snapshots, review subprocess, path/line matching, failure taxonomy, coverage and offline rescore.
+- **CI gate** — `--fail-on` severity threshold with a dedicated exit code, separate from review-run failures.
+- **Cross-PR memory** — content + location fingerprints with TTL. On 20 real PRs: false positives 39 → 19, precision 30.6% → 50.8%, F1 30.8% → 37.0%, recall −1.8pp.
+- **Verify pass** — budgeted judge re-check, measured with offline replay; off by default.
+
+Upstream documentation follows. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the change inventory and [docs/w4-ablation-report.md](docs/w4-ablation-report.md) for the measured results.
+
 ## What is Open Code Review?
 
 Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, we incubated it into an open source project for the community. Simply configure a model endpoint to get started.
