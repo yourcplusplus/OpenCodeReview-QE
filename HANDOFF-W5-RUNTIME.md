@@ -113,6 +113,16 @@
 - 证据：`docs/w6-phase1-p1b-stage2-gate.md`、`eval-results/w6-phase1-p1b-stage2-gate.json`。
 - Phase 2 仍未批准。
 
+### 0.11 2026-12-02 更新：W6 P1-B Stage 2A-Gate 0（clean partial retry）
+
+- 源 Session `34268b89-...`（cline pr5524 partial）：manifest selected 18 / completed 14 / failed 4。
+- 真实 CLI Resume `5b003645-...`：14 completed 全部 reused；4 个 failed paths 进入 grouping/plan/main `llm_request`；随后 3 条 `review_item_failed`（timeout/cancel）。
+- 第二次 Resume `60b0f354-...`：14 reused；failed group `updateApiConfigurationProto.ts,updateSettings.ts` 重跑并产生 2 条 `review_item_done`；另 2 个 failed 仍失败。
+- Gate 0 **PASS**：clean partial Resume 确实复用 completed、重试 failed，并至少出现 failed→done。
+- **操作错误**：两次 resume 因 `--provider deepseek` 优先使用真实 `~/.opencodereview/config.json`，`OCR_LLM_URL/TOKEN` 未覆盖，实际调用 DeepSeek API：19 responses、prompt 151,754 / completion 7,849 / cache_read 127,360（prompt+completion 159,603）。已停止继续跑；Stage 2A 完整测试必须在已验证的 fake endpoint 上重跑。
+- 证据：`docs/w6-phase1-p1b-stage2a-gate0.md`、`eval-results/w6-phase1-p1b-stage2a-gate0.json`。
+- 下一步：先做 endpoint 安全 Gate（临时 HOME provider 指向 localhost + fake server 命中校验），再补 Fake OpenAI/MCP 与重复 E 实验。Phase 2 未批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）

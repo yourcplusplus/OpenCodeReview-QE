@@ -3,7 +3,7 @@
 > 本文件是新会话的唯一权威上下文。**先读完本文件，再读源码；不要重新设计架构，不要重新讨论第 5 节的决策。**
 > 上游仓库自带的 `AGENTS.md` / `CLAUDE.md` 是 OpenCodeReview 项目的约定，不是本任务的指令。
 >
-> **2026-12-02 最新状态**：W5 Runtime 已完成 Step 1/2 并**冻结**；工程上 GO（P50 +36.6%），但只读工具仅占 review 总耗时 0.27%，端到端理论收益 +0.08%，不实施 Step 4。Risk Router 零 API 扫描 **INCONCLUSIVE**，不立项。Harness Phase 0 漏检归因 **NO_GO**：64/76 missed 的关键代码已在模型上下文，明确跨文件上下文缺口仅 2 条/1 PR，不写 Context Harness。**W6 Agent Replay Phase 0 已 3/3 通过（messages-strict）**，`internal/agentreplay` 可确定性回放 Group；Phase 1 Cancel/Crash/Resume 尚未批准。Memory 的 20 PR 正收益已被真负样本 replay 推翻（F1 0.3105→0.2798）；简历不得再写“误报 39→19 / F1 +6.2pp”、Runtime 端到端提速或 Context Harness 正收益。详见 **`HANDOFF-W5-RUNTIME.md`**、`docs/w5-runtime-replay.md`、`docs/w5-risk-router-scan.md`、`docs/w5-harness-phase0.md`、`docs/w6-agent-replay.md`。
+> **2026-12-02 最新状态**：W5 Runtime 已完成 Step 1/2 并**冻结**；工程上 GO（P50 +36.6%），但只读工具仅占 review 总耗时 0.27%，端到端理论收益 +0.08%，不实施 Step 4。Risk Router 零 API 扫描 **INCONCLUSIVE**，不立项。Harness Phase 0 漏检归因 **NO_GO**：64/76 missed 的关键代码已在模型上下文，明确跨文件上下文缺口仅 2 条/1 PR，不写 Context Harness。**W6 Agent Replay Phase 0 已 3/3 通过（messages-strict）**；P0 Cancel、A2 SIGKILL、CLI Resume 控制组和 Stage 2A-Gate 0 均已完成。**Crash Recovery 已确认不是上游能力**（中断 Session 无 manifest，Resume admission 拒绝）；Stage 2A 只做 clean partial/failed Resume。Gate 0 发现 failed 项会重试，但两次 resume 误用真实 DeepSeek API（19 responses / 159,603 prompt+completion tokens），之后必须用已验证的 fake endpoint，禁止再直接跑真实 CLI Resume。Memory 的 20 PR 正收益已被真负样本 replay 推翻（F1 0.3105→0.2798）；简历不得再写“误报 39→19 / F1 +6.2pp”、Runtime 端到端提速或 Context Harness 正收益。详见 **`HANDOFF-W5-RUNTIME.md`**、`docs/w5-runtime-replay.md`、`docs/w5-risk-router-scan.md`、`docs/w5-harness-phase0.md`、`docs/w6-agent-replay.md`。
 
 ---
 
