@@ -39,6 +39,7 @@ type ToolCallState struct {
 // counter, and MemoryObservable is false once the process is gone.
 type GroupState struct {
 	Group            string                      `json:"group"`
+	ResponseObserved bool                        `json:"response_observed"`
 	Calls            []ToolCallState             `json:"calls"`
 	ExpectedResults  int                         `json:"expected_results"`
 	PersistedResults int                         `json:"persisted_results"`
@@ -100,6 +101,7 @@ func ObserveGroupState(path, group string) (GroupState, error) {
 			if rec.FilePath != group || rec.TaskType != "main_task" {
 				continue
 			}
+			state.ResponseObserved = true
 			for _, call := range rec.ToolCalls {
 				state.Calls = append(state.Calls, ToolCallState{
 					Index:          len(state.Calls),

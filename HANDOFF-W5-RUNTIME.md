@@ -81,6 +81,18 @@
 - 证据：`docs/w6-phase1-p1a.md`、`eval-results/w6-phase1-p1a.json`。
 - 下一步 A2：真实执行 + marker/SIGKILL（writer 前、结果 JSONL 可读/checkpoint 前）；P1-B 做 fake LLM + MCP 的真实 Resume spike。Phase 2 未批准。
 
+### 0.8 2026-12-02 更新：W6 P1-A2（真实 SIGKILL）
+
+- A2 在 `reviewtask_group` 级子进程完成四场景：
+  - A：工具产生 E 后、返回前 kill → E=1, R=0, C=absent；
+  - B0：工具已返回但结果在 writer 用户态 buffer、未 flush 时 kill → E=1, R=0, C=absent；连 `llm_response` 都未持久化（`response_observed=false`）；
+  - B：8KB 结果强制 bufio 直写后、checkpoint 前 kill → E=1, R=1, C=absent；
+  - C：正常完成 + harness 写 `RecordReviewItemDone` → E=1, R=1, C=done。
+- **关键发现：R 不只是 fsync 问题。** `WriteToolCall`/`WriteLLMResponse` 不主动 flush；checkpoint/Finalize 才 flush，单条记录超过 bufio 缓冲区才会直写。因此普通 kill 也可能丢掉仍在用户态 buffer 的 Tool Result/LLM 记录。
+- 目前不判为生产 Bug；P1-B 要验证 R=1/C=0 或无 checkpoint 时 Resume 是否重复执行副作用/评论。
+- 证据：`docs/w6-phase1-a2.md`、`eval-results/w6-phase1-a2.json`。
+- 下一步 P1-B：fake OpenAI endpoint + 测试 MCP + 真实 `ocr review --resume`；跑不通则降级 `resume_scope: reviewtask`。Phase 2 未批准。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
