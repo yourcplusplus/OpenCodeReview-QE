@@ -3,7 +3,7 @@
 > 本文件是新会话的唯一权威上下文。**先读完本文件，再读源码；不要重新设计架构，不要重新讨论第 5 节的决策。**
 > 上游仓库自带的 `AGENTS.md` / `CLAUDE.md` 是 OpenCodeReview 项目的约定，不是本任务的指令。
 >
-> **2026-12-02 最新状态**：W5 Runtime 已完成 Step 1/2 并**冻结**；工程上 GO（P50 +36.6%），但只读工具仅占 review 总耗时 0.27%，端到端理论收益 +0.08%，不实施 Step 4。Risk Router 零 API 扫描 **INCONCLUSIVE**，不立项。Memory 的 20 PR 正收益已被真负样本 replay 推翻（F1 0.3105→0.2798）；简历不得再写“误报 39→19 / F1 +6.2pp”或 Runtime 端到端提速。详见 **`HANDOFF-W5-RUNTIME.md`**、`docs/w5-runtime-replay.md`、`docs/w5-risk-router-scan.md`。
+> **2026-12-02 最新状态**：W5 Runtime 已完成 Step 1/2 并**冻结**；工程上 GO（P50 +36.6%），但只读工具仅占 review 总耗时 0.27%，端到端理论收益 +0.08%，不实施 Step 4。Risk Router 零 API 扫描 **INCONCLUSIVE**，不立项。Harness Phase 0 漏检归因 **NO_GO**：64/76 missed 的关键代码已在模型上下文，明确跨文件上下文缺口仅 2 条/1 PR，不写 Context Harness。Memory 的 20 PR 正收益已被真负样本 replay 推翻（F1 0.3105→0.2798）；简历不得再写“误报 39→19 / F1 +6.2pp”、Runtime 端到端提速或 Context Harness 正收益。详见 **`HANDOFF-W5-RUNTIME.md`**、`docs/w5-runtime-replay.md`、`docs/w5-risk-router-scan.md`、`docs/w5-harness-phase0.md`。
 
 ---
 

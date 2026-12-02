@@ -41,6 +41,16 @@
 - AACR ground truth 只对应最终 PR，没有逐轮 commit 的 Finding 标签；因此无法可信测量重复 Finding 率、Rounds to Pass、增量审核新 bug recall。
 - 结论：Review Convergence 是新的多轮 Review 产品功能，不是当前离线评测能验证的小模块；继续不立项。
 
+### 0.4 2026-12-02 更新：Harness Phase 0（漏检归因）
+
+- 数据：111 预测 / 110 专家正样本 / 34 匹配 / 76 missed；与 `abl-temp0-off.json` 完全一致。
+- 76 条 missed 中：5 条 excluded、6 条 budget_failed、1 条无源码行；其余 64 条的关键代码都在 session 的 `llm_request.messages` 或工具结果里。
+- 56/76 有 note 标识符的跨文件/搜索检索；14/76 只读了同一文件；**0 条“文件被选中但代码完全没进入上下文”**。
+- 保守判定明确的跨文件上下文缺口只有 **2 条、1 个 PR**（Checkmate pr2883 `SuperSimpleQueue.js` 的 `updateJob` 调用方和 `monitor.toObject()` schema 耦合），低于“≥5 条、≥3 PR”的预登记门槛。
+- 结论：**NO_GO for Diff-aware Context & Coverage Harness**；不写 Context Harness。漏检主体是模型推理/注意力/设计判断，以及 11/76 的 excluded/budget，不是上下文采集。
+- 证据：`docs/w5-harness-phase0.md`、`eval-results/w5-harness-phase0.json`。
+- 下一步不再新增 Context/Reasoning/Verification/Memory/Judge 组件；先接受“当前数据不支持这些正收益组件”的结论。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
