@@ -51,6 +51,20 @@
 - 证据：`docs/w5-harness-phase0.md`、`eval-results/w5-harness-phase0.json`。
 - 下一步不再新增 Context/Reasoning/Verification/Memory/Judge 组件；先接受“当前数据不支持这些正收益组件”的结论。
 
+### 0.5 2026-12-02 更新：W6 Agent Replay Phase 0（Messages-strict）
+
+- 新增 `internal/agentreplay`，不改生产执行语义：从 session JSONL 读取 request/response，严格按 `(filePath, taskType, requestNo)` 匹配，逐字节比较 messages，响应只能消费一次，unconsumed 即失败。
+- 3 个真实 Group 回放通过 3/3：
+  - uv pr11088 多文件只读：17 requests、1 round、grace round、comments 1、tools 27；
+  - Checkmate pr2883 logHooks：8 requests、2 rounds、失败 file_read、comments 1、tools 9；
+  - cline pr5524 配置组：12 requests、1 round、code_comment、token budget partial、comments 2、tools 22。
+- 3/3 request messages 100% 匹配；comments/tool results 与录制 trace 一致；两次回放一致；无漏消费/重复消费/unconsumed main response；当前 registry 能识别全部录制的 tool names。
+- 保真度是 **messages-strict**：历史 session 没有 model 参数/temperature/tool definitions，不能称为 full-request-strict；tool defs 只记录当前 hash。
+- Token budget 是 run 级聚合，单独 replay 一个 group 时用“grace 前 token - 1”作为 fixture 才能进入同一 grace round；这是回放装置，不是生产预算建议。
+- Phase 0 边界：group 级、非 `agent.Run` 端到端、非进程崩溃/断电验证；轮间 review filter 仅支持 `approve_all_comments`。
+- 证据：`docs/w6-agent-replay.md`、`eval-results/w6-agent-replay.json`。
+- Phase 1（Cancel / Crash / Resume 故障注入）尚未批准、尚未开始。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
