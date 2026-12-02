@@ -149,6 +149,16 @@
 - 证据：`docs/w6-phase1-p1b-stage2a.md`、`eval-results/w6-phase1-p1b-stage2a.json`。
 - Phase 2 未批准；下一步只能在“停止 / Capability Model / 最小保守重试修复”中选，且需另行批准。
 
+### 0.14 2026-12-02 更新：Harness 产品化入口 / Phase 1 收口
+
+- 新增 `scripts/w6-harness.sh`：一条命令构建 CLI、跑单测、Endpoint Safety Gate、Stage 2A 回归；`make harness` / `make harness-stability` 为可选入口（本机无 make，脚本是主入口）。
+- Endpoint Gate：2 hits、零真实 API、零命中 fail-closed。
+- Stage 2A 硬化后：Fake OpenAI requests **4**（`main_first=2, main_after_tool=2, non_mcp=0`，预算 300）；Fake MCP 1→2；E=1→2；checkpoint failed→done；real API 0。
+- 早期 154 hits 是空响应 `len(calls)==0` 重试循环，不是 grace/retry；已修正并固化为回归断言。
+- `-count=3` stability 通过（Endpoint Gate + Stage 2A）。
+- 决策：Stage 2A 收口、Phase 1 实验主线结束、Capability Model 不实现、Phase 2 不启动；下一阶段只做 Harness 产品化（CI/稳定性/报告）。
+- 证据：`docs/w6-harness.md`、`docs/w6-phase1-p1b-stage2a.md`、`eval-results/w6-phase1-p1b-stage2a.json`。
+
 ## 1. 已确认的结论
 
 ### 1.1 Memory 构念效度（必须先看）
