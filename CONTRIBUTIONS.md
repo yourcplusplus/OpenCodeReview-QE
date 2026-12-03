@@ -17,9 +17,12 @@
 | Eval CLI | `cmd/opencodereview/eval_cmd.go` | 674 | `ocr eval` / `eval rescore` / `eval instances` / `eval verify` 命令（190 行测试） |
 | Gate | `internal/gate/` | 138 | severity 阈值、`gate.Error`、exit 3（112 行测试） |
 | Gate CLI | `cmd/opencodereview/gate_error.go` | 38 | 退出码映射、过滤后判定（128 行测试） |
-| Memory | `internal/memory/` | 488 | 内容+位置双通道指纹、抑制表、TTL、store（537 行测试） |
+| Memory | `internal/memory/` | 488 | 内容+位置双通道指纹、抑制表、TTL、store（537 行测试）；实验性，最终收益不成立，见更正 |
 | Memory CLI | `cmd/opencodereview/memory_cmd.go` | 235 | `ocr memory add/list/remove`（e2e 123 行） |
-| Verify（可选） | `internal/verify/` | 227 | 二阶段验证 + ContextProvider + 预算控制（234 行测试） |
+| Verify（可选） | `internal/verify/` | 227 | 二阶段验证 + ContextProvider + 预算控制（234 行测试）；默认关闭，未作为最终主成果 |
+| Agent replay | `internal/agentreplay/` | — | Messages-strict Trace Replay、E/M/W/R/C 状态探针、P0/A2/Stage 2A 回归 |
+| Tool replay | `internal/eval/toolreplay_*.go` | — | 只读工具批次离线回放、串并行对比、envelope/R 报告 |
+| Harness / CI | `scripts/w6-harness.sh`、`.github/workflows/harness.yml` | — | 统一 Runner、Fake OpenAI/MCP、Endpoint Safety、GitHub Actions artifact |
 
 W1 smoke：20 个 AACR v2 PR 走通 `snapshot -> 临时 git 检出 -> review 子进程 -> metrics JSON`。W2 的 50 PR harness baseline 使用 oracle stub（本机没有 LLM 凭证），验证 50/50 检出、匹配、分类与指标；这些数字不是模型质量，真实模型基线需要配置 LLM 后重跑。
 
@@ -37,30 +40,20 @@ W1 smoke：20 个 AACR v2 PR 走通 `snapshot -> 临时 git 检出 -> review 子
 
 ## 未改动的核心
 
-`internal/agent`、`internal/reviewtask`、`internal/llmloop`、`internal/session`、`internal/diff`、`internal/tool`、`internal/llm`。
+`internal/agent`、`internal/llmloop`、`internal/diff`、`internal/llm` 的 Agent Loop/Dispatcher 未重构；`internal/session/history.go`、`internal/reviewtask/tools.go`、`internal/tool/definitions.go` 仅有工具耗时遥测与只读 Provider 注册的小改动。
 
-## 评测数字
+## 评测数字（更正）
 
-**真实模型基线（DeepSeek Flash，AACR v2 20 PR，temperature=0，单变量消融）**
+> **更正（2026-12）**：旧的 memory `39 → 19` / `F1 +0.062` 不再是有效质量结论。原 seed 把所有未匹配预测当作负样本；真负样本 replay（56 条专家驳回，14/20 PR）使 F1 从 **0.3105** 降到 **0.2798**，表观增益消失。旧数字只保留在历史实验记录中，不应在简历、README 或面试中作为收益引用。详见 `HANDOFF-W5-RUNTIME.md`。
 
-| 指标 | memory off | memory on | Δ |
-|---|---:|---:|---:|
-| Precision | 0.3063 | **0.5079** | +0.20 |
-| Recall | 0.3091 | 0.2909 | −0.018（真缺陷代价） |
-| **F1** | 0.3077 | **0.3699** | +0.062 |
-| 误报失败 | 39 | **19** | −51% |
-| 定位失败 | 23 | **7** | −70% |
-| 类别失败 | 15 | **5** | −67% |
-| 覆盖率 | 0.809 | 0.809 | 不变 |
-| tokens/PR | 40.0 万 | 41.0 万 | +2% |
+最终 Harness 证据：
 
-memory 实际抑制 51 条生成评论（占生成量 45%），通道归因：content 0 命中、**location 51 命中**——实测内容指纹跨 run 复发 0%（prompt 注入时间戳导致结构性非确定），位置指纹复发 59–65%，双通道由数据驱动得出。误伤上界 5 条 / 净 2 条（temp=0 仍保留时间戳方差，报告归档 `eval-results/w3-ablation-final.json`）。
-
-**effort 消融**：low 省 28% token 掉 0.047 F1；**high 多花 10% token 只涨 0.005 F1**——曲线在 medium 饱和。
-**filter 消融**：本子集端到端未测出净收益（F1 +0.024 在方差内，误报数不变）；与官方拦截率口径不矛盾。
-**verify 离线回放**（冻结基线 predictions，只重跑 judge）：111 条预测中 31 条 high/critical 进入复核；两次回放撤回 1 / 0 条，均为 FP（TP 丢失 0），F1 +0.003 / 0；judge token 为 review 总量的 1.4–1.8%。结论：高危段误报密度低，收益在 judge 抖动内，**默认关闭**；误报主体在 medium/low 段。
-**Harness 自检（oracle stub，非模型质量）**：50 PR oracle 基线 P/R/F1 = 0.8698/1.0000/0.9304，失败分类与注入噪声一致，证明打分器正确。
-完整报告：`docs/w4-ablation-report.md` + `eval-results/w4-ablation-matrix.json`。
+- **Evaluation**：AACR-Bench 子集 20 PR / 6 仓库 / 110 条专家评论；评论匹配、P/R/F1、失败归因、离线重算。
+- **Trace Replay**：3/3 选取真实 Group；37 次请求消息逐字节匹配；comments 与 tool results 语义一致。
+- **Tool Replay**：245/245 纯只读批次、506/506 调用；623/623 只读调用；串行 vs 2 路 P50 −36.56%，P90 ratio 0.9304，累计 −31.91%。
+- **价值判断**：只读工具关键路径占 review 总耗时 0.27%，端到端理论上限 +0.08%；未推进生产 Runtime 并行化。
+- **Harness CI**：PR #8 与 main push 在 GitHub-hosted Runner 通过；artifact 记录 Fake OpenAI 4、Fake MCP 2、real API 0、resume checkpoint done。
+- **边界**：无 Sandbox/permission/HITL、无 crash recovery、无 Tool Journal/exactly-once；这些不是本项目已交付能力。
 
 ## 许可证
 
